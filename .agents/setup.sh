@@ -38,7 +38,7 @@ APT_PACKAGES=(
   libfontconfig1-dev
   libharfbuzz-dev
   libfribidi-dev
-  libfreetype6-dev
+  libfreetype-dev
   libpng-dev
   libtiff-dev
   libjpeg-dev
@@ -52,6 +52,7 @@ APT_PACKAGES=(
   pandoc
   qpdf
   ghostscript
+  jags
 )
 
 missing_apt=0
@@ -81,6 +82,18 @@ if [ "$missing_apt" -eq 1 ] || [ ! -f /etc/apt/sources.list.d/cran-r.list ]; the
   $SUDO apt-get install -y --no-install-recommends "${APT_PACKAGES[@]}"
 fi
 
+TMP_QUARTO=""
+TMPDIR_AIR=""
+cleanup() {
+  if [ -n "${TMP_QUARTO:-}" ]; then
+    rm -f "$TMP_QUARTO"
+  fi
+  if [ -n "${TMPDIR_AIR:-}" ]; then
+    rm -rf "$TMPDIR_AIR"
+  fi
+}
+trap cleanup EXIT
+
 if ! command -v quarto >/dev/null 2>&1; then
   export DEBIAN_FRONTEND=noninteractive
   ARCH="$(dpkg --print-architecture)"
@@ -93,8 +106,9 @@ if ! command -v quarto >/dev/null 2>&1; then
   fi
   TMP_QUARTO="$(mktemp --suffix=.deb)"
   curl -fsSL "$QUARTO_URL" -o "$TMP_QUARTO"
-  $SUDO dpkg -i "$TMP_QUARTO" || $SUDO apt-get install -f -y
+  $SUDO apt-get install -y --no-install-recommends "$TMP_QUARTO"
   rm -f "$TMP_QUARTO"
+  TMP_QUARTO=""
 fi
 
 if ! command -v air >/dev/null 2>&1; then
@@ -108,8 +122,13 @@ if ! command -v air >/dev/null 2>&1; then
     curl -fsSL "https://github.com/posit-dev/air/releases/latest/download/air-${AIR_TARGET}.tar.gz" \
       | tar -xz -C "$TMPDIR_AIR"
     AIR_BIN="$(find "$TMPDIR_AIR" -type f -name air | head -n 1)"
+    if [ -z "$AIR_BIN" ]; then
+      echo "Failed to find air binary in downloaded archive" >&2
+      exit 1
+    fi
     $SUDO install -m 0755 "$AIR_BIN" /usr/local/bin/air
     rm -rf "$TMPDIR_AIR"
+    TMPDIR_AIR=""
   fi
 fi
 
@@ -185,7 +204,9 @@ Rscript -e '
     pkg <- sub("^.*/", "", pkg)
     if (!nzchar(pkg)) return(TRUE)
     if (identical(pkg, "R")) {
-      if (!is.na(ver) && getRversion() < package_version(ver)) return(FALSE)
+      if (!is.na(ver) && getRversion() < package_version(ver)) {
+        stop(sprintf("R >= %s is required (found %s)", ver, getRversion()))
+      }
       return(TRUE)
     }
     if (!requireNamespace(pkg, quietly = TRUE)) return(FALSE)

@@ -358,7 +358,7 @@ env R_LIBS_USER="" Rscript -e '
   parse_remote <- function(spec) {
     s <- trimws(spec)
     pkg_override <- NA_character_
-    if (grepl("=", s, fixed = TRUE)) {
+    if (grepl("^[A-Za-z][A-Za-z0-9.]*[[:space:]]*=", s)) {
       pkg_override <- trimws(sub("=.*$", "", s))
       s <- trimws(sub("^[^=]+=", "", s))
     }
@@ -368,11 +368,12 @@ env R_LIBS_USER="" Rscript -e '
       s <- sub("^[A-Za-z0-9_.-]+::", "", s)
     }
     if (!nzchar(rtype) && !grepl("/", s, fixed = TRUE)) {
-      pkg <- if (!is.na(pkg_override) && nzchar(pkg_override)) pkg_override else s
+      pkg_part <- sub("@.*$", "", s)
+      pkg <- if (!is.na(pkg_override) && nzchar(pkg_override)) pkg_override else pkg_part
       return(list(pkg = pkg, github = NULL))
     }
     if (nzchar(rtype) && rtype %in% c("cran", "standard", "any", "bioc")) {
-      pkg_part <- sub("^.*/", "", s)
+      pkg_part <- sub("^.*/", "", sub("@.*$", "", s))
       pkg <- if (!is.na(pkg_override) && nzchar(pkg_override)) pkg_override else pkg_part
       return(list(pkg = pkg, github = NULL))
     }
@@ -380,9 +381,9 @@ env R_LIBS_USER="" Rscript -e '
       if (!is.na(pkg_override) && nzchar(pkg_override)) {
         return(list(pkg = pkg_override, github = NULL))
       }
-      clean <- sub("([@#].*)$", "", s)
+      clean <- sub("([@#?].*)$", "", s)
       pkg_guess <- sub("^.*/", "", sub("/+$", "", clean))
-      pkg_guess <- sub("\\.tar\\.(gz|bz2|xz)$|\\.tgz$|\\.zip$", "", pkg_guess)
+      pkg_guess <- sub("\\.git$|\\.tar\\.(gz|bz2|xz)$|\\.tgz$|\\.zip$", "", pkg_guess)
       pkg_guess <- sub("_[0-9].*$", "", pkg_guess)
       return(list(pkg = pkg_guess, github = NULL))
     }
@@ -408,8 +409,9 @@ env R_LIBS_USER="" Rscript -e '
   }
 
   remote_map <- list()
-  for (rs in c(remotes_raw, raw_specs)) {
-    rem <- parse_remote(rs)
+  for (rs in c(raw_specs, remotes_raw)) {
+    base_rs <- trimws(sub("\\([^)]*\\).*$", "", rs))
+    rem <- parse_remote(base_rs)
     if (!is.null(rem$github) && nzchar(rem$pkg)) remote_map[[rem$pkg]] <- rem$github
   }
 

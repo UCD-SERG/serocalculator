@@ -158,9 +158,9 @@ if [ "$missing_apt" -eq 1 ] || [ ! -f /etc/apt/sources.list.d/cran-r.list ]; the
     if [ -r /etc/os-release ]; then
       OS_INFO="$(
         . /etc/os-release
-        printf '%s\t%s\t%s\n' "${ID:-}" "${ID_LIKE:-}" "${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}"
+        printf '%s|%s|%s\n' "${ID:-}" "${ID_LIKE:-}" "${UBUNTU_CODENAME:-${VERSION_CODENAME:-}}"
       )"
-      IFS=$'\t' read -r OS_ID OS_ID_LIKE CODENAME <<< "$OS_INFO"
+      IFS='|' read -r OS_ID OS_ID_LIKE CODENAME <<< "$OS_INFO"
     fi
     case " $OS_ID $OS_ID_LIKE " in
       *" ubuntu "*) ;;
@@ -202,7 +202,7 @@ fi
 env R_LIBS_USER="" Rscript --vanilla -e '
   dcf <- read.dcf("DESCRIPTION")
   if ("Depends" %in% colnames(dcf)) {
-    specs <- trimws(unlist(strsplit(dcf[1, "Depends"], ",")))
+    specs <- trimws(unlist(strsplit(dcf[1, "Depends"], ",(?![^()]*\\))", perl = TRUE)))
     r_specs <- specs[grepl("^R[[:space:]]*\\(", specs)]
     for (sp in r_specs) {
       inner <- sub("^[^(]*\\(([^)]*)\\).*$", "\\1", sp)
@@ -268,7 +268,7 @@ fi
 
 # Make the site library writable by the active user so non-interactive installs
 # and `R --vanilla` (`R CMD check`) share one library without personal-lib prompts.
-R_SITE_LIB="$(Rscript --vanilla -e 'cat(.Library.site[1L])')"
+R_SITE_LIB="$(Rscript --vanilla -e 'if (length(.Library.site) && !is.na(.Library.site[1L]) && nzchar(.Library.site[1L])) cat(.Library.site[1L])')"
 if [ -z "$R_SITE_LIB" ]; then
   R_SITE_LIB="/usr/local/lib/R/site-library"
 fi
@@ -348,7 +348,7 @@ env R_LIBS_USER="" Rscript -e '
 
   split_field <- function(val) {
     if (is.na(val) || !nzchar(trimws(val))) return(character())
-    items <- trimws(gsub("[[:space:]]+", " ", unlist(strsplit(val, ","))))
+    items <- trimws(gsub("[[:space:]]+", " ", unlist(strsplit(val, ",(?![^()]*\\))", perl = TRUE))))
     items[nzchar(items)]
   }
 
@@ -356,34 +356,61 @@ env R_LIBS_USER="" Rscript -e '
   remotes_raw <- if ("Remotes" %in% colnames(dcf)) split_field(dcf[1, "Remotes"]) else character()
 
   parse_remote <- function(spec) {
-    clean <- sub("^[A-Za-z0-9_.-]+::", "", trimws(spec))
+    s <- trimws(spec)
     pkg_override <- NA_character_
-    if (grepl("=", clean, fixed = TRUE)) {
-      pkg_override <- trimws(sub("=.*$", "", clean))
-      clean <- trimws(sub("^[^=]+=", "", clean))
+    if (grepl("=", s, fixed = TRUE)) {
+      pkg_override <- trimws(sub("=.*$", "", s))
+      s <- trimws(sub("^[^=]+=", "", s))
     }
-    if (!grepl("/", clean, fixed = TRUE)) return(NULL)
+    rtype <- ""
+    if (grepl("^[A-Za-z0-9_.-]+::", s)) {
+      rtype <- tolower(sub("::.*$", "", s))
+      s <- sub("^[A-Za-z0-9_.-]+::", "", s)
+    }
+    if (!nzchar(rtype) && !grepl("/", s, fixed = TRUE)) {
+      pkg <- if (!is.na(pkg_override) && nzchar(pkg_override)) pkg_override else s
+      return(list(pkg = pkg, github = NULL))
+    }
+    if (nzchar(rtype) && rtype %in% c("cran", "standard", "any", "bioc")) {
+      pkg_part <- sub("^.*/", "", s)
+      pkg <- if (!is.na(pkg_override) && nzchar(pkg_override)) pkg_override else pkg_part
+      return(list(pkg = pkg, github = NULL))
+    }
+    if (!rtype %in% c("", "github")) {
+      if (!is.na(pkg_override) && nzchar(pkg_override)) {
+        return(list(pkg = pkg_override, github = NULL))
+      }
+      clean <- sub("([@#].*)$", "", s)
+      pkg_guess <- sub("^.*/", "", sub("/+$", "", clean))
+      pkg_guess <- sub("\\.tar\\.(gz|bz2|xz)$|\\.tgz$|\\.zip$", "", pkg_guess)
+      pkg_guess <- sub("_[0-9].*$", "", pkg_guess)
+      return(list(pkg = pkg_guess, github = NULL))
+    }
     ref <- NA_character_
     pr <- NA_character_
-    if (grepl("@", clean, fixed = TRUE)) {
-      ref <- sub("^.*@", "", clean)
-      clean <- sub("@.*$", "", clean)
-    } else if (grepl("#", clean, fixed = TRUE)) {
-      pr <- sub("^.*#", "", clean)
-      clean <- sub("#.*$", "", clean)
+    if (grepl("@", s, fixed = TRUE)) {
+      ref <- sub("^.*@", "", s)
+      s <- sub("@.*$", "", s)
+    } else if (grepl("#", s, fixed = TRUE)) {
+      pr <- sub("^.*#", "", s)
+      s <- sub("#.*$", "", s)
     }
-    parts <- strsplit(clean, "/", fixed = TRUE)[[1]]
-    if (length(parts) < 2L) return(NULL)
+    parts <- strsplit(s, "/", fixed = TRUE)[[1]]
+    if (length(parts) < 2L || !nzchar(parts[1L]) || !nzchar(parts[2L])) {
+      pkg <- if (!is.na(pkg_override) && nzchar(pkg_override)) pkg_override else s
+      return(list(pkg = pkg, github = NULL))
+    }
     owner <- parts[1L]
     repo <- parts[2L]
     pkg <- if (!is.na(pkg_override) && nzchar(pkg_override)) pkg_override else repo
-    list(pkg = pkg, owner = owner, repo = repo, ref = ref, pr = pr)
+    gh_ref <- if (!is.na(ref) && !identical(ref, "*release")) ref else NA_character_
+    list(pkg = pkg, github = list(owner = owner, repo = repo, ref = gh_ref, pr = pr))
   }
 
   remote_map <- list()
   for (rs in c(remotes_raw, raw_specs)) {
     rem <- parse_remote(rs)
-    if (!is.null(rem)) remote_map[[rem$pkg]] <- rem
+    if (!is.null(rem$github) && nzchar(rem$pkg)) remote_map[[rem$pkg]] <- rem$github
   }
 
   extra_pkgs <- c(
@@ -408,12 +435,9 @@ env R_LIBS_USER="" Rscript -e '
     }
     base_spec <- trimws(sub("\\([^)]*\\).*$", "", spec))
     rem <- parse_remote(base_spec)
-    if (!is.null(rem)) {
-      pkg <- rem$pkg
-    } else {
-      pkg <- sub("^[A-Za-z0-9_.-]+::", "", base_spec)
-    }
-    if (!nzchar(pkg) || identical(pkg, "R")) return(TRUE)
+    pkg <- rem$pkg
+    if (!nzchar(pkg)) return(FALSE)
+    if (identical(pkg, "R")) return(TRUE)
 
     desc <- suppressWarnings(utils::packageDescription(pkg))
     if (!is.list(desc)) return(FALSE)

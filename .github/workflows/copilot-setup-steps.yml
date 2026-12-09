@@ -80,6 +80,8 @@ jobs:
           use-public-rspm: true
 
       # Install R dependencies with caching for faster subsequent runs
+      - uses: Morrison-Lab/gha/.github/actions/setup-jags@v3
+
       - name: Install R dependencies
         uses: r-lib/actions/setup-r-dependencies@v2
         with:

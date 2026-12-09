@@ -23,6 +23,8 @@ jobs:
         with:
           use-public-rspm: true
 
+      - uses: Morrison-Lab/gha/.github/actions/setup-jags@v3
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: any::spelling

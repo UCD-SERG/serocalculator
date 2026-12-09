@@ -416,6 +416,11 @@
 
 ## Internal
 
+* CI now installs JAGS 5 before the R dependencies, since `rjags` 5-6
+  refuses to build against Ubuntu's apt JAGS 4. The workflows use
+  `Morrison-Lab/gha`'s `setup-jags` action, and `lint-changed-lines` moves to
+  `@v3` for its `install-jags` input.
+
 * Added a regression test locking in that multi-biomarker `log_likelihood()`
   equals the sum of the per-biomarker values.
   This is the composite (independence) likelihood behavior described in

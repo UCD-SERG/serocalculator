@@ -19,10 +19,25 @@ jobs:
 
       - uses: Morrison-Lab/gha/.github/actions/setup-jags@v3
 
+      # Install the roxygen2 version DESCRIPTION records, not the newest one.
+      # Otherwise every roxygen2 release rewrites Config/roxygen2/version and
+      # fails this check on main and on every PR (as serodynamics#334 did).
+      # To move to a newer roxygen2, run devtools::document() with it locally
+      # and commit the result.
+      - name: Read the recorded roxygen2 version
+        id: roxygen2
+        run: |
+          version=$(sed -n 's/^Config\/roxygen2\/version: *//p' DESCRIPTION)
+          if [ -z "$version" ]; then
+            echo "::error::DESCRIPTION has no Config/roxygen2/version field."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Install dependencies
         uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::roxygen2
+          extra-packages: roxygen2@${{ steps.roxygen2.outputs.version }}
           needs: roxygen2
 
       - name: Document
@@ -35,7 +50,7 @@ jobs:
           changes=$(git diff-index HEAD --name-only -- man/ NAMESPACE DESCRIPTION)
           if [ -n "$changes" ]; then
             echo "Changes found after documenting."
-            git --no-pager diff
+            git --no-pager diff --cached
             echo "$changes"
             echo "Please update documentation."
             exit 1

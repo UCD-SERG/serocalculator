@@ -421,6 +421,10 @@
   The workflows use `Morrison-Lab/gha`'s `setup-jags` action,
   and `lint-changed-lines` moves to `@v3` for its `install-jags` input.
 
+* `docs-check` now installs the roxygen2 version that `DESCRIPTION` records,
+  so a new roxygen2 release no longer fails it on every pull request.
+  It also prints the changed documentation when it fails.
+
 * Added a regression test locking in that multi-biomarker `log_likelihood()`
   equals the sum of the per-biomarker values.
   This is the composite (independence) likelihood behavior described in

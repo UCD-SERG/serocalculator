@@ -9,9 +9,9 @@
 #' @keywords internal
 #'
 df.to.array <- function( # nolint: object_name_linter
-    df,
-    dim_var_names,
-    value_var_name = "value") {
+  df,
+  dim_var_names,
+  value_var_name = "value") {
   lifecycle::deprecate_warn("1.0.0", "df.to.array()", "df_to_array()")
   df_to_array(df, dim_var_names, value_var_name)
 }
@@ -43,9 +43,9 @@ df.to.array <- function( # nolint: object_name_linter
 #' ftable(arr[,,1:5])
 #' @export
 df_to_array <- function(
-    df,
-    dim_var_names,
-    value_var_name = "value") {
+  df,
+  dim_var_names,
+  value_var_name = "value") {
   stopifnot(all(dim_var_names %in% names(df)))
   stopifnot(length(value_var_name) == 1)
   stopifnot(value_var_name %in% names(df))

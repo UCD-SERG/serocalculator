@@ -73,8 +73,10 @@ jobs:
       contents: write
       pull-requests: write
       issues: write
-    uses: Morrison-Lab/gha/.github/workflows/altdoc-multiversion-docs.yml@v2
+    uses: Morrison-Lab/gha/.github/workflows/altdoc-multiversion-docs.yml@v3
     with:
+      # serocalculator's vignettes load rjags, which needs JAGS 5 on the runner.
+      install-jags: true
       # Pins the altdoc fork this package's docs build needs; the reusable
       # workflow's default is `any::altdoc`.
       r-packages: |

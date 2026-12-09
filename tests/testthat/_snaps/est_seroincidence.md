@@ -89,7 +89,7 @@
       Function Value
       [1] 523.57504
       Gradient:
-      [1] 3.6089133e-06
+      [1] <near zero>
       
       Relative gradient close to zero.
       Current iterate is probably solution.

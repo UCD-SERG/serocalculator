@@ -137,7 +137,7 @@ test_that(
       antigen_isos = c("HlyE_IgG", "HlyE_IgA"),
       verbose = TRUE
     ) |>
-      expect_snapshot()
+      expect_snapshot(transform = mask_near_zero_gradient)
   }
 )
 

@@ -423,6 +423,9 @@
 
 * `docs-check` now installs the roxygen2 version that `DESCRIPTION` records,
   so a new roxygen2 release no longer fails it on every pull request.
+* The verbose-output snapshot test now masks `nlm()`'s near-zero final gradient,
+  and the serial-versus-parallel test compares the fits' summaries with a tolerance,
+  since both differed only in the last few digits across CI runs (#703).
   It also prints the changed documentation when it fails.
 
 * Added a regression test locking in that multi-biomarker `log_likelihood()`

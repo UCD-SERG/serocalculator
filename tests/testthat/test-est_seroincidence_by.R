@@ -156,7 +156,13 @@ test_that(
       num_cores = 2
     )
 
-    expect_equal(ests_single_core, ests_multi_cores)
+    summary_single_core <- summary(ests_single_core)
+    summary_multi_cores <- summary(ests_multi_cores)
+
+    # The serial and parallel fits differ in the last few digits of the
+    # Hessian and near-zero gradient (#703), so compare the estimates and
+    # their intervals with a tolerance rather than the raw `nlm()` output.
+    expect_equal(summary_single_core, summary_multi_cores, tolerance = 1e-6)
   }
 )
 

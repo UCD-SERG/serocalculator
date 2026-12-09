@@ -38,10 +38,10 @@ df.to.array <- function( # nolint: object_name_linter
 #'   ) %>%
 #'   mutate(parameter = factor(parameter, levels = unique(parameter)))
 #' arr <- df %>%
-#'   serocalculator:::df_to_array(
+#'   df_to_array(
 #'      dim_var_names = c("parameter", "Species"))
 #' ftable(arr[,,1:5])
-#' @keywords internal
+#' @export
 df_to_array <- function(
     df,
     dim_var_names,

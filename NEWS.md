@@ -22,6 +22,9 @@
   the composite likelihood calls for.
   The methodology article's "Multiple biomarkers" section now compares
   the two on simulated data with known incidence. (#646)
+* `df_to_array()` is now exported, so other packages can reshape
+  long-format data into an array without calling
+  `serocalculator:::df_to_array()`.
 
 ## Bug fixes
 

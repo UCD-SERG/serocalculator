@@ -71,6 +71,9 @@
   the composite likelihood calls for.
   The methodology article's "Multiple biomarkers" section now compares
   the two on simulated data with known incidence. (#646)
+* `df_to_array()` is now exported, so other packages can reshape
+  long-format data into an array without calling
+  `serocalculator:::df_to_array()`.
 
 ## Bug fixes
 
@@ -108,6 +111,12 @@
   regenerated to match: they hold the same four Pakistan rows, agreeing with
   `example_noise_params_pk` on every other column, so all three copies of these
   parameters now carry the same `y.high`. (#680)
+* `load_sr_params()` no longer reports every failure on a URL as
+  "resource not available or has changed".
+  Only a failure to read the resource gets that message;
+  errors from validating the downloaded data
+  (or other problems, such as a damaged package installation)
+  now surface with their real cause.
 
 * `method = "joint"` now refuses a `curve_params` that carries an `iter`
   column for some biomarkers but not others.
@@ -490,6 +499,18 @@
 
 ## Internal
 
+* CI now installs JAGS 5 before the R dependencies,
+  since `rjags` 5-6 refuses to build against Ubuntu's apt JAGS 4.
+  The workflows use `Morrison-Lab/gha`'s `setup-jags` action,
+  and `lint-changed-lines` moves to `@v3` for its `install-jags` input.
+
+* `docs-check` now installs the `roxygen2` version that `DESCRIPTION` records,
+  so a new `roxygen2` release no longer fails it on every pull request.
+* The verbose-output snapshot test now masks `nlm()`'s near-zero final gradient,
+  and the serial-versus-parallel test compares the fits' summaries with a tolerance,
+  since both differed only in the last few digits across CI runs (#703).
+  It also prints the changed documentation when it fails.
+
 * Added a regression test locking in that multi-biomarker `log_likelihood()`
   equals the sum of the per-biomarker values.
   This is the composite (independence) likelihood behavior described in
@@ -584,6 +605,19 @@
   shifted the random-number stream out of sync and made simulated values, and
   their snapshots, differ between macOS, Windows, and Linux). Simulated
   values change slightly as a result of this fix. (#447)
+* Cluster-robust standard errors now treat multiple `cluster_var` columns as
+  multi-way clustering instead of collapsing them to a single interaction.
+  One-way subset terms now use the CR1 small-sample correction by default,
+  the floor to model-based variance is optional, and debug output now exposes
+  the multi-way variance decomposition used in the final standard error.
+  A negative multi-way variance estimate is now floored at 0 (with a warning)
+  instead of producing `NaN` standard errors, and an unavailable subset
+  variance (for example from a degenerate Hessian) now warns and yields a
+  missing standard error, instead of a silent `NaN`.
+  With `floor_to_standard = TRUE` it falls back to the model-based variance
+  instead, unless that variance is itself unusable (e.g. from the same
+  degenerate Hessian), in which case it also yields a missing standard error.
+  (#543)
 * Corrected default axis labels in `strat_ests_barplot()` (`xlab`) and
   `strat_ests_scatterplot()` (`ylab`) to say "seroincidence" rather than
   "seroconversion"/"incidence".

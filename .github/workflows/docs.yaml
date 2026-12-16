@@ -101,9 +101,10 @@ jobs:
       # The redirects below need the pkgdown PATH SHAPE preserved, which only
       # a frozen archive keeps -- see MULTI_VERSION_DOCS.md.
       #
-      # Requires Morrison-Lab/gha@v2 at eb526d7 or later (gha#847). Passing an
-      # input the pinned tag does not declare fails the call outright, so this
-      # line and the `@v2` pin above move together.
+      # Requires a Morrison-Lab/gha tag that declares this input (added in
+      # gha#847, at eb526d7; the `@v3` pin above has it). Passing an input the
+      # pinned tag does not declare fails the call outright, so this line and
+      # the pin above move together.
       root-landing-target: latest-tag
       # Generates a site-root 404.html that rewrites a request whose first
       # path segment matches one of these keys, deep links included, so URLs

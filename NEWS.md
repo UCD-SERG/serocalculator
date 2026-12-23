@@ -2,6 +2,13 @@
 
 ## Documentation
 
+* The methodology article now states the time-since-infection distribution that
+  `serocalculator` computes with,
+  the age-corrected form of Teunis and van Eijkeren (2020),
+  in its proposition and in the marginal likelihood.
+  It previously showed only the truncated exponential,
+  which is kept as motivation. (#679)
+
 * The methodology article's dormant "Backward recurrence time" derivation
   (`vignettes/methodology/_methods-continued.qmd`) now says which model it
   describes.

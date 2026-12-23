@@ -419,23 +419,20 @@ modeling the effects of re-exposure during an active infection is
 
 ## Time since infection and incidence {.smaller}
 
-::: {#prp-time-since-infection}
-
-#### Distribution of time since last infection
-
-Under the constant-incidence model (@def-constant-incidence-model), a participant's time since last
-infection, $T$, is **exponentially distributed with rate $\lambda$**,
-truncated at their age $a$: no one can have been infected before they
-were born, so the density is supported on $[0,a]$ and the remaining
-probability, $\expf{-\lambda a}$, falls on "never infected":
+Start with the simplest case:
+infections arriving at a constant rate $\lambda$
+(@def-constant-incidence-model) ever since birth.
+Then the time since a participant's last infection, $T$,
+is exponentially distributed with rate $\lambda$,
+truncated at their age $a$:
+no one can have been infected before they were born,
+and the remaining probability, $\expf{-\lambda a}$,
+falls on "never infected":
 
 $$
-\dens(T=t|A=a) = 1_{t \in[0,a]} \red{\lambda \expf{-\lambda t}} +
+\dens(T=t \mid A=a) = 1_{t \in[0,a]} \red{\lambda \expf{-\lambda t}} +
 1_{t = \NA} \expf{-\lambda a}
 $$
-
-Its rate parameter is exactly the incidence rate of @def-incidence, and that identity is what makes $T$ worth recovering.
-:::
 
 ::: notes
 This is a time-to-event model,
@@ -453,6 +450,39 @@ The distribution of $T$ is truncated by the patient's birth date;
 the probability that they have never been infected is
 $\expf{-\lambda a}$,
 where $a$ is the patient's age at the time of the survey.
+:::
+
+{{< slidebreak >}}
+
+::: {#prp-time-since-infection}
+
+#### Distribution of time since last infection used by `serocalculator`
+
+`serocalculator` uses the **age-corrected** distribution of
+@Teunis_2020 (their Equation 4),
+scaled by the probability of at least one infection by age $a$:
+
+$$
+\dens(T=t \mid A=a) =
+1_{t \in[0,a]} \paren{1-\expf{-\lambda a}}
+\red{\paren{\lambda \expf{-\lambda t} + \frac{\expf{-\lambda a}}{a}}}
++ 1_{t = \NA} \expf{-\lambda a}
+$$
+
+Its rate parameter $\lambda$ is the incidence rate of @def-incidence,
+and that is what makes $T$ worth recovering.
+:::
+
+::: notes
+Both forms put probability $\expf{-\lambda a}$ on "never infected".
+They differ in how the rest is spread over $[0,a]$:
+the age-corrected form adds a term that is uniform in $t$,
+which matters most at low incidence rates and young ages.
+The two are not equivalent,
+and the simple form above is the exact one
+for a constant rate starting at birth.
+Which form the package should use is an open question
+([#687](https://github.com/UCD-SERG/serocalculator/issues/687)).
 :::
 
 ## Maximum likelihood estimation {.smaller}
@@ -773,10 +803,15 @@ $[0,a]$ plus an atom at $T=\NA$.
 Written out over both parts, the integral is
 
 $$
-\dens(Y=y) =
-\int_0^a \dens(Y=y\mid T=t)\,\lambda\expf{-\lambda t}\,dt
-\;+\;
+\begin{aligned}
+\dens(Y=y)
+&= \paren{1-\expf{-\lambda a}}
+\int_0^a \dens(Y=y\mid T=t)\,
+\paren{\lambda\expf{-\lambda t} + \frac{\expf{-\lambda a}}{a}}\,dt
+\\
+&\quad +
 \dens(Y=y\mid T=\NA)\cdot \expf{-\lambda a}
+\end{aligned}
 $$
 
 The first term is the contribution from subjects infected at least

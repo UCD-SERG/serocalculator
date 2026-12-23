@@ -37,9 +37,9 @@
 #' autoplot(est2)
 #'}
 autoplot.seroincidence.by <- function(
-    object,
-    ncol = min(3, length(object)),
-    ...) {
+  object,
+  ncol = min(3, length(object)),
+  ...) {
   if (length(object) == 0) {
     cli::cli_abort(
       "The input doesn't contain any fits. Did subsetting go wrong?"

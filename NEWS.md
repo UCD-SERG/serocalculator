@@ -77,6 +77,13 @@
 
 ## Bug fixes
 
+* `sim_pop_data_multi()` is now reproducible when it runs a single simulation
+  (one `lambdas` value, one `sample_sizes` value and `nclus = 1`).
+  `rngtools::RNGseq()` returns one bare state vector rather than a list of one
+  in that case, and `array()` kept only its first element, so
+  `rngtools::setRNG()` received an invalid state and results changed from run
+  to run. (#554)
+
 * `?example_noise_params_sees` and `?example_noise_params_pk` now name the
   right class and row counts.
   Both `@format` sections called them `curve_params` objects built by

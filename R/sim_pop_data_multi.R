@@ -80,7 +80,15 @@ sim_pop_data_multi <- function(
   n_lambda <- length(lambdas)
 
   # trying to reproduce results using parallel
-  rng <- rngtools::RNGseq(n_sample_sizes * n_lambda * nclus, rng_seed)
+  n_streams <- n_sample_sizes * n_lambda * nclus
+  rng <- rngtools::RNGseq(n_streams, rng_seed)
+
+  # `RNGseq(1, seed)` returns one bare state vector, not a list of one;
+  # `array()` would then keep only its first element (#554).
+  rng_is_bare_state <- !is.list(rng)
+  if (rng_is_bare_state) {
+    rng <- list(rng)
+  }
 
   dimnames1 <-
     list(

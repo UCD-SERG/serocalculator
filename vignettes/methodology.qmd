@@ -487,6 +487,7 @@ and that is what makes $T$ worth recovering.
 #|   at three incidence rates.
 #|   Both forms put the same probability on "never infected",
 #|   which is not drawn.
+#|   At 0.5 the two curves lie on top of each other.
 #|   Vertical scales differ between panels.
 #| fig-alt: >
 #|   Three line plots of density against years since last infection,
@@ -500,7 +501,8 @@ library(ggplot2)
 age <- 10
 years <- seq(from = 0, to = age, length.out = 201)
 rates <- c(0.01, 0.1, 0.5)
-forms <- c("Exponential", "Teunis and van Eijkeren (2020)")
+# the exponential is listed last so that it is drawn on top
+forms <- c("Teunis and van Eijkeren (2020)", "Exponential")
 
 density_grid <-
   tidyr::expand_grid(rate = rates, t = years, form = forms) |>
@@ -513,8 +515,8 @@ density_grid <-
     panel = paste(rate, "infections per person-year")
   )
 
-line_colors <- c("Exponential" = "#2a78d6", "Teunis and van Eijkeren (2020)" = "#eb6834")
-line_types <- c("Exponential" = "dashed", "Teunis and van Eijkeren (2020)" = "solid")
+line_colors <- c("#eb6834", "#2a78d6") |> stats::setNames(forms)
+line_types <- c("solid", "dashed") |> stats::setNames(forms)
 
 density_grid |>
   ggplot() +
@@ -533,15 +535,17 @@ density_grid |>
   theme_bw() +
   theme(
     legend.position = "bottom",
-    legend.key.width = grid::unit(1.2, "cm")
+    legend.key.width = unit(1.2, "cm")
   )
 ```
 
 ::: notes
 Both forms put probability $\expf{-\lambda a}$ on "never infected".
-They differ in how the rest is spread over $[0,a]$.
+They differ in how the rest is spread over $[0,a]$
+(@fig-time-since-infection).
 Given at least one infection,
-the age-corrected form is a mixture of the simple form,
+the age-corrected form (Teunis and van Eijkeren in the figure)
+is a mixture of the simple form (exponential in the figure),
 with weight $1-\expf{-\lambda a}$,
 and a uniform distribution on $[0,a]$,
 with weight $\expf{-\lambda a}$.

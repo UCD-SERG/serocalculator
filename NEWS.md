@@ -1,5 +1,47 @@
 # serocalculator (development version)
 
+## Documentation
+
+* Reviewed the unrendered `_methods-continued.qmd` methodology draft,
+  added its explanation of how assay detection limits enter the likelihood
+  to the methodology article, and removed the draft.
+  That includes the draft's derivation of the age-corrected density that
+  `src/serocalc.c` evaluates, which the rendered article does not yet show
+  (#679). (#662)
+
+* The enteric fever article's "Load data" paragraph no longer promises to pull
+  data from OSF while the code below it loads bundled objects. (#680)
+
+* The enteric fever article reads its cross-sectional data and noise parameters
+  from the vendored OSF snapshots in `vignettes/precomputed/osf/`, restoring the
+  inputs the published v1.4.1 build used, and shows the equivalent OSF download
+  for each in a chunk that is shown but not run, so that route stays documented
+  (#142, #680).
+  The curve parameters are not yet restored: `typhoid_curves_nostrat_100` is a
+  100-draw subset of the OSF object the published build read in full, which the
+  article now says explicitly (#682).
+  Note that the article's rendered estimates change materially as a result:
+  it now fits 1725 subjects across 3336 rows rather than 516 across 1000, so
+  every incidence figure in its Conclusions moves.
+  No package behaviour changes --- this is the article's inputs, not the
+  estimator.
+
+* The docs site redirects unversioned `/reference/...`, `/articles/...` and
+  `/news/...` paths, and the retired `/main/...` paths, to their `/v1.4.1/`
+  counterparts, so links published before the altdoc migration resolve again.
+  The target is the frozen archive rather than `/latest-tag/` because only an
+  archive keeps the pkgdown path shape those links were written against;
+  `/latest-tag/` is rebuilt with altdoc on every release.
+  `.github/MULTI_VERSION_DOCS.md` explains which URL to cite in print
+  (a `/vX.Y.Z/` one). (#681)
+
+* The docs site root now redirects to `/latest-tag/` rather than to whichever
+  version was deployed most recently, so a reader arriving from CRAN, a
+  citation, or a search result lands on the released documentation instead of
+  on `/dev/`.
+  This needs `root-landing-target`, added upstream in
+  [Morrison-Lab/gha#847](https://github.com/Morrison-Lab/gha/pull/847). (#681)
+
 ## New features
 
 * `log_likelihood()`, `est_seroincidence()` and `est_seroincidence_by()`
@@ -22,8 +64,64 @@
   the composite likelihood calls for.
   The methodology article's "Multiple biomarkers" section now compares
   the two on simulated data with known incidence. (#646)
+* `df_to_array()` is now exported, so other packages can reshape
+  long-format data into an array without calling
+  `serocalculator:::df_to_array()`.
 
 ## Bug fixes
+
+* `sim_pop_data_multi()` is now reproducible when it runs a single simulation
+  (one `lambdas` value, one `sample_sizes` value and `nclus = 1`).
+  `rngtools::RNGseq()` returns one bare state vector rather than a list of one
+  in that case, and `array()` kept only its first element, so
+  `rngtools::setRNG()` received an invalid state and results changed from run
+  to run. (#554)
+* `autoplot()` on a `seroincidence.by` object fitted with
+  `build_graph = FALSE` now reports its whole error message.
+  The second half of the message ("`build_graph` was not `TRUE` in the call
+  to `est_seroincidence_by()`") was being passed to `cli::cli_abort()` as its
+  `class` argument and dropped. (#606)
+
+* `?example_noise_params_sees` and `?example_noise_params_pk` now name the
+  right class and row counts.
+  Both `@format` sections called them `curve_params` objects built by
+  `as_sr_params()`; they are `noise_params` objects built by
+  `as_noise_params()`.
+  The `example_noise_params_sees` section additionally carried
+  `example_noise_params_pk`'s heading and its row count, so a 16-row dataset
+  was documented as having 4 rows. (#680)
+
+* The enteric fever article names the density that its 100-draw estimate
+  coarsely approximates, and writes it `\operatorname{p}(y)` rather than
+  `\rho(y)`.
+  The article is an `.Rmd`, so it cannot include the `macros` submodule that
+  `vignettes/methodology.qmd` pulls in, and `\dens` would not resolve there;
+  `\operatorname{p}` is what that macro expands to. (#680)
+
+* `example_noise_params_sees` and `example_noise_params_pk` now match the OSF
+  file they are generated from.
+  `data-raw/example_noise_params_pk.R` builds both by downloading `hqy4v`, but
+  the shipped `.rda` files came from an earlier state of it, so `y.high` read
+  `5e+06` where the OSF file reads `1000`.
+  Every other value already agreed.
+  No estimate changes for any data the package ships or vendors: `y.high` is
+  the upper limit of detection, and it decides only which observations are
+  right-censored.
+  The largest measured antibody concentration is about `135` under `data/` and
+  about `219` in the cross-sectional data the enteric fever article vendors, so
+  nothing is censored under either value.
+  A user's own reading above `1000` would be censored where it previously was
+  not.
+  `inst/extdata/example_noise_params.csv` and its `.rds` counterpart are
+  regenerated to match: they hold the same four Pakistan rows, agreeing with
+  `example_noise_params_pk` on every other column, so all three copies of these
+  parameters now carry the same `y.high`. (#680)
+* `load_sr_params()` no longer reports every failure on a URL as
+  "resource not available or has changed".
+  Only a failure to read the resource gets that message;
+  errors from validating the downloaded data
+  (or other problems, such as a damaged package installation)
+  now surface with their real cause.
 
 * `method = "joint"` now refuses a `curve_params` that carries an `iter`
   column for some biomarkers but not others.
@@ -142,10 +240,6 @@
 
 ## Documentation
 
-* Reviewed the retired `_methods-continued.qmd` methodology draft,
-  retained its useful explanation of how assay detection limits enter the
-  likelihood, and removed the otherwise duplicated or outdated material.
-  (#662)
 * Split the methodology article's combined "Likelihood and log-likelihood"
   definition into two separate, independently cross-referenceable
   definitions (`#def-likelihood`, `#def-log-likelihood`) --- previously
@@ -410,6 +504,18 @@
 
 ## Internal
 
+* CI now installs JAGS 5 before the R dependencies,
+  since `rjags` 5-6 refuses to build against Ubuntu's apt JAGS 4.
+  The workflows use `Morrison-Lab/gha`'s `setup-jags` action,
+  and `lint-changed-lines` moves to `@v3` for its `install-jags` input.
+
+* `docs-check` now installs the `roxygen2` version that `DESCRIPTION` records,
+  so a new `roxygen2` release no longer fails it on every pull request.
+* The verbose-output snapshot test now masks `nlm()`'s near-zero final gradient,
+  and the serial-versus-parallel test compares the fits' summaries with a tolerance,
+  since both differed only in the last few digits across CI runs (#703).
+  It also prints the changed documentation when it fails.
+
 * Added a regression test locking in that multi-biomarker `log_likelihood()`
   equals the sum of the per-biomarker values.
   This is the composite (independence) likelihood behavior described in
@@ -504,6 +610,19 @@
   shifted the random-number stream out of sync and made simulated values, and
   their snapshots, differ between macOS, Windows, and Linux). Simulated
   values change slightly as a result of this fix. (#447)
+* Cluster-robust standard errors now treat multiple `cluster_var` columns as
+  multi-way clustering instead of collapsing them to a single interaction.
+  One-way subset terms now use the CR1 small-sample correction by default,
+  the floor to model-based variance is optional, and debug output now exposes
+  the multi-way variance decomposition used in the final standard error.
+  A negative multi-way variance estimate is now floored at 0 (with a warning)
+  instead of producing `NaN` standard errors, and an unavailable subset
+  variance (for example from a degenerate Hessian) now warns and yields a
+  missing standard error, instead of a silent `NaN`.
+  With `floor_to_standard = TRUE` it falls back to the model-based variance
+  instead, unless that variance is itself unusable (e.g. from the same
+  degenerate Hessian), in which case it also yields a missing standard error.
+  (#543)
 * Corrected default axis labels in `strat_ests_barplot()` (`xlab`) and
   `strat_ests_scatterplot()` (`ylab`) to say "seroincidence" rather than
   "seroconversion"/"incidence".

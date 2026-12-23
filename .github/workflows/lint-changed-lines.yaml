@@ -1,7 +1,8 @@
 # Lints only the lines a pull request adds or modifies (not whole changed
 # files), so lint rules can be adopted or tightened incrementally: new and
 # edited code must comply while untouched legacy code is left alone.
-# Calls the reusable workflow from Morrison-Lab/gha.
+# Calls the reusable workflow from Morrison-Lab/gha. It pins @v3 because
+# @v2 has no install-jags input, which rjags 5 needs (Ubuntu's apt jags is 4).
 name: lint-changed-lines
 
 on:
@@ -9,4 +10,6 @@ on:
 
 jobs:
   lint:
-    uses: Morrison-Lab/gha/.github/workflows/lint-changed-lines.yml@v2
+    uses: Morrison-Lab/gha/.github/workflows/lint-changed-lines.yml@v3
+    with:
+      install-jags: true

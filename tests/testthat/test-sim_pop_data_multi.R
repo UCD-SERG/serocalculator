@@ -48,13 +48,6 @@ test_that("`sim_pop_data_multi()` can dispatch to `sim_pop_data_2()`", {
 
   set.seed(54321)
 
-  # nclus = 1 (with a single lambda/sample_size) is avoided here: it makes
-  # `n_sample_sizes * n_lambda * nclus == 1`, which hits a pre-existing
-  # `sim_pop_data_multi()` bug where `rngtools::RNGseq(1, seed)` returns an
-  # unwrapped 7-integer state vector (instead of a list-of-one), silently
-  # truncated to its first element by the subsequent `array()` call -- this
-  # feeds `rngtools::setRNG()` an invalid state and makes results
-  # non-reproducible across runs. Tracked in #554; nclus = 2 sidesteps it.
   pop_data_multi_2 <- sim_pop_data_multi(
     sim_function = sim_pop_data_2,
     curve_params = dmcmc,
@@ -71,6 +64,38 @@ test_that("`sim_pop_data_multi()` can dispatch to `sim_pop_data_2()`", {
 
   pop_data_multi_2 |>
     expect_snapshot_data(name = "pop_data_multi_2", digits = 3)
+})
+
+test_that("`sim_pop_data_multi()` is reproducible for a single stream", {
+  skip_on_cran()
+  # one lambda, one sample size, and `nclus = 1` give a single RNG stream,
+  # for which `rngtools::RNGseq()` returns a bare state vector (#554)
+  dmcmc <- typhoid_curves_nostrat_100
+
+  run_sim <- function() {
+    sim_pop_data_multi(
+      curve_params = dmcmc,
+      lambdas = 0.2,
+      sample_sizes = 5,
+      age_range = c(0, 10),
+      antigen_isos = c("HlyE_IgA", "HlyE_IgG"),
+      n_mcmc_samples = 0,
+      renew_params = TRUE,
+      add_noise = FALSE,
+      noise_limits = rbind(
+        "HlyE_IgA" = c(min = 0, max = 0.5),
+        "HlyE_IgG" = c(min = 0, max = 0.5)
+      ),
+      format = "long",
+      nclus = 1,
+      rng_seed = 54321
+    )
+  }
+
+  first_run <- run_sim()
+  second_run <- run_sim()
+
+  expect_equal(first_run, second_run)
 })
 
 test_that("`sim_pop_data_multi()` verbose = TRUE prints inputs w/o erroring", {

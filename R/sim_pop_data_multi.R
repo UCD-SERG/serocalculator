@@ -80,7 +80,11 @@ sim_pop_data_multi <- function(
   n_lambda <- length(lambdas)
 
   # trying to reproduce results using parallel
-  rng <- rngtools::RNGseq(n_sample_sizes * n_lambda * nclus, rng_seed)
+  n_streams <- n_sample_sizes * n_lambda * nclus
+  # `simplify = FALSE` keeps a list of states even for a single stream;
+  # otherwise `array()` would keep only the first element of a bare state
+  # vector (#554).
+  rng <- rngtools::RNGseq(n_streams, rng_seed, simplify = FALSE)
 
   dimnames1 <-
     list(

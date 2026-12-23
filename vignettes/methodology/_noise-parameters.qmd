@@ -39,8 +39,8 @@ Thus, a threshold-reported result contributes
 the probability of its entire censoring interval,
 rather than the density at an arbitrarily substituted boundary value.
 
-As implemented in `serocalculator` 1.4.1.9042
-(verified 2026-08-25 on the package source),
+As implemented in `serocalculator` 1.4.1.9052
+(verified 2026-12-23 on the package source),
 measurement noise is included for uncensored and lower-censored observations
 but is inadvertently omitted from the upper-censored contribution.
 Issue [#664](https://github.com/UCD-SERG/serocalculator/issues/664)

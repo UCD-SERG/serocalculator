@@ -44,7 +44,8 @@ The default composite likelihood (`method = "composite"`)
 does not yet fully follow this for upper-censored readings:
 it includes measurement noise for uncensored and lower-censored observations
 but omits it from the upper-censored contribution.
-`method = "joint"` is not affected.
+`method = "joint"` with two or more biomarkers is not affected;
+with one biomarker it reduces to the composite likelihood.
 The simulation in this article sets `eps = 0`,
 so the omission does not change its results.
 Issue [#664](https://github.com/UCD-SERG/serocalculator/issues/664)

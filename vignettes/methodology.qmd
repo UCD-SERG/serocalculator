@@ -475,11 +475,15 @@ and that is what makes $T$ worth recovering.
 
 ::: notes
 Both forms put probability $\expf{-\lambda a}$ on "never infected".
-They differ in how the rest is spread over $[0,a]$:
-the age-corrected form adds a term that is uniform in $t$,
-which matters most at low incidence rates and young ages.
-The two are not equivalent,
-and the simple form above is the exact one
+They differ in how the rest is spread over $[0,a]$.
+Given at least one infection,
+the age-corrected form is a mixture of the simple form,
+with weight $1-\expf{-\lambda a}$,
+and a uniform distribution on $[0,a]$,
+with weight $\expf{-\lambda a}$.
+The two nearly coincide when $\lambda a$ is very small or very large,
+and differ most at intermediate values, around $\lambda a = 1$.
+The simple form above is the exact one
 for a constant rate starting at birth.
 Which form the package should use is an open question
 ([#687](https://github.com/UCD-SERG/serocalculator/issues/687)).

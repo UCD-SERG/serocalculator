@@ -8,7 +8,10 @@ using a typical maximum likelihood approach.
 
 ::::: notes
 Starting with the likelihood (@def-likelihood), which multiplies
-participants' contributions because we treat them as independent:
+participants' contributions because we treat them as independent.
+To keep the algebra simple,
+this section ignores age and uses the plain exponential distribution,
+not the age-corrected form of @prp-time-since-infection:
 :::::
 
 $$

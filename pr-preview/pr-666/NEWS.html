@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -39,18 +39,19 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-d36dcc9bd3a14343e3e6332d48515710.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-b2786697fdf0bc8fb569f78bd758a432.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-d36dcc9bd3a14343e3e6332d48515710.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-23bc38a28436b8cedf55a2fd7e6457a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e3b9a94038355d15023e371b8ca294f1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-23bc38a28436b8cedf55a2fd7e6457a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.js"></script>
 <link href="site_libs/quarto-contrib/div-anchors-1.0.0/div-anchors.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -232,15 +233,15 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -252,15 +253,15 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -272,15 +273,15 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-cor.callout {
+  border-left-color: #00838F;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -292,15 +293,25 @@ div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
+div.callout-lem.callout {
+  border-left-color: #1565C0;
 }
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
 }
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -311,16 +322,6 @@ div.callout-prp.callout-style-default .callout-header {
 div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 
@@ -357,7 +358,7 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -380,6 +381,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -409,13 +411,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -509,6 +517,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -523,15 +532,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">serocalculator <small class="navbar-version text-danger" title="Development version">1.4.1.9046</small></span>
+    <span class="navbar-title">serocalculator <small class="navbar-version text-danger" title="Development version">1.4.1.9052</small></span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -617,7 +625,7 @@ window.Quarto = {
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-dev" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">1.4.1.9046 (dev)</span>
+ <span class="menu-text">1.4.1.9052 (dev)</span>
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-dev">    
         <li>
@@ -626,7 +634,7 @@ window.Quarto = {
   </li>  
         <li>
     <a class="dropdown-item" href="https://UCD-SERG.github.io/serocalculator/dev/">
- <span class="dropdown-text">1.4.1.9045 (dev)</span></a>
+ <span class="dropdown-text">1.4.1.9051 (dev)</span></a>
   </li>  
         <li><hr class="dropdown-divider"></li>
         <li>
@@ -647,17 +655,18 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./NEWS.html">News</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./NEWS.html">News</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -665,7 +674,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -676,22 +685,16 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Articles</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Articles</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Get started</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Get started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./vignettes/articles/serocalculator.html" class="sidebar-item-text sidebar-link">
@@ -702,13 +705,10 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Methodology</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Methodology</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./vignettes/methodology.html" class="sidebar-item-text sidebar-link">
@@ -719,13 +719,10 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Examples</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./vignettes/articles/enteric_fever_example.html" class="sidebar-item-text sidebar-link">
@@ -742,13 +739,10 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Other</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Other</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./vignettes/articles/version-crosswalk-1.3-to-1.4.html" class="sidebar-item-text sidebar-link">
@@ -767,22 +761,16 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Reference</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">Prepare data, kinetics models, and noise parameters for analysis</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Prepare data, kinetics models, and noise parameters for analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./man/as_pop_data.html" class="sidebar-item-text sidebar-link">
@@ -835,13 +823,10 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
- <span class="menu-text">Extract information from data, seroresponse models, and noise parameters</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Extract information from data, seroresponse models, and noise parameters</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./man/get_biomarker_levels.html" class="sidebar-item-text sidebar-link">
@@ -870,13 +855,10 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
- <span class="menu-text">Visualize data</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Visualize data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./man/autoplot.pop_data.html" class="sidebar-item-text sidebar-link">
@@ -947,13 +929,10 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
- <span class="menu-text">Estimate seroconversion incidence rates</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Estimate seroconversion incidence rates</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./man/est_seroincidence.html" class="sidebar-item-text sidebar-link">
@@ -982,13 +961,10 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false">
- <span class="menu-text">Summarize seroconversion incidence rate estimates</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Summarize seroconversion incidence rate estimates</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./man/summary.seroincidence.html" class="sidebar-item-text sidebar-link">
@@ -1005,13 +981,10 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false">
- <span class="menu-text">Visualize seroconversion incidence rate estimates</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Visualize seroconversion incidence rate estimates</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-12" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./man/autoplot.seroincidence.html" class="sidebar-item-text sidebar-link">
@@ -1034,13 +1007,10 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false">
- <span class="menu-text">Compare seroconversion incidence rates</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Compare seroconversion incidence rates</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-13" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./man/compare_seroincidence.html" class="sidebar-item-text sidebar-link">
@@ -1051,13 +1021,10 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false">
- <span class="menu-text">Example data sets</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Example data sets</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-14" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./man/sees_pop_data_100.html" class="sidebar-item-text sidebar-link">
@@ -1104,13 +1071,10 @@ window.Quarto = {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false">
- <span class="menu-text">Simulate data sets</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">Simulate data sets</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-15" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./man/sim_pop_data.html" class="sidebar-item-text sidebar-link">
@@ -1139,6 +1103,20 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./man/autoplot.sim_results.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">autoplot.sim_results: Plot simulation results <code>autoplot()</code> …</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">Other</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./man/df_to_array.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">df_to_array(): Convert a data.frame (or tibble) into…</span></a>
   </div>
 </li>
       </ul>
@@ -1175,16 +1153,17 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#serocalculator-development-version" id="toc-serocalculator-development-version" class="nav-link active" data-scroll-target="#serocalculator-development-version">serocalculator (development version)</a>
   <ul class="collapse">
+  <li><a href="#documentation" id="toc-documentation" class="nav-link" data-scroll-target="#documentation">Documentation</a></li>
   <li><a href="#new-features" id="toc-new-features" class="nav-link" data-scroll-target="#new-features">New features</a></li>
   <li><a href="#bug-fixes" id="toc-bug-fixes" class="nav-link" data-scroll-target="#bug-fixes">Bug fixes</a></li>
   <li><a href="#new-features-1" id="toc-new-features-1" class="nav-link" data-scroll-target="#new-features-1">New features</a></li>
-  <li><a href="#documentation" id="toc-documentation" class="nav-link" data-scroll-target="#documentation">Documentation</a></li>
+  <li><a href="#documentation-1" id="toc-documentation-1" class="nav-link" data-scroll-target="#documentation-1">Documentation</a></li>
   <li><a href="#internal" id="toc-internal" class="nav-link" data-scroll-target="#internal">Internal</a></li>
   <li><a href="#bug-fixes-1" id="toc-bug-fixes-1" class="nav-link" data-scroll-target="#bug-fixes-1">Bug fixes</a></li>
   <li><a href="#compatibility" id="toc-compatibility" class="nav-link" data-scroll-target="#compatibility">Compatibility</a></li>
@@ -1223,7 +1202,7 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/UCD-SERG/serocalculator/edit/codex/docs-review-methods-continued-662/NEWS.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/UCD-SERG/serocalculator/blob/codex/docs-review-methods-continued-662/NEWS.md" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/UCD-SERG/serocalculator/issues" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
@@ -1231,15 +1210,32 @@ window.Quarto = {
 
 <section id="serocalculator-development-version" class="level1">
 <h1>serocalculator (development version)</h1>
+<section id="documentation" class="level2">
+<h2 class="anchored" data-anchor-id="documentation">Documentation</h2>
+<ul>
+<li><p>Reviewed the dormant <code>_methods-continued.qmd</code> methodology draft, added its explanation of how assay detection limits enter the likelihood to the methodology article, and removed the draft. Removing the draft also removes its derivation of the age-corrected density that <code>src/serocalc.c</code> evaluates. The rendered article does not yet show that density (<a href="https://github.com/UCD-SERG/serocalculator/issues/679">#679</a>). (<a href="https://github.com/UCD-SERG/serocalculator/issues/662">#662</a>)</p></li>
+<li><p>The enteric fever article’s “Load data” paragraph no longer promises to pull data from OSF while the code below it loads bundled objects. (<a href="https://github.com/UCD-SERG/serocalculator/issues/680">#680</a>)</p></li>
+<li><p>The enteric fever article reads its cross-sectional data and noise parameters from the vendored OSF snapshots in <code>vignettes/precomputed/osf/</code>, restoring the inputs the published v1.4.1 build used, and shows the equivalent OSF download for each in a chunk that is shown but not run, so that route stays documented (<a href="https://github.com/UCD-SERG/serocalculator/issues/142">#142</a>, <a href="https://github.com/UCD-SERG/serocalculator/issues/680">#680</a>). The curve parameters are not yet restored: <code>typhoid_curves_nostrat_100</code> is a 100-draw subset of the OSF object the published build read in full, which the article now says explicitly (<a href="https://github.com/UCD-SERG/serocalculator/issues/682">#682</a>). Note that the article’s rendered estimates change materially as a result: it now fits 1725 subjects across 3336 rows rather than 516 across 1000, so every incidence figure in its Conclusions moves. No package behaviour changes — this is the article’s inputs, not the estimator.</p></li>
+<li><p>The docs site redirects unversioned <code>/reference/...</code>, <code>/articles/...</code> and <code>/news/...</code> paths, and the retired <code>/main/...</code> paths, to their <code>/v1.4.1/</code> counterparts, so links published before the altdoc migration resolve again. The target is the frozen archive rather than <code>/latest-tag/</code> because only an archive keeps the pkgdown path shape those links were written against; <code>/latest-tag/</code> is rebuilt with altdoc on every release. <code>.github/MULTI_VERSION_DOCS.md</code> explains which URL to cite in print (a <code>/vX.Y.Z/</code> one). (<a href="https://github.com/UCD-SERG/serocalculator/issues/681">#681</a>)</p></li>
+<li><p>The docs site root now redirects to <code>/latest-tag/</code> rather than to whichever version was deployed most recently, so a reader arriving from CRAN, a citation, or a search result lands on the released documentation instead of on <code>/dev/</code>. This needs <code>root-landing-target</code>, added upstream in <a href="https://github.com/Morrison-Lab/gha/pull/847">Morrison-Lab/gha#847</a>. (<a href="https://github.com/UCD-SERG/serocalculator/issues/681">#681</a>)</p></li>
+</ul>
+</section>
 <section id="new-features" class="level2">
 <h2 class="anchored" data-anchor-id="new-features">New features</h2>
 <ul>
 <li><code>log_likelihood()</code>, <code>est_seroincidence()</code> and <code>est_seroincidence_by()</code> gain a <code>method</code> argument selecting how several biomarkers are combined. The new <code>method = "joint"</code> fits the model the methodology article describes: each person’s biomarkers are conditionally independent <em>given</em> their time since infection, so their densities multiply inside one integral over that shared latent time (implemented in C, <code>src/serocalc_joint.c</code>). The default, <code>method = "composite"</code>, is unchanged: it sums the per-biomarker marginal log-likelihoods, which gives each biomarker its own latent time (a composite/independence likelihood — see <a href="https://github.com/UCD-SERG/serocalculator/issues/637">#637</a>) and reproduces previous results exactly. The joint likelihood needs <code>pop_data</code> to identify people (see <code>ids_varname()</code>), so that each person’s readings can be paired, a noise model for every biomarker, and the same posterior draws (<code>iter</code>) for every biomarker. Because it is a genuine likelihood, its Hessian-based standard error is valid without the <code>cluster_var = ids_varname(pop_data)</code> correction the composite likelihood calls for. The methodology article’s “Multiple biomarkers” section now compares the two on simulated data with known incidence. (<a href="https://github.com/UCD-SERG/serocalculator/issues/646">#646</a>)</li>
+<li><code>df_to_array()</code> is now exported, so other packages can reshape long-format data into an array without calling <code>serocalculator:::df_to_array()</code>.</li>
 </ul>
 </section>
 <section id="bug-fixes" class="level2">
 <h2 class="anchored" data-anchor-id="bug-fixes">Bug fixes</h2>
 <ul>
+<li><p><code>sim_pop_data_multi()</code> is now reproducible when it runs a single simulation (one <code>lambdas</code> value, one <code>sample_sizes</code> value and <code>nclus = 1</code>). <code>rngtools::RNGseq()</code> returns one bare state vector rather than a list of one in that case, and <code>array()</code> kept only its first element, so <code>rngtools::setRNG()</code> received an invalid state and results changed from run to run. (<a href="https://github.com/UCD-SERG/serocalculator/issues/554">#554</a>)</p></li>
+<li><p><code>autoplot()</code> on a <code>seroincidence.by</code> object fitted with <code>build_graph = FALSE</code> now reports its whole error message. The second half of the message (“<code>build_graph</code> was not <code>TRUE</code> in the call to <code>est_seroincidence_by()</code>”) was being passed to <code>cli::cli_abort()</code> as its <code>class</code> argument and dropped. (<a href="https://github.com/UCD-SERG/serocalculator/issues/606">#606</a>)</p></li>
+<li><p><code>?example_noise_params_sees</code> and <code>?example_noise_params_pk</code> now name the right class and row counts. Both <code>@format</code> sections called them <code>curve_params</code> objects built by <code>as_sr_params()</code>; they are <code>noise_params</code> objects built by <code>as_noise_params()</code>. The <code>example_noise_params_sees</code> section additionally carried <code>example_noise_params_pk</code>’s heading and its row count, so a 16-row dataset was documented as having 4 rows. (<a href="https://github.com/UCD-SERG/serocalculator/issues/680">#680</a>)</p></li>
+<li><p>The enteric fever article names the density that its 100-draw estimate coarsely approximates, and writes it <code>\operatorname{p}(y)</code> rather than <code>\rho(y)</code>. The article is an <code>.Rmd</code>, so it cannot include the <code>macros</code> submodule that <code>vignettes/methodology.qmd</code> pulls in, and <code>\dens</code> would not resolve there; <code>\operatorname{p}</code> is what that macro expands to. (<a href="https://github.com/UCD-SERG/serocalculator/issues/680">#680</a>)</p></li>
+<li><p><code>example_noise_params_sees</code> and <code>example_noise_params_pk</code> now match the OSF file they are generated from. <code>data-raw/example_noise_params_pk.R</code> builds both by downloading <code>hqy4v</code>, but the shipped <code>.rda</code> files came from an earlier state of it, so <code>y.high</code> read <code>5e+06</code> where the OSF file reads <code>1000</code>. Every other value already agreed. No estimate changes for any data the package ships or vendors: <code>y.high</code> is the upper limit of detection, and it decides only which observations are right-censored. The largest measured antibody concentration is about <code>135</code> under <code>data/</code> and about <code>219</code> in the cross-sectional data the enteric fever article vendors, so nothing is censored under either value. A user’s own reading above <code>1000</code> would be censored where it previously was not. <code>inst/extdata/example_noise_params.csv</code> and its <code>.rds</code> counterpart are regenerated to match: they hold the same four Pakistan rows, agreeing with <code>example_noise_params_pk</code> on every other column, so all three copies of these parameters now carry the same <code>y.high</code>. (<a href="https://github.com/UCD-SERG/serocalculator/issues/680">#680</a>)</p></li>
+<li><p><code>load_sr_params()</code> no longer reports every failure on a URL as “resource not available or has changed”. Only a failure to read the resource gets that message; errors from validating the downloaded data (or other problems, such as a damaged package installation) now surface with their real cause.</p></li>
 <li><p><code>method = "joint"</code> now refuses a <code>curve_params</code> that carries an <code>iter</code> column for some biomarkers but not others. Draws are paired by <code>iter</code> when every biomarker has it and by position when none does; with only some, the intended pairing is unknown, and the previous fallback to positional pairing silently combined draws that the biomarkers carrying <code>iter</code> showed to be ordered differently.</p></li>
 <li><p><code>n_t_steps</code> now rejects <code>Inf</code> and values above the largest R integer. These satisfied “a whole number at least 1” but became <code>NA</code> when coerced for the C call, which then failed with a message naming an argument position rather than the argument the caller had set.</p></li>
 <li><p>A joint fit’s log-likelihood graph (<code>build_graph = TRUE</code>) now uses the same <code>n_t_steps</code> the fit was optimized with. <code>est_seroincidence()</code>’s <code>...</code> is shared between <code>nlm()</code>’s control arguments and <code>log_likelihood()</code>’s, so the graph helpers were called with explicit arguments only and never saw a caller’s <code>n_t_steps</code>: the plotted curve was drawn at the default quadrature. No estimate was affected — the graph is a diagnostic.</p></li>
@@ -1266,10 +1262,9 @@ window.Quarto = {
 <li><code>sim_pop_data_multi()</code> gained a <code>sim_function</code> parameter (default <code>sim_pop_data</code>) so callers can select <code>sim_pop_data_2()</code> instead. (<a href="https://github.com/UCD-SERG/serocalculator/issues/393">#393</a>)</li>
 </ul>
 </section>
-<section id="documentation" class="level2">
-<h2 class="anchored" data-anchor-id="documentation">Documentation</h2>
+<section id="documentation-1" class="level2">
+<h2 class="anchored" data-anchor-id="documentation-1">Documentation</h2>
 <ul>
-<li><p>Reviewed the retired <code>_methods-continued.qmd</code> methodology draft, retained its useful explanation of how assay detection limits enter the likelihood, and removed the otherwise duplicated or outdated material. (<a href="https://github.com/UCD-SERG/serocalculator/issues/662">#662</a>)</p></li>
 <li><p>Split the methodology article’s combined “Likelihood and log-likelihood” definition into two separate, independently cross-referenceable definitions (<code>#def-likelihood</code>, <code>#def-log-likelihood</code>) — previously only the likelihood half had its own citable id.</p></li>
 <li><p>Formalized the “Cluster-robust standard errors” section of the methodology article: the sandwich estimator now cites Huber (1967), White (1980), and the clustered-data extension by Liang and Zeger (1986), and the Hessian, score function, and other definitions and results in that chapter are now stated as numbered, cross-referenced Quarto theorem/definition divs instead of informal prose.</p></li>
 <li><p>The methodology, scrub typhus, and antibody-response-model articles no longer fetch their example data from OSF at render time — the docs build was failing whenever OSF was unavailable, on PRs that never touched the affected vignettes. <code>n6cp3</code>, <code>hqy4v</code>, <code>u5gxh</code>, and <code>h5js4</code> are now vendored under <code>vignettes/precomputed/osf/</code>; the two chunks that only needed <code>rtw5k</code> filtered to <code>iter &lt; 50</code> now filter the already-bundled <code>typhoid_curves_nostrat_100</code> instead, since the two are identical once filtered, so no separate copy of <code>rtw5k</code> needed vendoring. (<a href="https://github.com/UCD-SERG/serocalculator/issues/648">#648</a>)</p></li>
@@ -1315,30 +1310,34 @@ window.Quarto = {
 <section id="internal" class="level2">
 <h2 class="anchored" data-anchor-id="internal">Internal</h2>
 <ul>
-<li>Added a regression test locking in that multi-biomarker <code>log_likelihood()</code> equals the sum of the per-biomarker values. This is the composite (independence) likelihood behavior described in <a href="https://github.com/UCD-SERG/serocalculator/issues/637">#637</a>: the code sums per-biomarker marginal log-likelihoods rather than integrating a shared latent infection time, and this identity should not change silently if that ever does. (<a href="https://github.com/UCD-SERG/serocalculator/issues/637">#637</a>)</li>
-<li>Regenerated <code>NAMESPACE</code> and <code>DESCRIPTION</code> with <code>roxygen2</code> 8.1.0, which groups each package’s <code>importFrom()</code> symbols into a single multi-line directive instead of one directive per symbol. The change is purely one of formatting: the exports, the S3 method registrations, the compiled-library declaration, and all 75 imports are unchanged. <code>docs-check</code> regenerates the documentation and fails when a tracked file differs afterward, so every run of it since <code>roxygen2</code> 8.1.0 was published on 2026-08-04 had failed. Green <code>docs-check</code> runs on other open pull requests are stale rather than contradictory: each of them predates that release. (<a href="https://github.com/UCD-SERG/serocalculator/issues/636">#636</a>)</li>
-<li>Disabled the <code>@claude</code> agent bot. <code>.github/workflows/claude.yml</code>’s reactive triggers are commented out and its job carries <code>if: false</code>, so no comment, issue, or review event invokes the agent, and neither does a manual dispatch (the reusable workflow runs unattended on <code>workflow_dispatch</code> by design). Reviews are the only Claude capability left, and they run on request only: automatic review on pull-request activity is off, and a review starts when a collaborator comments <code>/review</code> on a pull request. That dispatch now pins the review run to the pull request’s head branch, so its check-run lands on the right commit.</li>
-<li>Fixed two dead provenance links in workflow comments. <code>check-readme.yaml</code> cited a file that was deleted from <code>IndrajeetPatil/statsExpressions</code>’s default branch when its CI moved to reusable workflows; the citation is now pinned to a commit where the file exists. <code>test-coverage.yaml</code> cited a GitHub Actions <em>run</em> URL, which expires after roughly 90 days; it now cites the upstream workflow file.</li>
-<li>Removed <code>.github/CONTRIBUTING.Rmd</code>; <code>.github/CONTRIBUTING.md</code> is now the hand-maintained source. The <code>.Rmd</code> executed no code (its only chunk was <code>eval = FALSE</code>), so it rendered to markdown identical to a hand-written file while adding a source/generated pair with no CI check to keep the two in sync. (<a href="https://github.com/UCD-SERG/serocalculator/issues/613">#613</a>)</li>
-<li>Documentation website now renders HTML (primary), docx (download link on every page), and revealjs (slides for <code>methodology.qmd</code>) formats. Fixed the HTML/revealjs output-filename collision by specifying <code>output-file: methodology-slides.html</code> for revealjs in <code>methodology.qmd</code>’s frontmatter; docx goes in <code>_metadata.yml</code> globally since <code>.docx</code> has no collision risk. (<a href="https://github.com/UCD-SERG/serocalculator/issues/503">#503</a>)</li>
-<li>Added Codex repository guidance and R-package workflow skills. (<a href="https://github.com/UCD-SERG/serocalculator/issues/574">#574</a>)</li>
-<li><code>news.yaml</code> now calls the central <a href="https://github.com/d-morrison/gha"><code>d-morrison/gha</code></a> <code>check-news.yml@v2</code> reusable workflow (bumped from the initial <code>@v1</code> pin, which predated gha’s fix for this repo’s <code>no-changelog</code> label convention) instead of invoking <code>UCD-SERG/changelog-check-action@v2</code> directly. (<a href="https://github.com/UCD-SERG/serocalculator/issues/537">#537</a>, <a href="https://github.com/UCD-SERG/serocalculator/issues/593">#593</a>)</li>
-<li><code>claude.yml</code> and <code>claude-code-review.yml</code> now call the central <a href="https://github.com/d-morrison/gha"><code>d-morrison/gha</code></a> <code>claude.yml@v2</code> and <code>claude-code-review.yml@v2</code> reusable workflows instead of carrying their own copy of the agent/review machinery. (<a href="https://github.com/UCD-SERG/serocalculator/issues/549">#549</a>)</li>
-<li><code>docs.yaml</code> now calls the central <a href="https://github.com/d-morrison/gha"><code>d-morrison/gha</code></a> <code>altdoc-multiversion-docs.yml@v2</code> reusable workflow instead of carrying its own ~360-line copy of the build/deploy logic, and the local <code>.github/scripts/generate_version_dropdown.py</code> and <code>generate_multiversion_landing_page.py</code> copies are deleted in favor of the composite actions in that repo. Fixes made centrally now reach this package instead of stopping at <code>rpt</code>. Rewrote <code>.github/MULTI_VERSION_DOCS.md</code>, which still described the <code>pkgdown</code> setup replaced during the altdoc migration. (<a href="https://github.com/UCD-SERG/serocalculator/issues/595">#595</a>)</li>
-<li>The <code>methodology</code> vignette’s LaTeX macros now come from the shared <a href="https://github.com/d-morrison/macros"><code>d-morrison/macros</code></a> git submodule (included via <code>{{&lt; include ../macros/macros.qmd &gt;}}</code>) instead of a local <code>vignettes/articles/_macros.qmd</code>. The deck adopts the shared macro vocabulary (e.g.&nbsp;<code>\dens</code> for the density function in place of the local <code>\pdf</code>). (<a href="https://github.com/UCD-SERG/serocalculator/issues/534">#534</a>)</li>
-<li><code>claude-code-review.yml</code> now sets <code>allowed_bots: github-actions[bot]</code> so the review still runs (and posts feedback) when <code>claude.yml</code> re-dispatches it on an <code>@claude review</code> comment; previously the bot-initiated dispatch aborted with “Workflow initiated by non-human actor”.</li>
-<li><code>claude.yml</code> now grants the <code>@claude</code> agent the file tools (<code>Read</code>/<code>Glob</code>/<code>Grep</code>/<code>Edit</code>/<code>MultiEdit</code>/<code>Write</code>) in <code>--allowedTools</code>; previously the agent could run checks/git/gh but not edit files, so it fell back to posting diffs for manual application.</li>
-<li>Added the <code>iterate</code> Claude Code skill (<code>.claude/skills/iterate/</code>) for driving a PR to a clean review verdict.</li>
-<li>Ported the <code>@claude</code> agent and PR-review GitHub Actions workflows (plus Claude/Copilot config: <code>CLAUDE.md</code>, <code>.claude/</code> settings and slash commands, and path-scoped <code>.github/instructions/</code>) from the UCD-SERG <code>qwt</code> template, adapted to this package. (<a href="https://github.com/UCD-SERG/serocalculator/issues/523">#523</a>)</li>
-<li>Claude PR review workflow now skips (rather than hard-failing) when triggered by a bot (e.g.&nbsp;<code>claude[bot]</code> pushing a commit). (#519)</li>
-<li>Added the <code>lint-changed-lines</code> CI workflow (calling the reusable <a href="https://github.com/d-morrison/gha"><code>d-morrison/gha</code></a> <code>lint-changed-lines.yml@v2</code> workflow), which flags lint issues only on the lines a PR actually adds or modifies (rather than whole changed files, as <code>lint-changed-files</code> does). This lets lint rules be adopted or tightened incrementally as code is touched, instead of forcing a repo-wide reformat. Intended to replace <code>lint-changed-files</code> as the lint gate once branch protection is updated to require it. (<a href="https://github.com/UCD-SERG/serocalculator/issues/558">#558</a>)</li>
-<li>Removed <code>docs.yaml</code>’s job-level <code>concurrency:</code> group, which resolved to the same string as the workflow-level group on every non-<code>pull_request</code> event and so deadlocked the <code>docs</code> job: the run already held that group, so the job could never acquire it and was failed instantly with no logs. This blocked every versioned documentation deploy (<code>/dev/</code>, <code>/latest-tag/</code>, <code>/vX.Y.Z/</code>). The workflow-level group already serializes runs by PR number or ref. (<a href="https://github.com/UCD-SERG/serocalculator/issues/590">#590</a>)</li>
+<li><p>CI now installs JAGS 5 before the R dependencies, since <code>rjags</code> 5-6 refuses to build against Ubuntu’s apt JAGS 4. The workflows use <code>Morrison-Lab/gha</code>’s <code>setup-jags</code> action, and <code>lint-changed-lines</code> moves to <code>@v3</code> for its <code>install-jags</code> input.</p></li>
+<li><p><code>docs-check</code> now installs the <code>roxygen2</code> version that <code>DESCRIPTION</code> records, so a new <code>roxygen2</code> release no longer fails it on every pull request.</p></li>
+<li><p>The verbose-output snapshot test now masks <code>nlm()</code>‘s near-zero final gradient, and the serial-versus-parallel test compares the fits’ summaries with a tolerance, since both differed only in the last few digits across CI runs (<a href="https://github.com/UCD-SERG/serocalculator/issues/703">#703</a>). It also prints the changed documentation when it fails.</p></li>
+<li><p>Added a regression test locking in that multi-biomarker <code>log_likelihood()</code> equals the sum of the per-biomarker values. This is the composite (independence) likelihood behavior described in <a href="https://github.com/UCD-SERG/serocalculator/issues/637">#637</a>: the code sums per-biomarker marginal log-likelihoods rather than integrating a shared latent infection time, and this identity should not change silently if that ever does. (<a href="https://github.com/UCD-SERG/serocalculator/issues/637">#637</a>)</p></li>
+<li><p>Regenerated <code>NAMESPACE</code> and <code>DESCRIPTION</code> with <code>roxygen2</code> 8.1.0, which groups each package’s <code>importFrom()</code> symbols into a single multi-line directive instead of one directive per symbol. The change is purely one of formatting: the exports, the S3 method registrations, the compiled-library declaration, and all 75 imports are unchanged. <code>docs-check</code> regenerates the documentation and fails when a tracked file differs afterward, so every run of it since <code>roxygen2</code> 8.1.0 was published on 2026-08-04 had failed. Green <code>docs-check</code> runs on other open pull requests are stale rather than contradictory: each of them predates that release. (<a href="https://github.com/UCD-SERG/serocalculator/issues/636">#636</a>)</p></li>
+<li><p>Disabled the <code>@claude</code> agent bot. <code>.github/workflows/claude.yml</code>’s reactive triggers are commented out and its job carries <code>if: false</code>, so no comment, issue, or review event invokes the agent, and neither does a manual dispatch (the reusable workflow runs unattended on <code>workflow_dispatch</code> by design). Reviews are the only Claude capability left, and they run on request only: automatic review on pull-request activity is off, and a review starts when a collaborator comments <code>/review</code> on a pull request. That dispatch now pins the review run to the pull request’s head branch, so its check-run lands on the right commit.</p></li>
+<li><p>Fixed two dead provenance links in workflow comments. <code>check-readme.yaml</code> cited a file that was deleted from <code>IndrajeetPatil/statsExpressions</code>’s default branch when its CI moved to reusable workflows; the citation is now pinned to a commit where the file exists. <code>test-coverage.yaml</code> cited a GitHub Actions <em>run</em> URL, which expires after roughly 90 days; it now cites the upstream workflow file.</p></li>
+<li><p>Removed <code>.github/CONTRIBUTING.Rmd</code>; <code>.github/CONTRIBUTING.md</code> is now the hand-maintained source. The <code>.Rmd</code> executed no code (its only chunk was <code>eval = FALSE</code>), so it rendered to markdown identical to a hand-written file while adding a source/generated pair with no CI check to keep the two in sync. (<a href="https://github.com/UCD-SERG/serocalculator/issues/613">#613</a>)</p></li>
+<li><p>Documentation website now renders HTML (primary), docx (download link on every page), and revealjs (slides for <code>methodology.qmd</code>) formats. Fixed the HTML/revealjs output-filename collision by specifying <code>output-file: methodology-slides.html</code> for revealjs in <code>methodology.qmd</code>’s frontmatter; docx goes in <code>_metadata.yml</code> globally since <code>.docx</code> has no collision risk. (<a href="https://github.com/UCD-SERG/serocalculator/issues/503">#503</a>)</p></li>
+<li><p>Added Codex repository guidance and R-package workflow skills. (<a href="https://github.com/UCD-SERG/serocalculator/issues/574">#574</a>)</p></li>
+<li><p><code>news.yaml</code> now calls the central <a href="https://github.com/d-morrison/gha"><code>d-morrison/gha</code></a> <code>check-news.yml@v2</code> reusable workflow (bumped from the initial <code>@v1</code> pin, which predated gha’s fix for this repo’s <code>no-changelog</code> label convention) instead of invoking <code>UCD-SERG/changelog-check-action@v2</code> directly. (<a href="https://github.com/UCD-SERG/serocalculator/issues/537">#537</a>, <a href="https://github.com/UCD-SERG/serocalculator/issues/593">#593</a>)</p></li>
+<li><p><code>claude.yml</code> and <code>claude-code-review.yml</code> now call the central <a href="https://github.com/d-morrison/gha"><code>d-morrison/gha</code></a> <code>claude.yml@v2</code> and <code>claude-code-review.yml@v2</code> reusable workflows instead of carrying their own copy of the agent/review machinery. (<a href="https://github.com/UCD-SERG/serocalculator/issues/549">#549</a>)</p></li>
+<li><p><code>docs.yaml</code> now calls the central <a href="https://github.com/d-morrison/gha"><code>d-morrison/gha</code></a> <code>altdoc-multiversion-docs.yml@v2</code> reusable workflow instead of carrying its own ~360-line copy of the build/deploy logic, and the local <code>.github/scripts/generate_version_dropdown.py</code> and <code>generate_multiversion_landing_page.py</code> copies are deleted in favor of the composite actions in that repo. Fixes made centrally now reach this package instead of stopping at <code>rpt</code>. Rewrote <code>.github/MULTI_VERSION_DOCS.md</code>, which still described the <code>pkgdown</code> setup replaced during the altdoc migration. (<a href="https://github.com/UCD-SERG/serocalculator/issues/595">#595</a>)</p></li>
+<li><p>The <code>methodology</code> vignette’s LaTeX macros now come from the shared <a href="https://github.com/d-morrison/macros"><code>d-morrison/macros</code></a> git submodule (included via <code>{{&lt; include ../macros/macros.qmd &gt;}}</code>) instead of a local <code>vignettes/articles/_macros.qmd</code>. The deck adopts the shared macro vocabulary (e.g.&nbsp;<code>\dens</code> for the density function in place of the local <code>\pdf</code>). (<a href="https://github.com/UCD-SERG/serocalculator/issues/534">#534</a>)</p></li>
+<li><p><code>claude-code-review.yml</code> now sets <code>allowed_bots: github-actions[bot]</code> so the review still runs (and posts feedback) when <code>claude.yml</code> re-dispatches it on an <code>@claude review</code> comment; previously the bot-initiated dispatch aborted with “Workflow initiated by non-human actor”.</p></li>
+<li><p><code>claude.yml</code> now grants the <code>@claude</code> agent the file tools (<code>Read</code>/<code>Glob</code>/<code>Grep</code>/<code>Edit</code>/<code>MultiEdit</code>/<code>Write</code>) in <code>--allowedTools</code>; previously the agent could run checks/git/gh but not edit files, so it fell back to posting diffs for manual application.</p></li>
+<li><p>Added the <code>iterate</code> Claude Code skill (<code>.claude/skills/iterate/</code>) for driving a PR to a clean review verdict.</p></li>
+<li><p>Ported the <code>@claude</code> agent and PR-review GitHub Actions workflows (plus Claude/Copilot config: <code>CLAUDE.md</code>, <code>.claude/</code> settings and slash commands, and path-scoped <code>.github/instructions/</code>) from the UCD-SERG <code>qwt</code> template, adapted to this package. (<a href="https://github.com/UCD-SERG/serocalculator/issues/523">#523</a>)</p></li>
+<li><p>Claude PR review workflow now skips (rather than hard-failing) when triggered by a bot (e.g.&nbsp;<code>claude[bot]</code> pushing a commit). (#519)</p></li>
+<li><p>Added the <code>lint-changed-lines</code> CI workflow (calling the reusable <a href="https://github.com/d-morrison/gha"><code>d-morrison/gha</code></a> <code>lint-changed-lines.yml@v2</code> workflow), which flags lint issues only on the lines a PR actually adds or modifies (rather than whole changed files, as <code>lint-changed-files</code> does). This lets lint rules be adopted or tightened incrementally as code is touched, instead of forcing a repo-wide reformat. Intended to replace <code>lint-changed-files</code> as the lint gate once branch protection is updated to require it. (<a href="https://github.com/UCD-SERG/serocalculator/issues/558">#558</a>)</p></li>
+<li><p>Removed <code>docs.yaml</code>’s job-level <code>concurrency:</code> group, which resolved to the same string as the workflow-level group on every non-<code>pull_request</code> event and so deadlocked the <code>docs</code> job: the run already held that group, so the job could never acquire it and was failed instantly with no logs. This blocked every versioned documentation deploy (<code>/dev/</code>, <code>/latest-tag/</code>, <code>/vX.Y.Z/</code>). The workflow-level group already serializes runs by PR number or ref. (<a href="https://github.com/UCD-SERG/serocalculator/issues/590">#590</a>)</p></li>
 </ul>
 </section>
 <section id="bug-fixes-1" class="level2">
 <h2 class="anchored" data-anchor-id="bug-fixes-1">Bug fixes</h2>
 <ul>
 <li><code>sim_pop_data()</code> and <code>sim_pop_data_multi()</code> now produce identical results across operating systems. Simulated inter-infection times are now rounded to whole days, so the number of random draws consumed no longer depends on platform-specific floating-point results of <code>log()</code> (which previously shifted the random-number stream out of sync and made simulated values, and their snapshots, differ between macOS, Windows, and Linux). Simulated values change slightly as a result of this fix. (<a href="https://github.com/UCD-SERG/serocalculator/issues/447">#447</a>)</li>
+<li>Cluster-robust standard errors now treat multiple <code>cluster_var</code> columns as multi-way clustering instead of collapsing them to a single interaction. One-way subset terms now use the CR1 small-sample correction by default, the floor to model-based variance is optional, and debug output now exposes the multi-way variance decomposition used in the final standard error. A negative multi-way variance estimate is now floored at 0 (with a warning) instead of producing <code>NaN</code> standard errors, and an unavailable subset variance (for example from a degenerate Hessian) now warns and yields a missing standard error, instead of a silent <code>NaN</code>. With <code>floor_to_standard = TRUE</code> it falls back to the model-based variance instead, unless that variance is itself unusable (e.g.&nbsp;from the same degenerate Hessian), in which case it also yields a missing standard error. (<a href="https://github.com/UCD-SERG/serocalculator/issues/543">#543</a>)</li>
 <li>Corrected default axis labels in <code>strat_ests_barplot()</code> (<code>xlab</code>) and <code>strat_ests_scatterplot()</code> (<code>ylab</code>) to say “seroincidence” rather than “seroconversion”/“incidence”.</li>
 <li><code>load_noise_params()</code> and <code>load_sr_params()</code> now fail gracefully with informative messages when internet resources are unavailable, complying with CRAN policy (<a href="https://github.com/UCD-SERG/serocalculator/issues/505">#505</a>)</li>
 <li>Added Version Crosswalk article to pkgdown website to help users migrate code from v1.3.0 to v1.4.0
@@ -1819,15 +1818,50 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1906,7 +1940,8 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1915,8 +1950,69 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1930,6 +2026,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2092,44 +2189,54 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2227,6 +2334,9 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

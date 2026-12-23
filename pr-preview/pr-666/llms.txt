@@ -18,6 +18,7 @@
 - [check_pop_data()](https://ucd-serg.github.io/serocalculator/man/check_pop_data.html): Check the formatting of a cross-sectional antibody survey dataset.
 - [compare_seroincidence()](https://ucd-serg.github.io/serocalculator/man/compare_seroincidence.html): Compare seroincidence rates between two groups
 - [curve_app()](https://ucd-serg.github.io/serocalculator/man/curve_app.html): Launch the interactive Shiny app for the antigen-antibody kinetics model
+- [df_to_array()](https://ucd-serg.github.io/serocalculator/man/df_to_array.html): Convert a data.frame (or tibble) into a multidimensional array
 - [est_seroincidence()](https://ucd-serg.github.io/serocalculator/man/est_seroincidence.html): Find the maximum likelihood estimate of the incidence rate parameter
 - [est_seroincidence_by()](https://ucd-serg.github.io/serocalculator/man/est_seroincidence_by.html): Estimate Seroincidence
 - [est_seroincidence_by_cached()](https://ucd-serg.github.io/serocalculator/man/est_seroincidence_by_cached.html): Estimate seroincidence by stratum, caching the result on disk

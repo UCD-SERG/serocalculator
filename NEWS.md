@@ -1,5 +1,13 @@
 # serocalculator (development version)
 
+## Internal
+
+* The compiled routines are now registered with `R_forceSymbols()`,
+  and the R code passes the registered symbols to `.C()` instead of their names,
+  which clears the native routine registration NOTE
+  that R-devel added to `R CMD check`.
+  (#708)
+
 ## Documentation
 
 * The methodology article now states the time-since-infection distribution that

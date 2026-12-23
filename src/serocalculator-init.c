@@ -19,4 +19,6 @@ void R_init_serocalculator(DllInfo *dll)
 {
     R_registerRoutines(dll, CEntries, NULL, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
+    /* .C() callers must pass the registered symbol, not its name as a string */
+    R_forceSymbols(dll, TRUE);
 }

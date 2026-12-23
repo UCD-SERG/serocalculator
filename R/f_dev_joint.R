@@ -77,7 +77,7 @@ f_dev_joint <- function(
 .negloglik_joint <- function(lambda, inputs, n_t_steps, n_dropped = FALSE) {
   .validate_n_t_steps(n_t_steps)
   llpp <- .C(
-    "negloglik_joint",
+    negloglik_joint,
     res = as.double(0),
     lambda = as.double(lambda),
     y = as.double(inputs$y),

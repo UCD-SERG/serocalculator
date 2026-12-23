@@ -12,7 +12,7 @@ sim_noise_params <- tibble::tibble(
 )
 ```
 
-The assay limits censor measurements outside its quantifiable range.
+The assay's limits censor measurements outside its quantifiable range.
 The `y.low` value is the lower limit of detection, $L$,
 and `y.high` is the upper limit, $U$.
 A result reported at or below $L$
@@ -20,18 +20,19 @@ establishes only that the response lies in the lower interval.
 A result reported at or above $U$
 establishes only that it lies in the upper interval.
 
-Let $f_\lambda(y \mid a)$ and $F_\lambda(y \mid a)$
-be the model-implied density and cumulative distribution
-for a participant of age $a$,
-including the antibody-kinetics distribution and both noise sources.
-The intended noise-consistent likelihood contribution is
+The likelihood contribution $\Lik_i(\lambda)$
+of @prp-full-sample-likelihood uses the density of an exact reading.
+For a censored reading it is replaced by
+the probability of the censoring interval,
+for a participant of age $a_i$,
+including the antibody-kinetics distribution and both noise sources:
 
 $$
 \Lik_i(\lambda) =
 \begin{cases}
-F_\lambda(L \mid a_i), & y_i \le L, \\
-f_\lambda(y_i \mid a_i), & L < y_i < U, \\
-1 - F_\lambda(U \mid a_i), & y_i \ge U.
+\Pr\paren{Y \le L \mid a_i, \lambda}, & y_i \le L, \\
+\dens_\lambda(Y = y_i \mid a_i), & L < y_i < U, \\
+\Pr\paren{Y \ge U \mid a_i, \lambda}, & y_i \ge U.
 \end{cases}
 $$
 
@@ -39,9 +40,12 @@ Thus, a threshold-reported result contributes
 the probability of its entire censoring interval,
 rather than the density at an arbitrarily substituted boundary value.
 
-As implemented in `serocalculator` 1.4.1.9052
-(verified 2026-12-23 on the package source),
-measurement noise is included for uncensored and lower-censored observations
-but is inadvertently omitted from the upper-censored contribution.
+The default composite likelihood (`method = "composite"`)
+does not yet fully follow this for upper-censored readings:
+it includes measurement noise for uncensored and lower-censored observations
+but omits it from the upper-censored contribution.
+`method = "joint"` is not affected.
+The simulation in this article sets `eps = 0`,
+so the omission does not change its results.
 Issue [#664](https://github.com/UCD-SERG/serocalculator/issues/664)
-tracks the correction needed to make that branch conform to the equation above.
+tracks the correction.

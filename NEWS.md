@@ -5,9 +5,9 @@
 * Reviewed the dormant `_methods-continued.qmd` methodology draft,
   added its explanation of how assay detection limits enter the likelihood
   to the methodology article, and removed the draft.
-  That includes the draft's derivation of the age-corrected density that
-  `src/serocalc.c` evaluates, which the rendered article does not yet show
-  (#679). (#662)
+  Removing the draft also removes its derivation of the age-corrected density
+  that `src/serocalc.c` evaluates.
+  The rendered article does not yet show that density (#679). (#662)
 
 * The enteric fever article's "Load data" paragraph no longer promises to pull
   data from OSF while the code below it loads bundled objects. (#680)

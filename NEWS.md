@@ -83,6 +83,11 @@
   in that case, and `array()` kept only its first element, so
   `rngtools::setRNG()` received an invalid state and results changed from run
   to run. (#554)
+* `autoplot()` on a `seroincidence.by` object fitted with
+  `build_graph = FALSE` now reports its whole error message.
+  The second half of the message ("`build_graph` was not `TRUE` in the call
+  to `est_seroincidence_by()`") was being passed to `cli::cli_abort()` as its
+  `class` argument and dropped. (#606)
 
 * `?example_noise_params_sees` and `?example_noise_params_pk` now name the
   right class and row counts.

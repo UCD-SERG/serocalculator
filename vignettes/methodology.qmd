@@ -473,6 +473,70 @@ Its rate parameter $\lambda$ is the incidence rate of @def-incidence,
 and that is what makes $T$ worth recovering.
 :::
 
+{{< slidebreak >}}
+
+```{r}
+#| label: fig-time-since-infection
+#| echo: false
+#| fig-width: 7
+#| fig-height: 3.2
+#| fig-cap: >
+#|   Density of time since last infection for a 10-year-old,
+#|   under the exponential model (truncated at age 10)
+#|   and the @Teunis_2020 model that `serocalculator` uses,
+#|   at three incidence rates.
+#|   Both forms put the same probability on "never infected",
+#|   which is not drawn.
+#|   Vertical scales differ between panels.
+#| fig-alt: >
+#|   Three line plots of density against years since last infection,
+#|   from 0 to 10.
+#|   At 0.01 infections per person-year the two curves are almost flat
+#|   and nearly coincide.
+#|   At 0.1 the exponential curve starts higher and falls more steeply,
+#|   and the curves cross near the middle.
+#|   At 0.5 both fall steeply and nearly coincide.
+library(ggplot2)
+age <- 10
+years <- seq(from = 0, to = age, length.out = 201)
+rates <- c(0.01, 0.1, 0.5)
+forms <- c("Exponential", "Teunis and van Eijkeren (2020)")
+
+density_grid <-
+  tidyr::expand_grid(rate = rates, t = years, form = forms) |>
+  dplyr::mutate(
+    p_never = exp(-rate * age),
+    simple = stats::dexp(t, rate = rate),
+    corrected = (1 - p_never) * (simple + p_never / age),
+    density = dplyr::if_else(form == "Exponential", simple, corrected),
+    form = factor(form, levels = forms),
+    panel = paste(rate, "infections per person-year")
+  )
+
+line_colors <- c("Exponential" = "#2a78d6", "Teunis and van Eijkeren (2020)" = "#eb6834")
+line_types <- c("Exponential" = "dashed", "Teunis and van Eijkeren (2020)" = "solid")
+
+density_grid |>
+  ggplot() +
+  aes(x = t, y = density, color = form, linetype = form) +
+  geom_line(linewidth = 0.8) +
+  facet_wrap(vars(panel), scales = "free_y") +
+  scale_color_manual(values = line_colors) +
+  scale_linetype_manual(values = line_types) +
+  expand_limits(y = 0) +
+  labs(
+    x = "Years since last infection",
+    y = "Probability density (per year)",
+    color = NULL,
+    linetype = NULL
+  ) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+    legend.key.width = grid::unit(1.2, "cm")
+  )
+```
+
 ::: notes
 Both forms put probability $\expf{-\lambda a}$ on "never infected".
 They differ in how the rest is spread over $[0,a]$.

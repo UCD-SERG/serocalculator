@@ -2,7 +2,7 @@
 
 ## Documentation
 
-* Reviewed the unrendered `_methods-continued.qmd` methodology draft,
+* Reviewed the dormant `_methods-continued.qmd` methodology draft,
   added its explanation of how assay detection limits enter the likelihood
   to the methodology article, and removed the draft.
   That includes the draft's derivation of the age-corrected density that

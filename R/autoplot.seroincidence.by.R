@@ -48,9 +48,12 @@ autoplot.seroincidence.by <- function(
 
   if (!attr(object, "graphs_included")) {
     cli::cli_abort(
-      paste0(
-        "Graphs cannot be extracted; ",
-        "`build_graph` was not `TRUE` in the call to `est_seroincidence_by()`"
+      c(
+        "x" = "Graphs cannot be extracted.",
+        "i" = paste0(
+          "`build_graph` was not `TRUE` in the call to ",
+          "`est_seroincidence_by()`."
+        )
       )
     )
   }

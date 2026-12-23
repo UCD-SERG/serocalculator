@@ -77,6 +77,12 @@
 
 ## Bug fixes
 
+* `sim_pop_data_multi()` is now reproducible when it runs a single simulation
+  (one `lambdas` value, one `sample_sizes` value and `nclus = 1`).
+  `rngtools::RNGseq()` returns one bare state vector rather than a list of one
+  in that case, and `array()` kept only its first element, so
+  `rngtools::setRNG()` received an invalid state and results changed from run
+  to run. (#554)
 * `autoplot()` on a `seroincidence.by` object fitted with
   `build_graph = FALSE` now reports its whole error message.
   The second half of the message ("`build_graph` was not `TRUE` in the call

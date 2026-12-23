@@ -10,19 +10,12 @@
 
 ## Documentation
 
-* The methodology article's dormant "Backward recurrence time" derivation
-  (`vignettes/methodology/_methods-continued.qmd`) now says which model it
-  describes.
-  It derived the infinite-horizon density of Teunis et al. (2012), which
-  `seroincidence` 1.x implemented and this package does not, and presented it
-  as what `est_seroincidence()` computes.
-  The page now also derives the age-corrected density of Teunis and van
-  Eijkeren (2020) that `src/serocalc.c` actually evaluates, states the
-  implementation's mass accounting, and notes that the engine is Poisson-only
-  and uses a decay-only power-law seroresponse curve.
-  The omitted correction term carries between roughly a fifth and three fifths
-  of the backward-recurrence density at the incidence rates these data produce.
-  (#679)
+* Reviewed the dormant `_methods-continued.qmd` methodology draft,
+  added its explanation of how assay detection limits enter the likelihood
+  to the methodology article, and removed the draft.
+  Removing the draft also removes its derivation of the age-corrected density
+  that `src/serocalc.c` evaluates.
+  The rendered article does not yet show that density (#679). (#662)
 
 * The enteric fever article's "Load data" paragraph no longer promises to pull
   data from OSF while the code below it loads bundled objects. (#680)

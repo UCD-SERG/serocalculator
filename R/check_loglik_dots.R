@@ -35,7 +35,8 @@
     cli::cli_abort(
       c(
         "{.fun log_likelihood} accepts only named arguments in {.arg ...}.",
-        "x" = "{sum(unnamed)} argument{?s} {?was/were} passed without a name."
+        "x" = "{cli::qty(sum(unnamed))}{sum(unnamed)} argument{?s}
+        {?was/were} passed without a name."
       ),
       class = "unused_loglik_args",
       call = rlang::caller_env()

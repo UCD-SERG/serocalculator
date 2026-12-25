@@ -35,7 +35,6 @@
 #'
 #' @return a [numeric] scalar: the density of `y` at `age`
 #' @keywords internal
-#' @noRd
 .dens_time_since_infection <- function(y, age, lambda, y1, alpha, d) {
   y_at_age <- y1 / (1 + d * y1^d * alpha * age)^(1 / d)
 

@@ -22,7 +22,6 @@
 #'
 #' @return a [numeric] scalar: the probability of a level at or below `y`
 #' @keywords internal
-#' @noRd
 .prob_time_since_infection <- function(y, age, lambda, y1, alpha, d) {
   if (y > y1) {
     return(1)

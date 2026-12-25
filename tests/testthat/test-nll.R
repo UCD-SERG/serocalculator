@@ -81,7 +81,11 @@ oracle_inputs <- function(n_subjects = 30) {
 
 # Compare the C engine with the oracle on one set of inputs.
 expect_oracle_agreement <- function(lambda, inputs, noise_params = NULL) {
-  noise_params <- noise_params %||% inputs$noise_params
+  # not `%||%`, which base R only gained in 4.4 while this package
+  # supports 4.1
+  if (is.null(noise_params)) {
+    noise_params <- inputs$noise_params
+  }
   testthat::expect_equal(
     f_dev(
       lambda = lambda,

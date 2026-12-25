@@ -1,12 +1,17 @@
 #' Compare seroincidence rates between two groups
 #'
 #' @description
-#' Perform a two-sample z-test to compare seroincidence rates between
-#' two groups. Since we use maximum likelihood estimation (MLE) for each
+#' Compare seroincidence rates between two groups with a two-sample test.
+#' Since we use maximum likelihood estimation (MLE) for each
 #' seroincidence estimate and estimates from different strata or data sets
-#' are uncorrelated, we can use a simple two-sample z-test using the
-#' Gaussian distribution. The standard error for the difference is computed
+#' are uncorrelated, the standard error for the difference is computed
 #' by adding the estimated variances and taking the square root.
+#' Where both estimates have model-based standard errors,
+#' the statistic is compared against the Gaussian distribution.
+#' Where either has a cluster-robust standard error,
+#' it is compared against the t distribution instead,
+#' on the smaller of the two fits' (number of clusters - 1)
+#' degrees of freedom, for the reasons given in [summary.seroincidence()].
 #'
 #' @param x A `"seroincidence"` object from [est_seroincidence()] or
 #'   a `"seroincidence.by"` object from [est_seroincidence_by()]
@@ -17,10 +22,22 @@
 #' @param verbose Logical indicating whether to print verbose messages
 #'   (default = FALSE)
 #' @param ... Additional arguments (currently unused)
+#' @param ci_dist reference distribution for the p-value and the confidence
+#'   interval, when either estimate's standard error is cluster-robust:
+#'   * `"t"` (the default) uses the t distribution,
+#'     on the smaller of the two fits' (number of clusters - 1)
+#'     degrees of freedom.
+#'   * `"normal"` uses the Gaussian distribution,
+#'     which makes the interval too narrow, and the p-value too small,
+#'     when either fit has few clusters.
+#'
+#'   Has no effect when both standard errors are model-based.
+#'   Where either fit has a single cluster, its standard error is missing,
+#'   so the p-value and the interval are missing under either setting.
 #'
 #' @details
 #' When comparing two single `"seroincidence"` objects, this function performs a
-#' two-sample z-test and returns results in the standard `htest` format.
+#' two-sample test and returns results in the standard `htest` format.
 #'
 #' When applied to a `"seroincidence.by"` object (stratified estimates),
 #' the function compares all pairs of strata and returns a nicely formatted
@@ -28,10 +45,13 @@
 #' and confidence intervals.
 #'
 #' The test statistic is computed as:
-#' \deqn{z = \frac{\lambda_1 - \lambda_2}{\sqrt{SE_1^2 + SE_2^2}}}
+#' \deqn{\frac{\lambda_1 - \lambda_2}{\sqrt{SE_1^2 + SE_2^2}}}
 #'
 #' where \eqn{\lambda_1} and \eqn{\lambda_2} are the estimated incidence rates,
 #' and \eqn{SE_1} and \eqn{SE_2} are their standard errors.
+#' It is the `z` statistic of a two-sample z-test when both standard errors
+#' are model-based, and the `t` statistic of a two-sample t-test when either
+#' is cluster-robust.
 #'
 #' @return
 #' * When comparing two `"seroincidence"` objects: An object of class
@@ -39,7 +59,9 @@
 #'   and estimates.
 #' * When applied to a `"seroincidence.by"` object: A [tibble::tibble()]
 #'   with columns for each pair of strata, the difference in incidence rates,
-#'   standard error, z-statistic, p-value, and confidence interval bounds.
+#'   standard error, the statistic, its degrees of freedom (`NA` where the
+#'   statistic is compared against the Gaussian distribution), p-value, and
+#'   confidence interval bounds.
 #'
 #' @export
 #' @examples
@@ -47,21 +69,23 @@
 #' # See inst/examples/exm-compare_seroincidence.R for complete examples
 #' }
 compare_seroincidence <- function(
-    x,
-    y = NULL,
-    coverage = 0.95,
-    verbose = FALSE,
-    ...) {
+  x,
+  y = NULL,
+  coverage = 0.95,
+  verbose = FALSE,
+  ci_dist = c("t", "normal"),
+  ...) {
   UseMethod("compare_seroincidence")
 }
 
 #' @export
 compare_seroincidence.default <- function(
-    x,
-    y = NULL,
-    coverage = 0.95,
-    verbose = FALSE,
-    ...) {
+  x,
+  y = NULL,
+  coverage = 0.95,
+  verbose = FALSE,
+  ci_dist = c("t", "normal"),
+  ...) {
   cli::cli_abort(
     c(
       paste0(
@@ -77,11 +101,16 @@ compare_seroincidence.default <- function(
 #' @describeIn compare_seroincidence Compare two single seroincidence
 #'   estimates
 compare_seroincidence.seroincidence <- function(
-    x,
-    y = NULL,
-    coverage = 0.95,
-    verbose = FALSE,
-    ...) {
+  x,
+  y = NULL,
+  coverage = 0.95,
+  verbose = FALSE,
+  ci_dist = c("t", "normal"),
+  ...) {
+  # matched before the summaries below, whose few-cluster warnings would
+  # otherwise print ahead of an error about this argument
+  ci_dist <- match.arg(ci_dist)
+
   if (is.null(y)) {
     cli::cli_abort(
       c(
@@ -107,39 +136,36 @@ compare_seroincidence.seroincidence <- function(
   sum_x <- summary(x, coverage = coverage, verbose = FALSE)
   sum_y <- summary(y, coverage = coverage, verbose = FALSE)
 
-  # Extract estimates and standard errors
-  lambda_1 <- sum_x$incidence.rate
-  lambda_2 <- sum_y$incidence.rate
-  se_1 <- sum_x$SE
-  se_2 <- sum_y$SE
+  test <- .compare_two_rates(
+    lambda_1 = sum_x$incidence.rate,
+    lambda_2 = sum_y$incidence.rate,
+    se_1 = sum_x$SE,
+    se_2 = sum_y$SE,
+    cluster_counts = .reported_cluster_counts(sum_x, sum_y),
+    coverage = coverage,
+    ci_dist = ci_dist
+  )
 
-  # Compute difference and its standard error
-  diff <- lambda_1 - lambda_2
-  se_diff <- sqrt(se_1^2 + se_2^2)
-
-  # Compute z-statistic and p-value
-  z_stat <- diff / se_diff
-  p_value <- 2 * stats::pnorm(-abs(z_stat))
-
-  # Compute confidence interval for the difference
-  alpha <- 1 - coverage
-  z_crit <- stats::qnorm(1 - alpha / 2)
-  ci_lower <- diff - z_crit * se_diff
-  ci_upper <- diff + z_crit * se_diff
+  on_t <- !is.na(test$df)
 
   # Create htest object
   result <- list(
-    statistic = c(z = z_stat),
-    p.value = p_value,
+    statistic = stats::setNames(test$statistic, if (on_t) "t" else "z"),
+    parameter = if (on_t) c(df = test$df),
+    p.value = test$p_value,
     estimate = c(
-      "incidence rate 1" = lambda_1,
-      "incidence rate 2" = lambda_2,
-      "difference" = diff
+      "incidence rate 1" = sum_x$incidence.rate,
+      "incidence rate 2" = sum_y$incidence.rate,
+      "difference" = test$difference
     ),
-    conf.int = c(ci_lower, ci_upper),
+    conf.int = c(test$ci_lwr, test$ci_upr),
     null.value = c("difference in incidence rates" = 0),
     alternative = "two.sided",
-    method = "Two-sample z-test for difference in seroincidence rates",
+    method = paste(
+      "Two-sample",
+      if (on_t) "t-test" else "z-test",
+      "for difference in seroincidence rates"
+    ),
     data.name = paste("seroincidence estimates")
   )
 
@@ -153,11 +179,14 @@ compare_seroincidence.seroincidence <- function(
 #' @describeIn compare_seroincidence Compare all pairs of stratified
 #'   seroincidence estimates
 compare_seroincidence.seroincidence.by <- function(
-    x,
-    y = NULL,
-    coverage = 0.95,
-    verbose = FALSE,
-    ...) {
+  x,
+  y = NULL,
+  coverage = 0.95,
+  verbose = FALSE,
+  ci_dist = c("t", "normal"),
+  ...) {
+  ci_dist <- match.arg(ci_dist)
+
   if (!is.null(y)) {
     cli::cli_warn(
       c(
@@ -199,22 +228,16 @@ compare_seroincidence.seroincidence.by <- function(
       # Extract data for this pair
       lambda_1 <- sum_x$incidence.rate[i]
       lambda_2 <- sum_x$incidence.rate[j]
-      se_1 <- sum_x$SE[i]
-      se_2 <- sum_x$SE[j]
 
-      # Compute difference and its standard error
-      diff <- lambda_1 - lambda_2
-      se_diff <- sqrt(se_1^2 + se_2^2)
-
-      # Compute z-statistic and p-value
-      z_stat <- diff / se_diff
-      p_value <- 2 * stats::pnorm(-abs(z_stat))
-
-      # Compute confidence interval for the difference
-      alpha <- 1 - coverage
-      z_crit <- stats::qnorm(1 - alpha / 2)
-      ci_lower <- diff - z_crit * se_diff
-      ci_upper <- diff + z_crit * se_diff
+      test <- .compare_two_rates(
+        lambda_1 = lambda_1,
+        lambda_2 = lambda_2,
+        se_1 = sum_x$SE[i],
+        se_2 = sum_x$SE[j],
+        cluster_counts = .reported_cluster_counts(sum_x[i, ], sum_x[j, ]),
+        coverage = coverage,
+        ci_dist = ci_dist
+      )
 
       # Store comparison results
       comparison <- tibble::tibble(
@@ -222,12 +245,13 @@ compare_seroincidence.seroincidence.by <- function(
         Stratum_2 = sum_x$Stratum[j],
         incidence.rate.1 = lambda_1,
         incidence.rate.2 = lambda_2,
-        difference = diff,
-        SE = se_diff,
-        z.statistic = z_stat,
-        p.value = p_value,
-        CI.lwr = ci_lower,
-        CI.upr = ci_upper
+        difference = test$difference,
+        SE = test$se,
+        statistic = test$statistic,
+        df = test$df,
+        p.value = test$p_value,
+        CI.lwr = test$ci_lwr,
+        CI.upr = test$ci_upr
       )
 
       # Add stratum variables

@@ -10,6 +10,44 @@
   They used to be accepted without a message,
   so a misspelling such as `n_cores` for `num_cores` had no effect (#630).
 
+## Changes to confidence intervals
+
+* The confidence intervals that `summary()` reports for a clustered fit
+  now use the t distribution with (number of clusters - 1) degrees of freedom,
+  rather than the normal distribution (#697).
+  The normal distribution makes those intervals too narrow
+  when there are few clusters,
+  because a cluster-robust standard error is itself imprecise.
+  Pass `ci_dist = "normal"` to get the old intervals.
+  Intervals for a fit without `cluster_var` are unchanged.
+* `summary()` now reports the number of clusters for a clustered fit,
+  in a new `n_clusters` column,
+  and warns when there are fewer than 30 of them,
+  naming the cluster variable with the fewest (#697).
+* `summary()` now reports a missing standard error, rather than a tiny one,
+  for a cluster-robust fit with a single cluster,
+  unless `floor_to_standard = TRUE` replaced that variance
+  with the model-based one (#697).
+  A single cluster's variance measures no variation between clusters,
+  and `compare_seroincidence()` turned the old value into a p-value of 0.
+* `compare_seroincidence()` now compares its statistic against the t
+  distribution, and takes the same `ci_dist` argument, whenever either
+  estimate's standard error is cluster-robust (#711).
+  The degrees of freedom are the smaller of the two fits' cluster counts,
+  less one, which is the conservative choice;
+  the `htest` it returns names its statistic `t` and carries those degrees of
+  freedom, and the stratified comparison gains a `df` column.
+  Comparisons of unclustered fits are unchanged.
+  Where either fit has a single cluster, the p-value and the interval are
+  missing rather than computed from a standard error that is itself missing.
+  The stratified comparison's `z.statistic` column is renamed `statistic`,
+  since it now holds a t statistic for a clustered comparison;
+  code that reads that column by name needs updating (#711).
+  In 300 simulated comparisons of two independent samples drawn from the
+  same process, at a nominal 5% level, the normal reference distribution
+  rejected 7.3% of the time with 5 clusters per sample,
+  where the t distribution rejected 0.3%.
+
 ## CRAN readiness
 
 * `{readr}`, `{fs}`, and `{forcats}` are now imported rather than suggested.

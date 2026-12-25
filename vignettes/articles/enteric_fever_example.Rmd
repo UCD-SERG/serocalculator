@@ -328,7 +328,9 @@ autoplot(
 
 ## Comparing Seroincidence Rates
 
-After estimating seroincidence rates across different groups, we may want to statistically compare these rates to determine if observed differences are significant. The `compare_seroincidence()` function performs two-sample z-tests to compare seroincidence rates.
+After estimating seroincidence rates across different groups, we may want to statistically compare these rates to determine if observed differences are significant.
+The `compare_seroincidence()` function performs two-sample tests to compare seroincidence rates:
+a z-test where both estimates have model-based standard errors, and a t-test where either is cluster-robust.
 
 ### Comparing Two Individual Estimates
 
@@ -356,7 +358,12 @@ comparison <- compare_seroincidence(est_bangladesh, est_nepal)
 print(comparison)
 ```
 
-The output follows the standard `htest` format in R, providing the z-statistic, p-value, estimates for both groups, and a confidence interval for the difference in incidence rates.
+The output follows the standard `htest` format in R, providing the test statistic, p-value, estimates for both groups, and a confidence interval for the difference in incidence rates.
+Where either estimate used `cluster_var`, the statistic is a `t` statistic,
+compared against the t distribution on the smaller of the two fits' (number of clusters - 1) degrees of freedom.
+Otherwise it is a `z` statistic.
+A cluster-robust standard error is itself imprecise when clusters are few, and the t distribution allows for that.
+The section on cluster-robust standard errors below explains why.
 
 ### Comparing All Pairs of Stratified Estimates
 
@@ -375,7 +382,8 @@ This produces a table with one row for each pairwise comparison, showing:
 - Incidence rates for each group
 - The difference in rates
 - Standard error of the difference
-- Z-statistic
+- The test statistic
+- Its degrees of freedom, `NA` where the statistic is compared against the Gaussian distribution
 - P-value
 - 95% confidence interval for the difference
 
@@ -391,7 +399,7 @@ The `serocalculator` package supports cluster-robust standard error estimation t
 
 The SEES data includes cluster identifiers (`cluster` for geographic clusters, `catchment` for health facility catchment areas, and `Country`). These variables are nested: clusters are nested within catchments, which are nested within countries. We can use these to account for within-cluster correlation:
 
-```{r clustering_example}
+```{r clustering_example, warning = FALSE}
 # Account for geographic clustering
 # Clusters in the SEES data represent geographic areas
 # Use Pakistan data for this example
@@ -426,7 +434,7 @@ The mathematical details of cluster-robust standard errors are explained in the 
 
 Clustering can also be combined with stratified analysis using `est_seroincidence_by()`:
 
-```{r clustering_stratified}
+```{r clustering_stratified, warning = FALSE}
 # Stratified analysis by catchment with cluster adjustment
 # Use Pakistan data for this example
 est_catchment_clustered <- est_seroincidence_by(
@@ -461,14 +469,17 @@ When cluster-robust standard errors are used:
 
 - **Point estimates** (incidence rates) remain unchanged
 - **Standard errors** typically increase by 5-15% to reflect within-cluster correlation
-- The `summary()` output includes a `se_type` column indicating "cluster-robust" vs "standard"
+- The `summary()` output includes a `se_type` column indicating "cluster-robust" vs "standard", and an `n_clusters` column counting the clusters
+- Confidence intervals use the t distribution with `n_clusters - 1` degrees of freedom, which widens them further when clusters are few
+- `summary()` warns when a fit has fewer than 30 clusters, as the `cluster` variable has in every stratum here, because a cluster-robust standard error from few clusters is imprecise and tends to be too small
+  (those warnings are suppressed in this article's output for readability)
 - Confidence intervals appropriately widen to account for reduced effective sample size
 
 ### Cluster-Robust Country Comparisons
 
 For our main findings comparing all three countries, we should use cluster-robust standard errors to properly account for the geographic clustering in the SEES study:
 
-```{r cluster_robust_country_comparison}
+```{r cluster_robust_country_comparison, warning = FALSE}
 # Estimate seroincidence for Bangladesh with cluster adjustment
 est_bangladesh_clustered <- est_seroincidence(
   pop_data = xs_data |> filter(Country == "Bangladesh"),

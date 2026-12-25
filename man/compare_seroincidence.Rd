@@ -6,11 +6,32 @@
 \alias{compare_seroincidence.seroincidence.by}
 \title{Compare seroincidence rates between two groups}
 \usage{
-compare_seroincidence(x, y = NULL, coverage = 0.95, verbose = FALSE, ...)
+compare_seroincidence(
+  x,
+  y = NULL,
+  coverage = 0.95,
+  verbose = FALSE,
+  ci_dist = c("t", "normal"),
+  ...
+)
 
-\method{compare_seroincidence}{seroincidence}(x, y = NULL, coverage = 0.95, verbose = FALSE, ...)
+\method{compare_seroincidence}{seroincidence}(
+  x,
+  y = NULL,
+  coverage = 0.95,
+  verbose = FALSE,
+  ci_dist = c("t", "normal"),
+  ...
+)
 
-\method{compare_seroincidence}{seroincidence.by}(x, y = NULL, coverage = 0.95, verbose = FALSE, ...)
+\method{compare_seroincidence}{seroincidence.by}(
+  x,
+  y = NULL,
+  coverage = 0.95,
+  verbose = FALSE,
+  ci_dist = c("t", "normal"),
+  ...
+)
 }
 \arguments{
 \item{x}{A \code{"seroincidence"} object from \code{\link[=est_seroincidence]{est_seroincidence()}} or
@@ -25,6 +46,21 @@ a \code{"seroincidence.by"} object from \code{\link[=est_seroincidence_by]{est_s
 \item{verbose}{Logical indicating whether to print verbose messages
 (default = FALSE)}
 
+\item{ci_dist}{reference distribution for the p-value and the confidence
+interval, when either estimate's standard error is cluster-robust:
+\itemize{
+\item \code{"t"} (the default) uses the t distribution,
+on the smaller of the two fits' (number of clusters - 1)
+degrees of freedom.
+\item \code{"normal"} uses the Gaussian distribution,
+which makes the interval too narrow, and the p-value too small,
+when either fit has few clusters.
+}
+
+Has no effect when both standard errors are model-based.
+Where either fit has a single cluster, its standard error is missing,
+so the p-value and the interval are missing under either setting.}
+
 \item{...}{Additional arguments (currently unused)}
 }
 \value{
@@ -34,20 +70,27 @@ a \code{"seroincidence.by"} object from \code{\link[=est_seroincidence_by]{est_s
 and estimates.
 \item When applied to a \code{"seroincidence.by"} object: A \code{\link[tibble:tibble]{tibble::tibble()}}
 with columns for each pair of strata, the difference in incidence rates,
-standard error, z-statistic, p-value, and confidence interval bounds.
+standard error, the statistic, its degrees of freedom (\code{NA} where the
+statistic is compared against the Gaussian distribution), p-value, and
+confidence interval bounds.
 }
 }
 \description{
-Perform a two-sample z-test to compare seroincidence rates between
-two groups. Since we use maximum likelihood estimation (MLE) for each
+Compare seroincidence rates between two groups with a two-sample test.
+Since we use maximum likelihood estimation (MLE) for each
 seroincidence estimate and estimates from different strata or data sets
-are uncorrelated, we can use a simple two-sample z-test using the
-Gaussian distribution. The standard error for the difference is computed
+are uncorrelated, the standard error for the difference is computed
 by adding the estimated variances and taking the square root.
+Where both estimates have model-based standard errors,
+the statistic is compared against the Gaussian distribution.
+Where either has a cluster-robust standard error,
+it is compared against the t distribution instead,
+on the smaller of the two fits' (number of clusters - 1)
+degrees of freedom, for the reasons given in \code{\link[=summary.seroincidence]{summary.seroincidence()}}.
 }
 \details{
 When comparing two single \code{"seroincidence"} objects, this function performs a
-two-sample z-test and returns results in the standard \code{htest} format.
+two-sample test and returns results in the standard \code{htest} format.
 
 When applied to a \code{"seroincidence.by"} object (stratified estimates),
 the function compares all pairs of strata and returns a nicely formatted
@@ -55,10 +98,13 @@ table with point estimates for the difference in seroincidence, p-values,
 and confidence intervals.
 
 The test statistic is computed as:
-\deqn{z = \frac{\lambda_1 - \lambda_2}{\sqrt{SE_1^2 + SE_2^2}}}
+\deqn{\frac{\lambda_1 - \lambda_2}{\sqrt{SE_1^2 + SE_2^2}}}
 
 where \eqn{\lambda_1} and \eqn{\lambda_2} are the estimated incidence rates,
 and \eqn{SE_1} and \eqn{SE_2} are their standard errors.
+It is the \code{z} statistic of a two-sample z-test when both standard errors
+are model-based, and the \code{t} statistic of a two-sample t-test when either
+is cluster-robust.
 }
 \section{Methods (by class)}{
 \itemize{

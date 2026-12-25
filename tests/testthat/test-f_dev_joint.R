@@ -576,7 +576,10 @@ test_that("`est_seroincidence(method = 'joint')` fits and summarizes", {
     cluster_var = "cluster"
   )
   expect_equal(est_clustered$estimate, est_joint$estimate)
-  sum_clustered <- summary(est_clustered, verbose = FALSE)
+  sum_clustered <- suppressWarnings(
+    summary(est_clustered, verbose = FALSE),
+    classes = "few_clusters"
+  )
   expect_equal(sum_clustered$se_type, "cluster-robust")
   expect_true(is.finite(sum_clustered$SE))
 })

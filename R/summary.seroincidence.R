@@ -19,6 +19,21 @@
 #'   model-based variance.
 #' @param debug_cluster whether to print the cluster-robust variance
 #'   decomposition when clustering is used.
+#' @param ci_dist reference distribution for the confidence interval
+#'   when the standard error is cluster-robust:
+#'   * `"t"` (default): the t distribution with
+#'     (number of clusters - 1) degrees of freedom.
+#'     With several cluster variables,
+#'     the one with the fewest clusters sets the degrees of freedom.
+#'   * `"normal"`: the standard normal distribution,
+#'     which makes intervals too narrow when there are few clusters.
+#'
+#'   Has no effect on an interval that does not come from a cluster-robust
+#'   variance, which always uses the normal distribution:
+#'   a fit without `cluster_var`,
+#'   or one where `floor_to_standard` replaced the cluster-robust variance
+#'   with the model-based one.
+#'   A single cluster gets no interval under either setting.
 #' @param ... unused
 #'
 #' @return a [tibble::tibble()] containing the following:
@@ -29,6 +44,9 @@
 #' * `CI.lwr`: lower limit of confidence interval for incidence rate
 #' * `CI.upr`: upper limit of confidence interval for incidence rate
 #' * `se_type`: type of standard error used ("standard" or "cluster-robust")
+#' * `n_clusters`: number of clusters;
+#'   with several cluster variables, the smallest number across them.
+#'   Only included when `se_type` is "cluster-robust".
 #' * `coverage`: coverage probability
 #' * `log.lik`:
 #'    log-likelihood of the data used in the call to `est_seroincidence()`,
@@ -85,16 +103,16 @@ summary.seroincidence <- function(
   small_sample = c("CR1", "none"),
   floor_to_standard = FALSE,
   debug_cluster = FALSE,
+  ci_dist = c("t", "normal"),
   ...
 ) {
   small_sample <- match.arg(small_sample)
+  ci_dist <- match.arg(ci_dist)
   start <- object |> attr("lambda_start")
   antigen_isos <- object |> attr("antigen_isos")
   cluster_var <- object |> attr("cluster_var")
   stratum_var <- object |> attr("stratum_var")
 
-  alpha <- 1 - coverage
-  h_alpha <- alpha / 2
   hessian <- object$hessian
   if (verbose && hessian < 0) {
     cli::cli_warn(
@@ -109,6 +127,7 @@ summary.seroincidence <- function(
 
   # Check if cluster-robust variance should be computed
   use_cluster_robust <- !is.null(cluster_var)
+  n_clusters <- NULL
 
   if (use_cluster_robust) {
     if (verbose) {
@@ -119,6 +138,9 @@ summary.seroincidence <- function(
         )
       ))
     }
+    cluster_counts <- .count_clusters(object, cluster_var)
+    n_clusters <- min(cluster_counts)
+    .warn_few_clusters(cluster_counts)
     var_log_lambda <- .compute_cluster_robust_var(
       fit = object,
       cluster_var = cluster_var,
@@ -135,16 +157,37 @@ summary.seroincidence <- function(
   cluster_decomp <- attr(var_log_lambda, "cluster_decomp")
   # Ensure var_log_lambda is a scalar
   var_log_lambda <- as.numeric(var_log_lambda)[1]
+
+  # `floor_to_standard` can replace the sandwich with the model-based
+  # variance, which has no few-cluster imprecision to correct, so the
+  # reference distribution follows the variance actually reported.
+  sandwich_reported <- use_cluster_robust &&
+    !isTRUE(cluster_decomp$floor_applied)
+  if (sandwich_reported && n_clusters < 2) {
+    # A single cluster's scores sum to zero at the estimate, so this
+    # variance measures nothing; reporting it as a small number would be
+    # worse than reporting nothing.
+    var_log_lambda <- NA_real_
+    cluster_decomp$robust_final <- NA_real_
+  }
+
   se_log_lambda <- sqrt(var_log_lambda)
+  ci_half_width <- se_log_lambda *
+    .ci_critical_value(
+      coverage,
+      n_clusters = if (sandwich_reported) n_clusters else NULL,
+      ci_dist = ci_dist
+    )
 
   to_return <- tibble::tibble(
     est.start = start,
     incidence.rate = exp(log_lambda),
     SE = se_log_lambda * .data$incidence.rate, # delta method:
     # https://en.wikipedia.org/wiki/Delta_method#Univariate_delta_method
-    CI.lwr = exp(log_lambda - qnorm(1 - h_alpha) * se_log_lambda),
-    CI.upr = exp(log_lambda + qnorm(1 - h_alpha) * se_log_lambda),
+    CI.lwr = exp(log_lambda - ci_half_width),
+    CI.upr = exp(log_lambda + ci_half_width),
     se_type = if (use_cluster_robust) "cluster-robust" else "standard",
+    n_clusters = n_clusters, # `NULL` (no column) unless cluster-robust
     coverage = coverage,
     log.lik = -object$minimum,
     iterations = object$iterations,

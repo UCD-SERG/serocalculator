@@ -22,6 +22,12 @@
 
 ## Internal
 
+* The density that `src/serocalc.c` integrates now has an R implementation,
+  `.dens_time_since_infection()`, with its distribution function beside it,
+  and `tests/testthat/test-nll.R` checks the C code against them (#693).
+  That file held only a commented-out example before,
+  so the older marginal likelihood had nothing independent to be checked
+  against, as the joint one has had since #646.
 * The `compare_seroincidence()` test no longer snapshots
   `print.htest()`'s output, whose chosen number of digits drifts
   with the platform and the R version.

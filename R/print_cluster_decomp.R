@@ -12,7 +12,6 @@
 #'
 #' @return `NULL`, invisibly; called for its printed side effect
 #' @keywords internal
-#' @noRd
 .print_cluster_decomp <- function(
   cluster_decomp,
   cluster_var,

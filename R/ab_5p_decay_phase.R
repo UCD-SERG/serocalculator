@@ -8,13 +8,13 @@
 #'
 #' @return a [numeric()] vector
 #' @keywords internal
-#' @noRd
 .ab_5p_decay_phase <- function( # nolint: object_name_linter
-    t,
-    t1,
-    y1,
-    alpha,
-    shape) {
+  t,
+  t1,
+  y1,
+  alpha,
+  shape
+) {
   base_part_1 <- y1^(1 - shape)
   base_part_2 <- units::set_units(
     x = (1 - shape) * alpha * (t - t1),

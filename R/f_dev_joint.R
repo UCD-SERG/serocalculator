@@ -189,7 +189,6 @@ f_dev_joint <- function(
 #' one column per biomarker in `y`, `obs`, `y1`, `alpha` and `d`,
 #' and per-biomarker vectors `nu`, `eps`, `y_low` and `y_high`
 #' @keywords internal
-#' @noRd
 .prep_joint_inputs <- function(
   pop_data,
   curve_params,

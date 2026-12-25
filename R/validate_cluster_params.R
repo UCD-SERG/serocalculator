@@ -10,7 +10,6 @@
 #'
 #' @return NULL (called for side effects - validation errors)
 #' @keywords internal
-#' @noRd
 .validate_cluster_params <- function(pop_data,
                                      cluster_var = NULL,
                                      stratum_var = NULL,

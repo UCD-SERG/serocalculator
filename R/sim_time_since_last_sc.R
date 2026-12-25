@@ -15,7 +15,6 @@
 #' `1 / lambda` if `lambda` is `units`-classed
 #'
 #' @keywords internal
-#' @noRd
 sim_time_since_last_sc <- function(lambda, n_samples, age) {
 
   t <- rexp(

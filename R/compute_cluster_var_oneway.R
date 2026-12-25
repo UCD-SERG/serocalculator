@@ -9,7 +9,6 @@
 #'
 #' @return one-way cluster-robust variance of log(lambda)
 #' @keywords internal
-#' @noRd
 .compute_cluster_var_oneway <- function(
   fit,
   cluster_ids,

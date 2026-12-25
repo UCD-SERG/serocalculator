@@ -18,7 +18,8 @@
 #' Its second term, `exp(-lambda * age) / age`,
 #' is the age-correction term that distinguishes the implemented density from
 #' the infinite-horizon one;
-#' see `vignettes/methodology/_methods-continued.qmd`.
+#' see `vignettes/methodology/_methods-continued.qmd`,
+#' which is commented out of the rendered methodology article.
 #'
 #' This function exists so that the C code has something independent to be
 #' checked against (#693).
@@ -28,7 +29,8 @@
 #' @param age age at sampling, in years
 #' @param lambda incidence rate, in events per person-year
 #' @param y1 peak antibody level, `A` in the C code
-#' @param alpha decay rate, `k` in the C code
+#' @param alpha decay rate per year, `k` in the C code;
+#'   `curve_params$alpha` is per day, so multiply it by 365.25 first
 #' @param d decay shape, `r - 1`
 #'
 #' @return a [numeric] scalar: the density of `y` at `age`

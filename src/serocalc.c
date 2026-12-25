@@ -19,7 +19,10 @@ double NLLFf (double lambda, double *yy, double *aa, int nsubj,
       y = yy[subj-1];
       age = aa[subj-1];
       Pa = 1-exp(-lambda*age);           /* 1 or more seroconv before age a */
-      Qa = 1 - Pa;                       /* No seroconv before age a */
+      Qa = exp(-lambda*age);             /* No seroconv before age a; */
+                                         /* computed directly, because */
+                                         /* 1-Pa underflows to zero once */
+                                         /* lambda*age passes about 37 */
       EXPla = exp(-lambda*age)/age;
       if((yLo < y) && (y < yHi)){        /* Uncensored: yLo < y < yHi */
         rho = 0;
@@ -66,7 +69,10 @@ double NLLFf (double lambda, double *yy, double *aa, int nsubj,
       y = yy[subj-1];
       age = aa[subj-1];
       Pa = 1 - exp(-lambda*age);         /* 1 or more seroconv before age a */
-      Qa = 1 - Pa;                       /* No seroconv before age a */
+      Qa = exp(-lambda*age);             /* No seroconv before age a; */
+                                         /* computed directly, because */
+                                         /* 1-Pa underflows to zero once */
+                                         /* lambda*age passes about 37 */
       EXPla = exp(-lambda*age)/age;
       if((yLo < y) && (y < yHi)){        /* Uncensored: yLo < y < yHi */
         rho = 0;

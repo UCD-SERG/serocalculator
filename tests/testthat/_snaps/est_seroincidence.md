@@ -61,27 +61,27 @@
       Function Value
       [1] 523.65497
       Gradient:
-      [1] 3.7657315
+      [1] 3.7657317
       
       iteration = 3
       Step:
-      [1] -0.04540084
+      [1] -0.045400842
       Parameter:
       [1] -1.7983397
       Function Value
       [1] 523.57537
       Gradient:
-      [1] -0.23844672
+      [1] -0.23844691
       
       iteration = 4
       Step:
-      [1] 0.0027035963
+      [1] 0.0027035984
       Parameter:
       [1] -1.7956361
       Function Value
       [1] 523.57504
       Gradient:
-      [1] -0.0035022135
+      [1] -0.0035019602
       
       iteration = 5
       Parameter:

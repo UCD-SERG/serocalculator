@@ -14,6 +14,13 @@
 * `sim_pop_data_multi()` now shuts its parallel workers down
   even when the simulation loop fails.
   On Windows they used to be left behind for the rest of the session (#670).
+* The marginal likelihood no longer collapses at a high incidence rate.
+  `src/serocalc.c` computed the probability of no seroconversion by age `a`
+  as `1 - (1 - exp(-lambda * a))`, which rounds to zero
+  once `lambda * a` passes about 37.
+  A subject below the limit of detection then scored a perfect fit
+  instead of a poor one, so the likelihood favored rates it should reject.
+  It is now computed directly, as the joint likelihood already did (#693).
 * `est_seroincidence_by()` no longer warns that `num_cores > 1`
   "has no effect" without the `{parallel}` package,
   a few lines before aborting on the same condition.
@@ -24,10 +31,14 @@
 
 * The density that `src/serocalc.c` integrates now has an R implementation,
   `.dens_time_since_infection()`, with its distribution function beside it,
-  and `tests/testthat/test-nll.R` checks the C code against them (#693).
+  and `tests/testthat/test-nll.R` checks the C code against them.
+  The checks cover the no-noise paths and the uncensored
+  biological-noise density;
+  measurement noise and the censored biological-noise branches
+  integrate numerically in C and have no oracle yet.
   That file held only a commented-out example before,
   so the older marginal likelihood had nothing independent to be checked
-  against, as the joint one has had since #646.
+  against, as the joint one has had since #646 (#693).
 * The `compare_seroincidence()` test no longer snapshots
   `print.htest()`'s output, whose chosen number of digits drifts
   with the platform and the R version.

@@ -8,7 +8,7 @@
   The simulated data do not depend on the number of cores.
 * `sim_pop_data_multi()` now warns about arguments it does not recognize.
   They used to be accepted without a message,
-  so a misspelling such as `n_cores` for `num_cores` had no effect. (#630)
+  so a misspelling such as `n_cores` for `num_cores` had no effect (#630).
 
 ## CRAN readiness
 

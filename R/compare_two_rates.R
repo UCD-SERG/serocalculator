@@ -1,13 +1,14 @@
 #' Degrees of freedom for a comparison of two incidence rates
 #'
 #' @details
-#' With cluster-robust standard errors on both sides,
-#' the conservative choice is the smaller of the two fits' cluster counts,
-#' less one;
-#' a Satterthwaite-style combination of the two is the alternative.
-#' Cameron and Miller (2015), section VI, discusses both,
-#' and recommends the conservative one when the two fits have
-#' different numbers of clusters.
+#' Cameron and Miller (2015), section VI, recommends the t distribution on
+#' (number of clusters - 1) degrees of freedom for a single cluster-robust
+#' estimate, and describes a Satterthwaite-style combination for the
+#' difference of two means (section VI.D.2).
+#' This function takes the simpler and more conservative of the two for a
+#' difference of two fits: the smaller of their cluster counts, less one.
+#' Satterthwaite would usually give more degrees of freedom, so a narrower
+#' interval, and it is not implemented here.
 #' When only one of the two fits is clustered,
 #' that fit's cluster count sets the degrees of freedom,
 #' because it is the side whose variance is imprecise.
@@ -81,7 +82,7 @@
     difference = difference,
     se = se_diff,
     statistic = statistic,
-    df = df %||% NA_integer_,
+    df = if (is.null(df)) NA_integer_ else df,
     p_value = p_value,
     ci_lwr = difference - critical_value * se_diff,
     ci_upr = difference + critical_value * se_diff

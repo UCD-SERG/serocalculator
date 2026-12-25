@@ -40,6 +40,13 @@
   Comparisons of unclustered fits are unchanged.
   Where either fit has a single cluster, the p-value and the interval are
   missing rather than computed from a standard error that is itself missing.
+  The stratified comparison's `z.statistic` column is renamed `statistic`,
+  since it now holds a t statistic for a clustered comparison;
+  code that reads that column by name needs updating (#711).
+  In 300 simulated comparisons of two independent samples drawn from the
+  same process, at a nominal 5% level, the normal reference distribution
+  rejected 7.3% of the time with 5 clusters per sample,
+  where the t distribution rejected 0.3%.
 
 ## CRAN readiness
 

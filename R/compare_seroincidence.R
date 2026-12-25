@@ -22,11 +22,22 @@
 #' @param verbose Logical indicating whether to print verbose messages
 #'   (default = FALSE)
 #' @param ... Additional arguments (currently unused)
-#' @inheritParams summary.seroincidence
+#' @param ci_dist reference distribution for the p-value and the confidence
+#'   interval, when either estimate's standard error is cluster-robust:
+#'   * `"t"` (the default) uses the t distribution,
+#'     on the smaller of the two fits' (number of clusters - 1)
+#'     degrees of freedom.
+#'   * `"normal"` uses the Gaussian distribution,
+#'     which makes the interval too narrow, and the p-value too small,
+#'     when either fit has few clusters.
+#'
+#'   Has no effect when both standard errors are model-based.
+#'   Where either fit has a single cluster, its standard error is missing,
+#'   so the p-value and the interval are missing under either setting.
 #'
 #' @details
 #' When comparing two single `"seroincidence"` objects, this function performs a
-#' two-sample z-test and returns results in the standard `htest` format.
+#' two-sample test and returns results in the standard `htest` format.
 #'
 #' When applied to a `"seroincidence.by"` object (stratified estimates),
 #' the function compares all pairs of strata and returns a nicely formatted
@@ -96,6 +107,10 @@ compare_seroincidence.seroincidence <- function(
     verbose = FALSE,
     ci_dist = c("t", "normal"),
     ...) {
+  # matched before the summaries below, whose few-cluster warnings would
+  # otherwise print ahead of an error about this argument
+  ci_dist <- match.arg(ci_dist)
+
   if (is.null(y)) {
     cli::cli_abort(
       c(
@@ -120,8 +135,6 @@ compare_seroincidence.seroincidence <- function(
   # Get summaries for both estimates
   sum_x <- summary(x, coverage = coverage, verbose = FALSE)
   sum_y <- summary(y, coverage = coverage, verbose = FALSE)
-
-  ci_dist <- rlang::arg_match(ci_dist)
 
   test <- .compare_two_rates(
     lambda_1 = sum_x$incidence.rate,
@@ -172,6 +185,8 @@ compare_seroincidence.seroincidence.by <- function(
     verbose = FALSE,
     ci_dist = c("t", "normal"),
     ...) {
+  ci_dist <- match.arg(ci_dist)
+
   if (!is.null(y)) {
     cli::cli_warn(
       c(
@@ -183,8 +198,6 @@ compare_seroincidence.seroincidence.by <- function(
       )
     )
   }
-
-  ci_dist <- rlang::arg_match(ci_dist)
 
   # Get summary of stratified estimates
   sum_x <- summary(x, coverage = coverage, verbose = FALSE)
@@ -234,7 +247,7 @@ compare_seroincidence.seroincidence.by <- function(
         incidence.rate.2 = lambda_2,
         difference = test$difference,
         SE = test$se,
-        z.statistic = test$statistic,
+        statistic = test$statistic,
         df = test$df,
         p.value = test$p_value,
         CI.lwr = test$ci_lwr,

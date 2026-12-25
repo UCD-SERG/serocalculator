@@ -46,23 +46,20 @@ a \code{"seroincidence.by"} object from \code{\link[=est_seroincidence_by]{est_s
 \item{verbose}{Logical indicating whether to print verbose messages
 (default = FALSE)}
 
-\item{ci_dist}{reference distribution for the confidence interval
-when the standard error is cluster-robust:
+\item{ci_dist}{reference distribution for the p-value and the confidence
+interval, when either estimate's standard error is cluster-robust:
 \itemize{
-\item \code{"t"} (default): the t distribution with
-(number of clusters - 1) degrees of freedom.
-With several cluster variables,
-the one with the fewest clusters sets the degrees of freedom.
-\item \code{"normal"}: the standard normal distribution,
-which makes intervals too narrow when there are few clusters.
+\item \code{"t"} (the default) uses the t distribution,
+on the smaller of the two fits' (number of clusters - 1)
+degrees of freedom.
+\item \code{"normal"} uses the Gaussian distribution,
+which makes the interval too narrow, and the p-value too small,
+when either fit has few clusters.
 }
 
-Has no effect on an interval that does not come from a cluster-robust
-variance, which always uses the normal distribution:
-a fit without \code{cluster_var},
-or one where \code{floor_to_standard} replaced the cluster-robust variance
-with the model-based one.
-A single cluster gets no interval under either setting.}
+Has no effect when both standard errors are model-based.
+Where either fit has a single cluster, its standard error is missing,
+so the p-value and the interval are missing under either setting.}
 
 \item{...}{Additional arguments (currently unused)}
 }
@@ -93,7 +90,7 @@ degrees of freedom, for the reasons given in \code{\link[=summary.seroincidence]
 }
 \details{
 When comparing two single \code{"seroincidence"} objects, this function performs a
-two-sample z-test and returns results in the standard \code{htest} format.
+two-sample test and returns results in the standard \code{htest} format.
 
 When applied to a \code{"seroincidence.by"} object (stratified estimates),
 the function compares all pairs of strata and returns a nicely formatted

@@ -120,8 +120,8 @@
       "i" = "With fewer than {threshold} clusters it is imprecise,
       and tends to be too small.",
       "i" = "The default {.code ci_dist = \"t\"} widens the confidence
-      interval to allow for that, but a p-value from
-      {.fun compare_seroincidence} does not."
+      interval to allow for that, and {.fun compare_seroincidence} widens
+      its interval and p-value the same way."
     ),
     class = "few_clusters"
   )

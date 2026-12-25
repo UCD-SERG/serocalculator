@@ -54,7 +54,6 @@
 #' @importFrom stats lm
 #' @importFrom stats median
 #' @importFrom stats nlm
-#' @importFrom stats qnorm
 #' @importFrom stats quantile
 #' @importFrom stats rexp
 #' @importFrom stats runif

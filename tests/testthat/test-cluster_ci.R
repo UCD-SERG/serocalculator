@@ -42,6 +42,22 @@ test_that("coverage sets the t critical value", {
   )
 })
 
+test_that("a degenerate cluster variable removes the whole interval", {
+  # One cluster in any dimension leaves the multi-way variance without a
+  # between-cluster contrast in that dimension, so the summary reports no
+  # standard error rather than an interval the data cannot support.
+  # Whether dropping that dimension instead would be better is #717.
+  one_level <- sees_pop_data_pk_100 |> dplyr::mutate(country = "Pakistan")
+  est <- fit_clustered(one_level, cluster_var = c("cluster", "country"))
+
+  summarized <- sum_quiet(est, verbose = FALSE)
+
+  expect_equal(summarized$n_clusters, 1L)
+  expect_true(is.na(summarized$SE))
+  expect_true(is.na(summarized$CI.lwr))
+  expect_true(is.na(summarized$CI.upr))
+})
+
 test_that("multi-way clustering uses the smallest number of clusters", {
   est <- fit_clustered(
     sees_pop_data_pk_100,

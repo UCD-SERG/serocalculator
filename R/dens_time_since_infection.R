@@ -31,7 +31,7 @@
 #' @param y1 peak antibody level, `A` in the C code
 #' @param alpha decay rate per year, `k` in the C code;
 #'   `curve_params$alpha` is per day, so multiply it by 365.25 first
-#' @param d decay shape, `r - 1`
+#' @param d decay shape, one less than `r`
 #'
 #' @return a [numeric] scalar: the density of `y` at `age`
 #' @keywords internal

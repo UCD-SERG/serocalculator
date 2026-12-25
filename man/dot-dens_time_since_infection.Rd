@@ -18,7 +18,7 @@
 \item{alpha}{decay rate per year, \code{k} in the C code;
 \code{curve_params$alpha} is per day, so multiply it by 365.25 first}
 
-\item{d}{decay shape, -1}
+\item{d}{decay shape, one less than \code{r}}
 }
 \value{
 a \link{numeric} scalar: the density of \code{y} at \code{age}

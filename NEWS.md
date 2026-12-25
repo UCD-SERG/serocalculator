@@ -30,6 +30,16 @@
   with the model-based one (#697).
   A single cluster's variance measures no variation between clusters,
   and `compare_seroincidence()` turned the old value into a p-value of 0.
+* `compare_seroincidence()` now compares its statistic against the t
+  distribution, and takes the same `ci_dist` argument, whenever either
+  estimate's standard error is cluster-robust (#711).
+  The degrees of freedom are the smaller of the two fits' cluster counts,
+  less one, which is the conservative choice;
+  the `htest` it returns names its statistic `t` and carries those degrees of
+  freedom, and the stratified comparison gains a `df` column.
+  Comparisons of unclustered fits are unchanged.
+  Where either fit has a single cluster, the p-value and the interval are
+  missing rather than computed from a standard error that is itself missing.
 
 ## CRAN readiness
 

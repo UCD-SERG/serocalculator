@@ -356,7 +356,8 @@ comparison <- compare_seroincidence(est_bangladesh, est_nepal)
 print(comparison)
 ```
 
-The output follows the standard `htest` format in R, providing the z-statistic, p-value, estimates for both groups, and a confidence interval for the difference in incidence rates.
+The output follows the standard `htest` format in R, providing the test statistic, p-value, estimates for both groups, and a confidence interval for the difference in incidence rates.
+Where either estimate used `cluster_var`, the statistic is a `t` statistic, compared against the t distribution on the smaller of the two fits' (number of clusters - 1) degrees of freedom, for the same reason the intervals above use it; otherwise it is a `z` statistic.
 
 ### Comparing All Pairs of Stratified Estimates
 

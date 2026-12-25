@@ -14,7 +14,6 @@
 #' error if any parameter is invalid.
 #'
 #' @keywords internal
-#' @noRd
 .validate_decay_params <- function(y0, b0, mu_b, mu_y, gamma) {
   params <- c(y0 = y0, b0 = b0, mu_b = mu_b, mu_y = mu_y, gamma = gamma)
   negative_params <- params[params < 0]

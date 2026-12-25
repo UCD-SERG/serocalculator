@@ -19,7 +19,6 @@
 #'
 #' @return variance of log(lambda) accounting for clustering
 #' @keywords internal
-#' @noRd
 .compute_cluster_robust_var <- function(
   fit,
   cluster_var,

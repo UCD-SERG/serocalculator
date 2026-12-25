@@ -30,7 +30,6 @@
 #' @return a named [list()] with `standard_var`, `robust_raw`, `robust_final`,
 #'   `terms`, and `floor_applied`
 #' @keywords internal
-#' @noRd
 .combine_cluster_decomp <- function(
   decomp_terms,
   standard_var,

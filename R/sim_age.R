@@ -12,7 +12,6 @@
 #' `age_range` if `age_range` is `units`-classed
 #'
 #' @keywords internal
-#' @noRd
 sim_age <- function(n_samples, age_range) {
 
   age <- runif(n_samples,

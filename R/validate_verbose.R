@@ -19,7 +19,6 @@
 #' the documented behavior.
 #'
 #' @keywords internal
-#' @noRd
 .validate_verbose <- function(verbose) {
   is_valid_numeric_verbose <- is.numeric(verbose) &&
     length(verbose) == 1 &&

@@ -1,3 +1,38 @@
+# compare_seroincidence works with two seroincidence objects
+
+    Code
+      result$method
+    Output
+      [1] "Two-sample z-test for difference in seroincidence rates"
+    Code
+      result$alternative
+    Output
+      [1] "two.sided"
+    Code
+      result$data.name
+    Output
+      [1] "seroincidence estimates"
+    Code
+      round(result$statistic, 3)
+    Output
+          z 
+      1.611 
+    Code
+      round(result$p.value, 4)
+    Output
+      [1] 0.1072
+    Code
+      round(result$conf.int, 5)
+    Output
+      [1] -0.01291  0.13212
+      attr(,"conf.level")
+      [1] 0.95
+    Code
+      round(result$estimate, 5)
+    Output
+      incidence rate 1 incidence rate 2       difference 
+               0.19963          0.14003          0.05961 
+
 # compare_seroincidence works with seroincidence.by object
 
     WAoAAAACAAQFAgACAwAAAAMTAAAADAAAABAAAAABAAQACQAAAAlTdHJhdHVtIDEAAAAQAAAA

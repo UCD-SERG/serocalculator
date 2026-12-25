@@ -22,6 +22,11 @@
 
 ## Internal
 
+* The `compare_seroincidence()` test no longer snapshots
+  `print.htest()`'s output, whose chosen number of digits drifts
+  with the platform and the R version.
+  It snapshots the test's components at a fixed precision instead,
+  which lets the three per-operating-system snapshot variants go (#640).
 * The compiled routines are now registered with `R_forceSymbols()`,
   and the R code passes the registered symbols to `.C()` instead of their names,
   which clears the native routine registration NOTE

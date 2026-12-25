@@ -1,5 +1,28 @@
 # serocalculator (development version)
 
+## Changes to simulations
+
+* `sim_pop_data_multi()` now uses at most 2 cores by default,
+  rather than all but one of the computer's cores.
+  Pass `num_cores` to use more.
+  The simulated data do not depend on the number of cores.
+* `sim_pop_data_multi()` now warns about arguments it does not recognize.
+  They used to be accepted without a message,
+  so a misspelling such as `n_cores` for `num_cores` had no effect (#630).
+
+## CRAN readiness
+
+* `{readr}`, `{fs}`, and `{forcats}` are now imported rather than suggested.
+  `load_pop_data()`, `load_sr_params()`, and `load_noise_params()`
+  failed when `{readr}` was not installed.
+* `est_seroincidence_by()` and `sim_pop_data_multi()`
+  both respect the core limit that `R CMD check` sets,
+  and both work on a computer with a single core.
+* The examples for `analyze_sims()` and its `autoplot()` method
+  now use 2 cores, as they were written to, and simulate less data.
+* Packages that are not on CRAN, or that nothing in the package uses,
+  are no longer listed in `Suggests`.
+
 ## Internal
 
 * The compiled routines are now registered with `R_forceSymbols()`,
@@ -641,11 +664,6 @@
 * Corrected default axis labels in `strat_ests_barplot()` (`xlab`) and
   `strat_ests_scatterplot()` (`ylab`) to say "seroincidence" rather than
   "seroconversion"/"incidence".
-* `load_noise_params()` and `load_sr_params()` now fail gracefully with informative messages when internet resources are unavailable, complying with CRAN policy (#505)
-* Added Version Crosswalk article to pkgdown website to help users migrate code from v1.3.0 to v1.4.0
-  - Provides clear tables comparing old and new function names
-  - Includes code examples showing how to update existing code
-  - Accessible as a prominent tab in the website navigation
 * `autoplot.seroincidence()` now raises its "graphs cannot be extracted" error
   via `cli::cli_abort()` rather than `stop()`, so the message is formatted as a
   cross bullet naming the problem and an info bullet naming the
@@ -661,18 +679,28 @@
 
 * Replaced deprecated `dplyr::is.grouped_df()` usage with `dplyr::is_grouped_df()` in `df_to_array()` for compatibility with newer dplyr releases.
 
-## New features (cluster-robust SE)
+# serocalculator 1.4.1
 
-* Added `cluster_var` and `stratum_var` parameters to `est_seroincidence()` and 
-  `est_seroincidence_by()` to support cluster-robust standard error estimation. 
-  When `cluster_var` is specified, `summary.seroincidence()` automatically computes 
-  cluster-robust (sandwich) variance estimates to account for within-cluster 
+## Bug fixes
+
+* `load_noise_params()` and `load_sr_params()` now fail gracefully with informative messages when internet resources are unavailable, complying with CRAN policy (#505)
+* Added Version Crosswalk article to pkgdown website to help users migrate code from v1.3.0 to v1.4.0
+  - Provides clear tables comparing old and new function names
+  - Includes code examples showing how to update existing code
+  - Accessible as a prominent tab in the website navigation
+
+## New features
+
+* Added `cluster_var` and `stratum_var` parameters to `est_seroincidence()` and
+  `est_seroincidence_by()` to support cluster-robust standard error estimation.
+  When `cluster_var` is specified, `summary.seroincidence()` automatically computes
+  cluster-robust (sandwich) variance estimates to account for within-cluster
   correlation in clustered sampling designs such as household or school-based surveys.
 * `cluster_var` parameter now accepts multiple variables (e.g., `c("school", "classroom")`)
   for multi-level clustered sampling designs. Cluster-robust standard errors will account
   for all specified clustering levels.
 
-## Bug fixes (cluster-robust SE)
+## Bug fixes
 
 * Fixed column naming issue in `summary.seroincidence()` where cluster-robust standard
   errors caused `[]` notation in column names (`SE[,1]` instead of `SE`).
@@ -681,6 +709,7 @@
 * Fixed `est_seroincidence_by()` to properly pass cluster and stratum variables through
   to stratified analyses. Previously, these variables were dropped during data stratification,
   causing errors when trying to use clustering with `est_seroincidence_by()`.
+* Fixed errors coming from parallel processing in examples flagged by CRAN checks using `\donttest`
 
 ## Code organization
 

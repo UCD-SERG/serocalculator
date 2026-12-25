@@ -1,7 +1,7 @@
 Type: Package
 Package: serocalculator
 Title: Estimating Infection Rates from Serological Data
-Version: 1.4.1.9052
+Version: 1.4.1.9053
 Authors@R: c(
     person("Kristina", "Lai", , "kwlai@ucdavis.edu", role = c("aut", "cre")),
     person("Chris", "Orwa", role = "aut"),
@@ -26,7 +26,9 @@ Imports:
     cli,
     doParallel,
     dplyr,
+    forcats,
     foreach,
+    fs,
     ggplot2,
     lifecycle,
     magrittr,
@@ -43,53 +45,36 @@ Imports:
     units,
     utils,
     purrr,
+    readr,
     glue,
     stringr,
     parallel,
     labelled,
     xfun (>= 0.44)
 Suggests:
-    altdoc,
     bookdown,
-    bslib,
     DT,
-    fs,
     ggbeeswarm,
-    httr,
     knitr,
     maps,
     mixtools,
-    osfr,
-    pak,
     plotly,
     quarto,
     rmarkdown,
     spelling,
-    ssdtools (>= 1.0.6.9016),
     testthat (>= 3.2.0),
     tidyverse,
     qrcode,
     vdiffr,
-    withr,
-    forcats,
-    snapr (>= 0.0.0.9000),
-    rex,
-    readr,
-    serodynamics
+    withr
 LinkingTo: 
     Rcpp
 Config/testthat/edition: 3
 Config/Needs/roxygen2: roxygen2, moodymudskipper/devtag
-Config/Needs/lint: r-lib/lintr
-Config/Needs/website: quarto, lewinfox/foodwebr, d-morrison/altdoc, serodynamics, maps
-Config/Needs/check: readr
+Config/Needs/lint: r-lib/lintr, rex
+Config/Needs/website: quarto, lewinfox/foodwebr, d-morrison/altdoc, UCD-SERG/serodynamics, maps
 Encoding: UTF-8
 Language: en-US
 LazyData: true
-NeedsCompilation: no
 Roxygen: list(markdown = TRUE, roclets = c("collate", "rd", "namespace"))
-Remotes:
-    d-morrison/snapr,
-    d-morrison/altdoc,
-    UCD-SERG/serodynamics
 Config/roxygen2/version: 8.1.1

@@ -15,6 +15,7 @@
 #' expect_snapshot_data(iris, name = "iris")
 #' }
 expect_snapshot_data <- function(x, name, digits = 6) {
+  rlang::check_installed("testthat")
   fun <- function(x) signif(x, digits = digits)
   lapply_fun <- function(x) I(lapply(x, fun))
   x <- dplyr::mutate(x, dplyr::across(tidyselect::where(is.numeric), fun))

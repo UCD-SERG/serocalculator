@@ -8,7 +8,7 @@ sim_pop_data_multi(
   nclus = 10,
   sample_sizes = 100,
   lambdas = c(0.05, 0.1, 0.15, 0.2, 0.3),
-  num_cores = max(1, parallel::detectCores() - 1),
+  num_cores = 2L,
   rng_seed = 1234,
   verbose = FALSE,
   sim_function = sim_pop_data,
@@ -22,7 +22,8 @@ sim_pop_data_multi(
 
 \item{lambdas}{incidence rate, in events/person*year}
 
-\item{num_cores}{number of cores to use for parallel computations}
+\item{num_cores}{number of cores to use for parallel computations.
+The result does not depend on this number.}
 
 \item{rng_seed}{starting seed for random number generator,
 passed to \code{\link[rngtools:RNGseq]{rngtools::RNGseq()}}}
@@ -111,7 +112,7 @@ sim_data <- sim_pop_data_multi(
   add_noise = TRUE,
   noise_limits = dlims,
   format = "long",
-  nclus = 10)
+  nclus = 2)
 
 sim_data
 

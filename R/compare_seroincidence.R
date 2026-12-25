@@ -69,23 +69,23 @@
 #' # See inst/examples/exm-compare_seroincidence.R for complete examples
 #' }
 compare_seroincidence <- function(
-    x,
-    y = NULL,
-    coverage = 0.95,
-    verbose = FALSE,
-    ci_dist = c("t", "normal"),
-    ...) {
+  x,
+  y = NULL,
+  coverage = 0.95,
+  verbose = FALSE,
+  ci_dist = c("t", "normal"),
+  ...) {
   UseMethod("compare_seroincidence")
 }
 
 #' @export
 compare_seroincidence.default <- function(
-    x,
-    y = NULL,
-    coverage = 0.95,
-    verbose = FALSE,
-    ci_dist = c("t", "normal"),
-    ...) {
+  x,
+  y = NULL,
+  coverage = 0.95,
+  verbose = FALSE,
+  ci_dist = c("t", "normal"),
+  ...) {
   cli::cli_abort(
     c(
       paste0(
@@ -101,12 +101,12 @@ compare_seroincidence.default <- function(
 #' @describeIn compare_seroincidence Compare two single seroincidence
 #'   estimates
 compare_seroincidence.seroincidence <- function(
-    x,
-    y = NULL,
-    coverage = 0.95,
-    verbose = FALSE,
-    ci_dist = c("t", "normal"),
-    ...) {
+  x,
+  y = NULL,
+  coverage = 0.95,
+  verbose = FALSE,
+  ci_dist = c("t", "normal"),
+  ...) {
   # matched before the summaries below, whose few-cluster warnings would
   # otherwise print ahead of an error about this argument
   ci_dist <- match.arg(ci_dist)
@@ -179,12 +179,12 @@ compare_seroincidence.seroincidence <- function(
 #' @describeIn compare_seroincidence Compare all pairs of stratified
 #'   seroincidence estimates
 compare_seroincidence.seroincidence.by <- function(
-    x,
-    y = NULL,
-    coverage = 0.95,
-    verbose = FALSE,
-    ci_dist = c("t", "normal"),
-    ...) {
+  x,
+  y = NULL,
+  coverage = 0.95,
+  verbose = FALSE,
+  ci_dist = c("t", "normal"),
+  ...) {
   ci_dist <- match.arg(ci_dist)
 
   if (!is.null(y)) {

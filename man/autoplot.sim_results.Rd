@@ -44,9 +44,9 @@ dmcmc <- typhoid_curves_nostrat_100
 
 n_cores <- 2
 
-nclus <- 20
+nclus <- 3
 # cross-sectional sample size
-nrep <- c(50, 200)
+nrep <- c(50, 100)
 
 # incidence rate in e
 lambdas <- c(.05, .8)
@@ -58,7 +58,7 @@ dlims <- rbind(
 )
 sim_df <-
 sim_pop_data_multi(
-n_cores = n_cores,
+num_cores = n_cores,
 lambdas = lambdas,
 nclus = nclus,
 sample_sizes = nrep,

@@ -22,7 +22,8 @@ sim_pop_data_multi_cached(
 passed to \code{\link[rngtools:RNGseq]{rngtools::RNGseq()}}}
     \item{\code{sample_sizes}}{sample sizes to simulate}
     \item{\code{lambdas}}{incidence rate, in events/person*year}
-    \item{\code{num_cores}}{number of cores to use for parallel computations}
+    \item{\code{num_cores}}{number of cores to use for parallel computations.
+The result does not depend on this number.}
     \item{\code{verbose}}{whether to report verbose information}
     \item{\code{sim_function}}{which function to use: \code{\link[=sim_pop_data]{sim_pop_data()}} or \code{\link[=sim_pop_data_2]{sim_pop_data_2()}}}
   }}

@@ -5,12 +5,11 @@
 #' passed to [rngtools::RNGseq()]
 #' @param sample_sizes sample sizes to simulate
 #' @param lambdas incidence rate, in events/person*year
-#' @param num_cores number of cores to use for parallel computations
+#' @param num_cores number of cores to use for parallel computations.
+#' The result does not depend on this number.
 #' @param verbose whether to report verbose information
 #' @param sim_function
 #' which function to use: [sim_pop_data()] or [sim_pop_data_2()]
-#' @param ... arguments passed to [sim.cs()]
-#'
 #' @inheritDotParams sim_pop_data
 #' @return a [tibble::tibble()]
 #' @export
@@ -19,7 +18,7 @@ sim_pop_data_multi <- function(
   nclus = 10,
   sample_sizes = 100,
   lambdas = c(.05, .1, .15, .2, .3),
-  num_cores = max(1, parallel::detectCores() - 1),
+  num_cores = 2L,
   rng_seed = 1234,
   verbose = FALSE,
   sim_function = sim_pop_data,
@@ -29,6 +28,11 @@ sim_pop_data_multi <- function(
     cli::cli_inform("inputs to `sim_pop_data_multi()`:")
     print(environment() |> as.list())
   }
+
+  .warn_unused_sim_args(
+    names(rlang::enquos(...)),
+    sim_function = sim_function
+  )
 
   # `rngtools::setRNG()` in the loop below switches the RNG to
   # L'Ecuyer-CMRG. When `num_cores == 1`, `%dopar%` runs in the calling
@@ -56,18 +60,7 @@ sim_pop_data_multi <- function(
   )
 
   if (num_cores > 1L) {
-
-    chk <- Sys.getenv("_R_CHECK_LIMIT_CORES_", "")
-
-    if (nzchar(chk) && chk == "TRUE") {
-      # use 2 cores in CRAN/Travis/AppVeyor
-      num_cores <- 2L
-    } else {
-      # use all cores in devtools::test()
-      num_cores <- num_cores |> check_parallel_cores()
-    }
-
-
+    num_cores <- num_cores |> check_parallel_cores()
 
     if (verbose) {
       cli::cli_inform("Setting up parallel processing with

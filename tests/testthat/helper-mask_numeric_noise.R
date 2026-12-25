@@ -13,11 +13,11 @@ mask_near_zero_gradient <- function(lines) {
   )
 }
 
-round_printed_numbers <- function(lines, digits = 5) {
+round_printed_numbers <- function(lines, digits = 5, near_zero = 1e-2) {
   pattern <- "^(\\s*\\[1\\] )(-?[0-9][0-9.]*(e[-+]?[0-9]+)?)$"
   hit <- grepl(pattern, lines)
-  rounded <- sub(pattern, "\\2", lines[hit]) |>
-    as.numeric() |>
+  numbers <- sub(pattern, "\\2", lines[hit]) |> as.numeric()
+  shown <- numbers |>
     signif(digits = digits) |>
     vapply(
       FUN = format,
@@ -25,7 +25,11 @@ round_printed_numbers <- function(lines, digits = 5) {
       scientific = FALSE,
       trim = TRUE
     )
-  lines[hit] <- paste0(sub(pattern, "\\1", lines[hit]), rounded)
+  # A gradient this close to zero is the converged one, whose leading digits
+  # are themselves platform noise: Ubuntu printed -0.0035022 where this
+  # container printed -0.0035020, so rounding alone does not settle it.
+  shown[numbers != 0 & abs(numbers) < near_zero] <- "<near zero>"
+  lines[hit] <- paste0(sub(pattern, "\\1", lines[hit]), shown)
   lines
 }
 

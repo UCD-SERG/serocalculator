@@ -75,13 +75,13 @@
       
       iteration = 4
       Step:
-      [1] 0.0027036
+      [1] <near zero>
       Parameter:
       [1] -1.7956
       Function Value
       [1] 523.58
       Gradient:
-      [1] -0.003502
+      [1] <near zero>
       
       iteration = 5
       Parameter:

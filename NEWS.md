@@ -9,8 +9,8 @@
   keeps it off the manual index and the documentation site's reference index
   and sidebar, and lets other roxygen blocks reach it with `@inheritParams`
   and `[helper()]` links.
-  The pages themselves are still built and are findable through the site's
-  search, as the package's other internal topics already are.
+  The pages themselves are still built, and the site's search still returns
+  them, as it does for the package's other internal topics.
   (#609)
 
 * The compiled routines are now registered with `R_forceSymbols()`,

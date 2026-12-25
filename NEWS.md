@@ -6,8 +6,11 @@
   `@noRd` won, so no help page was generated for them at all and their
   `@param` and `@returns` text reached no reader.
   Dropping `@noRd` leaves `@keywords internal`, which generates the page,
-  keeps it out of the manual index and the documentation site, and lets other
-  roxygen blocks reach it with `@inheritParams` and `[helper()]` links.
+  keeps it off the manual index and the documentation site's reference index
+  and sidebar, and lets other roxygen blocks reach it with `@inheritParams`
+  and `[helper()]` links.
+  The pages themselves are still built and are findable through the site's
+  search, as the package's other internal topics already are.
   (#609)
 
 * The compiled routines are now registered with `R_forceSymbols()`,

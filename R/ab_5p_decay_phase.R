@@ -13,7 +13,8 @@
   t1,
   y1,
   alpha,
-  shape) {
+  shape
+) {
   base_part_1 <- y1^(1 - shape)
   base_part_2 <- units::set_units(
     x = (1 - shape) * alpha * (t - t1),

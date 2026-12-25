@@ -79,7 +79,12 @@ See issues
 \href{https://github.com/UCD-SERG/serocalculator/issues/646}{#646}.}
 
 \item{...}{additional arguments passed to \code{\link[=f_dev_joint]{f_dev_joint()}} when
-\code{method = "joint"} (\code{id_var}, \code{n_t_steps}); otherwise unused.}
+\code{method = "joint"} and there is more than one antigen isotype
+(\code{id_var}, \code{n_t_steps}).
+They are accepted but ignored on every other path,
+including the default composite method.
+Any other argument, named or not, is an error:
+it would otherwise be discarded without affecting the result (#669).}
 }
 \value{
 the log-likelihood of the data with the current parameter values

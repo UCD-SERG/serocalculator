@@ -13,6 +13,7 @@
   small_sample = c("CR1", "none"),
   floor_to_standard = FALSE,
   debug_cluster = FALSE,
+  ci_dist = c("t", "normal"),
   ...
 )
 }
@@ -42,6 +43,24 @@ model-based variance.}
 \item{debug_cluster}{whether to print the cluster-robust variance
 decomposition when clustering is used.}
 
+\item{ci_dist}{reference distribution for the confidence interval
+when the standard error is cluster-robust:
+\itemize{
+\item \code{"t"} (default): the t distribution with
+(number of clusters - 1) degrees of freedom.
+With several cluster variables,
+the one with the fewest clusters sets the degrees of freedom.
+\item \code{"normal"}: the standard normal distribution,
+which makes intervals too narrow when there are few clusters.
+}
+
+Has no effect on an interval that does not come from a cluster-robust
+variance, which always uses the normal distribution:
+a fit without \code{cluster_var},
+or one where \code{floor_to_standard} replaced the cluster-robust variance
+with the model-based one.
+A single cluster gets no interval under either setting.}
+
 \item{...}{Additional arguments affecting the summary produced.}
 }
 \value{
@@ -51,6 +70,9 @@ with the following columns:
 \item \code{incidence.rate} maximum likelihood estimate of \code{lambda} (seroincidence)
 \item \code{CI.lwr} lower confidence bound for lambda
 \item \code{CI.upr} upper confidence bound for lambda
+\item \code{n_clusters} (included if \code{cluster_var} was used)
+number of clusters in the stratum;
+with several cluster variables, the smallest number across them
 \item \code{Deviance} (included if \code{show_deviance = TRUE})
 Negative log likelihood (NLL) at estimated (maximum likelihood) \code{lambda})
 \item \code{nlm.convergence.code} (included if \code{show_convergence = TRUE})

@@ -461,7 +461,9 @@ When cluster-robust standard errors are used:
 
 - **Point estimates** (incidence rates) remain unchanged
 - **Standard errors** typically increase by 5-15% to reflect within-cluster correlation
-- The `summary()` output includes a `se_type` column indicating "cluster-robust" vs "standard"
+- The `summary()` output includes a `se_type` column indicating "cluster-robust" vs "standard", and an `n_clusters` column counting the clusters
+- Confidence intervals use the t distribution with `n_clusters - 1` degrees of freedom, which widens them further when clusters are few
+- `summary()` warns when a fit has fewer than 30 clusters, as the SEES catchments do, because a cluster-robust standard error from few clusters is imprecise and tends to be too small
 - Confidence intervals appropriately widen to account for reduced effective sample size
 
 ### Cluster-Robust Country Comparisons

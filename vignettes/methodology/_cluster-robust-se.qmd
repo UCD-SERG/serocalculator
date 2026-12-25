@@ -145,6 +145,57 @@ $$V_S^{\text{CR1}} = \frac{G_S}{G_S - 1} \, V_S$$
 where $G_S$ is the number of unique clusters in subset $S$'s grouping.
 :::
 
+### Reference distribution for confidence intervals
+
+::: {#def-cluster-robust-ci}
+
+#### Confidence interval for a clustered fit
+
+With $G$ the number of clusters
+($\min_k G_k$ when `cluster_var` names several variables $k$),
+`summary()` reports the interval
+
+$$\hl \cdot \exp\paren{\pm\, t_{G - 1, 1 - \alpha/2} \cdot \hSEf{\log\hl}}$$
+
+for coverage $1 - \alpha$,
+on the $\log\lambda$ scale the sandwich is evaluated on.
+:::
+
+::: notes
+The t distribution, rather than the normal,
+because @def-cr1-correction's $G / (G - 1)$ factor lessens but does not
+remove the downward bias of a few-cluster sandwich variance,
+and does nothing at all about that variance's *imprecision*
+[@Cameron_2015, sections II.C and VI].
+With 5 clusters the two critical values are
+$t_{4, 0.975} = 2.78$ against $z_{0.975} = 1.96$,
+so a normal-based interval is about 30% too narrow;
+by $G = 30$ the gap is about 4%.
+The smallest $G$ across the cluster variables is the usual choice for a
+multi-way fit, being the one that limits the estimator's precision.
+
+The t critical value narrows the gap but does not close it:
+with few clusters, Wald tests built on a cluster-robust variance
+still over-reject, so treat a borderline interval as borderline
+[@Cameron_2015, section VI].
+In 300 simulations of 100 people split evenly into 5 clusters,
+with a true rate of 0.2 per person-year
+and no within-cluster correlation at all,
+a nominal 95% t interval covered the true rate 89% of the time,
+against 76% for the normal interval.
+Both fall short of 95% on sampling noise in the sandwich variance alone,
+before any real clustering is added.
+
+`summary(ci_dist = "normal")` restores the normal distribution, and
+intervals that do not come from a cluster-robust variance always use it:
+a fit without `cluster_var`, whose inverse-information standard error
+(@thm-mle-asymptotic-variance) has no few-cluster imprecision to correct,
+and a fit where `floor_to_standard` replaced the cluster-robust variance
+with that same model-based one.
+A fit with a single cluster gets no interval at all,
+since the sandwich has no variation between clusters to measure.
+:::
+
 ### Safeguards against invalid variance
 
 ::: {#def-variance-safeguards}
@@ -227,4 +278,6 @@ back with the delta method
 
 * **Point estimates** (incidence rates) are unchanged: `cluster_var` affects only the variance, not the likelihood being maximized
 * **Standard errors** usually increase, reflecting within-cluster correlation
-* **Confidence intervals** widen correspondingly, reflecting the reduced effective sample size
+* **Confidence intervals** widen correspondingly,
+  both from the larger standard error
+  and from the t critical value of @def-cluster-robust-ci

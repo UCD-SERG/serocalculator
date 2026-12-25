@@ -24,6 +24,9 @@
 #'  * `incidence.rate` maximum likelihood estimate of `lambda` (seroincidence)
 #'  *  `CI.lwr` lower confidence bound for lambda
 #'  * `CI.upr` upper confidence bound for lambda
+#'  * `n_clusters` (included if `cluster_var` was used)
+#'     number of clusters in the stratum;
+#'     with several cluster variables, the smallest number across them
 #'  * `Deviance` (included if `show_deviance = TRUE`)
 #'     Negative log likelihood (NLL) at estimated (maximum likelihood) `lambda`)
 #'  * `nlm.convergence.code` (included if `show_convergence = TRUE`)
@@ -73,9 +76,11 @@ summary.seroincidence.by <- function(
   small_sample = c("CR1", "none"),
   floor_to_standard = FALSE,
   debug_cluster = FALSE,
+  ci_dist = c("t", "normal"),
   ...
 ) {
   small_sample <- match.arg(small_sample)
+  ci_dist <- match.arg(ci_dist)
   alpha <- 1 - confidence_level
   quantiles <- c(alpha / 2, 1 - alpha / 2)
 
@@ -96,7 +101,8 @@ summary.seroincidence.by <- function(
       verbose = verbose,
       small_sample = small_sample,
       floor_to_standard = floor_to_standard,
-      debug_cluster = debug_cluster
+      debug_cluster = debug_cluster,
+      ci_dist = ci_dist
     ) |>
     bind_rows(.id = "Stratum")
 

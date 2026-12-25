@@ -26,7 +26,10 @@ test_that("clustering works with est_seroincidence", {
   expect_equal(attr(est_cluster, "cluster_var"), "cluster")
   
   # Summary should work
-  sum_cluster <- summary(est_cluster, verbose = FALSE)
+  sum_cluster <- suppressWarnings(
+    summary(est_cluster, verbose = FALSE),
+    classes = "few_clusters"
+  )
   expect_true("se_type" %in% names(sum_cluster))
   expect_equal(sum_cluster$se_type, "cluster-robust")
   
@@ -50,7 +53,10 @@ test_that("clustering with stratum works with est_seroincidence", {
   expect_equal(attr(est_both, "stratum_var"), "catchment")
   
   # Summary should work
-  sum_both <- summary(est_both, verbose = FALSE)
+  sum_both <- suppressWarnings(
+    summary(est_both, verbose = FALSE),
+    classes = "few_clusters"
+  )
   expect_equal(sum_both$se_type, "cluster-robust")
   
   # Verify functional impact: clustering should affect standard errors

@@ -26,8 +26,13 @@ test_that("cluster-robust standard errors work correctly", {
   )
 
   # Get summaries
+  # the SEES example data have 21 clusters, so `summary()` warns
+  # that the cluster-robust SE rests on few clusters (#697)
   sum_no_cluster <- summary(est_no_cluster, verbose = FALSE)
-  sum_with_cluster <- summary(est_with_cluster, verbose = FALSE)
+  sum_with_cluster <- suppressWarnings(
+    summary(est_with_cluster, verbose = FALSE),
+    classes = "few_clusters"
+  )
 
   # Point estimates should be the same
   expect_equal(
@@ -93,7 +98,10 @@ test_that("cluster and stratum variables together", {
     stratum_var = "catchment"
   )
 
-  sum_result <- summary(est_cluster_stratum, verbose = FALSE)
+  sum_result <- suppressWarnings(
+    summary(est_cluster_stratum, verbose = FALSE),
+    classes = "few_clusters"
+  )
 
   # Should produce valid results
   expect_true(sum_result$SE > 0)
@@ -193,7 +201,10 @@ test_that("multiple cluster variables work correctly", {
   expect_equal(attr(est_multi, "cluster_var"), c("school", "classroom"))
   
   # Summary should work
-  sum_multi <- summary(est_multi, verbose = FALSE)
+  sum_multi <- suppressWarnings(
+    summary(est_multi, verbose = FALSE),
+    classes = "few_clusters"
+  )
   expect_equal(sum_multi$se_type, "cluster-robust")
   
   # Standard errors should be positive
@@ -424,10 +435,13 @@ test_that("debug output reports two-way variance terms", {
     cluster_var = c("commune", "household")
   )
   debug_output <- testthat::capture_messages(
-    summary(
-      est_nested,
-      verbose = FALSE,
-      debug_cluster = TRUE
+    suppressWarnings(
+      summary(
+        est_nested,
+        verbose = FALSE,
+        debug_cluster = TRUE
+      ),
+      classes = "few_clusters"
     )
   )
   debug_output <- paste(debug_output, collapse = "\n")
@@ -629,11 +643,14 @@ test_that("debug output reports the variance floor when enabled", {
     cluster_var = c("commune", "household")
   )
   debug_output <- testthat::capture_messages(
-    summary(
-      est_nested,
-      verbose = FALSE,
-      debug_cluster = TRUE,
-      floor_to_standard = TRUE
+    suppressWarnings(
+      summary(
+        est_nested,
+        verbose = FALSE,
+        debug_cluster = TRUE,
+        floor_to_standard = TRUE
+      ),
+      classes = "few_clusters"
     )
   )
   debug_output <- paste(debug_output, collapse = "\n")

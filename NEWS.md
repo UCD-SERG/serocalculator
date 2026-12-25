@@ -10,6 +10,27 @@
   They used to be accepted without a message,
   so a misspelling such as `n_cores` for `num_cores` had no effect (#630).
 
+## Changes to confidence intervals
+
+* The confidence intervals that `summary()` reports for a clustered fit
+  now use the t distribution with (number of clusters - 1) degrees of freedom,
+  rather than the normal distribution (#697).
+  The normal distribution makes those intervals too narrow
+  when there are few clusters,
+  because a cluster-robust standard error is itself imprecise.
+  Pass `ci_dist = "normal"` to get the old intervals.
+  Intervals for a fit without `cluster_var` are unchanged.
+* `summary()` now reports the number of clusters for a clustered fit,
+  in a new `n_clusters` column,
+  and warns when there are fewer than 30 of them,
+  naming the cluster variable with the fewest (#697).
+* `summary()` now reports a missing standard error, rather than a tiny one,
+  for a cluster-robust fit with a single cluster,
+  unless `floor_to_standard = TRUE` replaced that variance
+  with the model-based one (#697).
+  A single cluster's variance measures no variation between clusters,
+  and `compare_seroincidence()` turned the old value into a p-value of 0.
+
 ## CRAN readiness
 
 * `{readr}`, `{fs}`, and `{forcats}` are now imported rather than suggested.

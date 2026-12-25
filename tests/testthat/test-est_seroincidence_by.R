@@ -318,7 +318,10 @@ test_that("clustering works with est_seroincidence_by", {
   }
   
   # Summary should work and have se_type
-  sum_cluster <- summary(est_cluster)
+  sum_cluster <- suppressWarnings(
+    summary(est_cluster),
+    classes = "few_clusters"
+  )
   expect_true("se_type" %in% names(sum_cluster))
   # sum_cluster has one row per stratum, check all are cluster-robust
   expect_true(all(sum_cluster$se_type == "cluster-robust"))
@@ -358,7 +361,7 @@ test_that("clustering with stratum works with est_seroincidence_by", {
     num_cores = 1
   )
   
-  sum_both <- summary(est_both)
+  sum_both <- suppressWarnings(summary(est_both), classes = "few_clusters")
   sum_no_cluster <- summary(est_no_cluster)
   
   # Point estimates should be identical across all strata

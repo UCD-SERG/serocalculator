@@ -11,6 +11,7 @@
   small_sample = c("CR1", "none"),
   floor_to_standard = FALSE,
   debug_cluster = FALSE,
+  ci_dist = c("t", "normal"),
   ...
 )
 }
@@ -31,6 +32,24 @@ model-based variance.}
 \item{debug_cluster}{whether to print the cluster-robust variance
 decomposition when clustering is used.}
 
+\item{ci_dist}{reference distribution for the confidence interval
+when the standard error is cluster-robust:
+\itemize{
+\item \code{"t"} (default): the t distribution with
+(number of clusters - 1) degrees of freedom.
+With several cluster variables,
+the one with the fewest clusters sets the degrees of freedom.
+\item \code{"normal"}: the standard normal distribution,
+which makes intervals too narrow when there are few clusters.
+}
+
+Has no effect on an interval that does not come from a cluster-robust
+variance, which always uses the normal distribution:
+a fit without \code{cluster_var},
+or one where \code{floor_to_standard} replaced the cluster-robust variance
+with the model-based one.
+A single cluster gets no interval under either setting.}
+
 \item{...}{unused}
 }
 \value{
@@ -43,6 +62,9 @@ a \code{\link[tibble:tibble]{tibble::tibble()}} containing the following:
 \item \code{CI.lwr}: lower limit of confidence interval for incidence rate
 \item \code{CI.upr}: upper limit of confidence interval for incidence rate
 \item \code{se_type}: type of standard error used ("standard" or "cluster-robust")
+\item \code{n_clusters}: number of clusters;
+with several cluster variables, the smallest number across them.
+Only included when \code{se_type} is "cluster-robust".
 \item \code{coverage}: coverage probability
 \item \code{log.lik}:
 log-likelihood of the data used in the call to \code{est_seroincidence()},

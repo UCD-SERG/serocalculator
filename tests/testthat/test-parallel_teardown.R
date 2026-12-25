@@ -1,8 +1,13 @@
 test_that("sim_pop_data_multi() stops its workers when the loop fails (#670)", {
   torn_down <- FALSE
+  # the real teardown still runs: on Windows the workers are separate
+  # processes, and one that is never stopped leaves a temp directory behind
+  # that `R CMD check --as-cran` reports as detritus
+  real_teardown <- doParallel::stopImplicitCluster
   local_mocked_bindings(
     stopImplicitCluster = function(...) {
       torn_down <<- TRUE
+      real_teardown()
     },
     .package = "doParallel"
   )

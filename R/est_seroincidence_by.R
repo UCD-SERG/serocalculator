@@ -14,9 +14,11 @@
 #' @param noise_strata_varnames A subset of `strata`.
 #' Values must be variable names in `noise_params`. Default = "".
 #' @param num_cores Number of processor cores to use for
-#' calculations when computing by strata. If set to
-#' more than 1 and package \pkg{parallel} is available,
-#' then the computations are executed in parallel. Default = 1L.
+#' calculations when computing by strata.
+#' If set to more than 1,
+#' the computations are executed in parallel,
+#' using at most one less than the number of cores this computer reports.
+#' Default = 1L.
 
 #' @details
 #'
@@ -171,14 +173,9 @@ est_seroincidence_by <- function(
     )
   }
 
-  if (num_cores > 1L && !requireNamespace("parallel", quietly = TRUE)) {
-    cli::cli_warn(
-      "The `parallel` package is not installed,
-      so `num_cores > 1` has no effect.",
-      "To install `parallel`, run `install.packages('parallel')`
-      in the console."
-    )
-  }
+  # There is no degraded serial mode for a missing `parallel` package:
+  # it ships with R and is in this package's `Imports`,
+  # so it is installed wherever this package is (#671).
 
   # Capture `...` once so the parallel and serial branches below forward
   # the same object. Each branch used to build its own argument list, and
@@ -191,8 +188,6 @@ est_seroincidence_by <- function(
 
   # Loop over data per stratum
   if (num_cores > 1L) {
-    requireNamespace("parallel", quietly = FALSE)
-
     num_cores <- num_cores |> check_parallel_cores()
 
     if (verbose) {
@@ -205,9 +200,9 @@ est_seroincidence_by <- function(
       num_cores |>
       parallel::makeCluster() |>
       suppressMessages()
-    on.exit({
-      parallel::stopCluster(cl)
-    })
+    # `add = TRUE` so that a handler registered later in this frame cannot
+    # replace the teardown and leak the workers (#670).
+    on.exit(parallel::stopCluster(cl), add = TRUE)
 
     # Export library paths and cluster variables to the cluster
     parallel::clusterExport(

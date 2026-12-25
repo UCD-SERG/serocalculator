@@ -27,9 +27,11 @@ Values must be variable names in \code{curve_params}. Default = "".}
     \item{\code{noise_strata_varnames}}{A subset of \code{strata}.
 Values must be variable names in \code{noise_params}. Default = "".}
     \item{\code{num_cores}}{Number of processor cores to use for
-calculations when computing by strata. If set to
-more than 1 and package \pkg{parallel} is available,
-then the computations are executed in parallel. Default = 1L.}
+calculations when computing by strata.
+If set to more than 1,
+the computations are executed in parallel,
+using at most one less than the number of cores this computer reports.
+Default = 1L.}
     \item{\code{lambda_start}}{starting guess for incidence rate, in events/year.}
     \item{\code{antigen_isos}}{Character vector with one or more antibody names.
 Must match \code{pop_data}}

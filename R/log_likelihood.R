@@ -70,7 +70,12 @@ llik <- function(...) {
 #' [#637](https://github.com/UCD-SERG/serocalculator/issues/637) and
 #' [#646](https://github.com/UCD-SERG/serocalculator/issues/646).
 #' @param ... additional arguments passed to [f_dev_joint()] when
-#' `method = "joint"` (`id_var`, `n_t_steps`); otherwise unused.
+#' `method = "joint"` and there is more than one antigen isotype
+#' (`id_var`, `n_t_steps`).
+#' They are accepted but ignored on every other path,
+#' including the default composite method.
+#' Any other argument, named or not, is an error:
+#' it would otherwise be discarded without affecting the result (#669).
 #' @inheritParams f_dev
 #' @return the log-likelihood of the data with the current parameter values
 #' @export
@@ -126,6 +131,7 @@ log_likelihood <- function(
   ...
 ) {
   method <- rlang::arg_match(method)
+  .check_loglik_dots(...)
 
   if (method == "joint" && length(antigen_isos) > 1) {
     nll_joint <- f_dev_joint(

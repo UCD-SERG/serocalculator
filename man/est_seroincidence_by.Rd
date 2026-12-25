@@ -73,9 +73,11 @@ Must match \code{pop_data}}
 a range of incidence rates (lambda values)}
 
 \item{num_cores}{Number of processor cores to use for
-calculations when computing by strata. If set to
-more than 1 and package \pkg{parallel} is available,
-then the computations are executed in parallel. Default = 1L.}
+calculations when computing by strata.
+If set to more than 1,
+the computations are executed in parallel,
+using at most one less than the number of cores this computer reports.
+Default = 1L.}
 
 \item{verbose}{logical: if TRUE, print verbose log information to console}
 

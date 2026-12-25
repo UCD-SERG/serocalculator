@@ -76,6 +76,10 @@ sim_pop_data_multi <- function(
   }
 
   doParallel::registerDoParallel(cores = num_cores)
+  # Tear the workers down on the error path too.
+  # As a plain statement after the loop, this was skipped whenever the loop
+  # threw, and on Windows the workers outlived the call (#670).
+  on.exit(doParallel::stopImplicitCluster(), add = TRUE)
   n_sample_sizes <- length(sample_sizes)
   n_lambda <- length(lambdas)
 
@@ -136,7 +140,6 @@ sim_pop_data_multi <- function(
         ) |>
         structure(r = r)
     }
-  doParallel::stopImplicitCluster()
   sim_df <- sim_df |> set_biomarker_var(biomarker = "antigen_iso")
   return(sim_df)
 }

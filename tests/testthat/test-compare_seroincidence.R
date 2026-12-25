@@ -20,7 +20,20 @@ test_that("compare_seroincidence works with two seroincidence objects", {
 
   # Check that result is an htest object with correct structure
   expect_s3_class(result, "htest")
-  expect_snapshot(result, variant = tolower(Sys.info()[["sysname"]]))
+
+  # Snapshot the components at a fixed precision rather than
+  # `print.htest()`'s output, whose chosen number of digits drifts with the
+  # platform and the R version: the snapshot needed one variant per operating
+  # system and still broke on macOS under R 4.6.0 (#640).
+  expect_snapshot({
+    result$method
+    result$alternative
+    result$data.name
+    round(result$statistic, 3)
+    round(result$p.value, 4)
+    round(result$conf.int, 5)
+    round(result$estimate, 5)
+  })
 })
 
 test_that("compare_seroincidence works with seroincidence.by object", {

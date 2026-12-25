@@ -253,17 +253,34 @@ est_seroincidence <- function(
   sr_params <- sr_params |> split(~antigen_iso)
   noise_params <- noise_params |> split(~antigen_iso)
 
+  # `...` here is shared between `nlm()`'s control arguments and
+  # `log_likelihood()`'s.
+  # It therefore cannot be forwarded wholesale to the likelihood or to the
+  # graph helpers: an `nlm()` argument such as `iterlim` would land in
+  # `f_dev_joint()`, which since #669 is an error rather than a silent drop.
+  # Forward the joint-likelihood controls by name instead, as the fit's
+  # attributes do.
+  # `nlm()` still binds its own control arguments and forwards the rest to
+  # `.nll()`, so a misspelled one is still caught there.
+  dots <- list(...)
+  ll_controls <- dots[intersect("n_t_steps", names(dots))]
+
   # First, check if we find numeric results...
-  res <- .nll(
-    pop_data = pop_data,
-    log.lambda = log(lambda_start),
-    antigen_isos = antigen_isos,
-    curve_params = sr_params,
-    noise_params = noise_params,
-    verbose = verbose,
-    method = method,
-    id_var = id_var,
-    ...
+  res <- do.call(
+    .nll,
+    c(
+      list(
+        pop_data = pop_data,
+        log.lambda = log(lambda_start),
+        antigen_isos = antigen_isos,
+        curve_params = sr_params,
+        noise_params = noise_params,
+        verbose = verbose,
+        method = method,
+        id_var = id_var
+      ),
+      ll_controls
+    )
   )
 
   if (is.na(res)) {
@@ -286,13 +303,6 @@ est_seroincidence <- function(
       id_var = id_var
     )
   }
-
-  # `...` here is shared between `nlm()`'s control arguments and
-  # `log_likelihood()`'s, so it cannot be forwarded wholesale to the graph
-  # helpers -- an `nlm()` argument would land in `f_dev_joint()`. Forward the
-  # joint-likelihood controls by name instead, as the fit's attributes do.
-  dots <- list(...)
-  ll_controls <- dots[intersect("n_t_steps", names(dots))]
 
   if (build_graph) {
     if (verbose) cli::cli_inform("building likelihood graph")

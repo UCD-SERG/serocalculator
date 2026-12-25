@@ -1,7 +1,35 @@
 # serocalculator (development version)
 
+## Bug fixes
+
+* `log_likelihood()` now errors on an argument it would discard,
+  instead of accepting it and returning a likelihood that ignores it.
+  Only the joint method uses `...`,
+  so under the default composite method a misspelling such as `n_t_step`
+  changed nothing and the fit looked correctly parameterized.
+  Under the joint method, partial matching honored that same misspelling,
+  so a joint fit that relied on one now errors instead (#669).
+* `est_seroincidence()` no longer sends `nlm()`'s control arguments,
+  such as `iterlim`, to the likelihood (#669).
+* `sim_pop_data_multi()` now shuts its parallel workers down
+  even when the simulation loop fails.
+  On Windows they used to be left behind for the rest of the session (#670).
+* `est_seroincidence_by()` no longer warns that `num_cores > 1`
+  "has no effect" without the `{parallel}` package,
+  a few lines before aborting on the same condition.
+  `{parallel}` ships with R and this package imports it,
+  so it is always installed (#671).
+
 ## Internal
 
+* The list of arguments `log_likelihood()` accepts in `...` is now read off
+  `f_dev_joint()` and `log_likelihood()` once per session rather than on
+  every likelihood evaluation, of which a single fit makes hundreds (#669).
+* The `compare_seroincidence()` test no longer snapshots
+  `print.htest()`'s output, whose chosen number of digits drifts
+  with the platform and the R version.
+  It snapshots the test's components at a fixed precision instead,
+  which lets the three per-operating-system snapshot variants go (#640).
 * The compiled routines are now registered with `R_forceSymbols()`,
   and the R code passes the registered symbols to `.C()` instead of their names,
   which clears the native routine registration NOTE

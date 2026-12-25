@@ -31,14 +31,37 @@ test_that("sim_pop_data_multi() stops its workers when the loop fails (#670)", {
   expect_true(torn_down)
 })
 
-test_that("est_seroincidence_by()'s teardown survives a later on.exit()", {
-  # `add = TRUE` is what stops a handler registered later in the same frame
-  # from replacing the cluster teardown (#670)
-  teardown_line <- est_seroincidence_by |>
-    body() |>
-    deparse() |>
-    grep(pattern = "stopCluster", value = TRUE)
+test_that("est_seroincidence_by() stops its cluster when a step fails (#670)", {
+  torn_down <- FALSE
+  # `makeCluster()` is mocked as well, so no worker process is started and
+  # the recorded teardown has nothing real left to stop; a test that started
+  # workers and then swallowed their teardown is what left detritus behind
+  # on Windows.
+  local_mocked_bindings(
+    makeCluster = function(...) structure(list(), class = "mock_cluster"),
+    stopCluster = function(cl, ...) {
+      torn_down <<- TRUE
+      invisible(NULL)
+    },
+    # the first use of the cluster after the teardown is registered
+    clusterExport = function(...) {
+      cli::cli_abort("simulated failure", class = "simulated_failure")
+    },
+    .package = "parallel"
+  )
 
-  expect_length(teardown_line, 1)
-  expect_match(teardown_line, "add = TRUE")
+  expect_error(
+    est_seroincidence_by(
+      strata = "catchment",
+      pop_data = sees_pop_data_pk_100,
+      sr_params = typhoid_curves_nostrat_100,
+      noise_params = example_noise_params_pk,
+      antigen_isos = "HlyE_IgG",
+      curve_strata_varnames = NULL,
+      noise_strata_varnames = NULL,
+      num_cores = 2L
+    ),
+    class = "simulated_failure"
+  )
+  expect_true(torn_down)
 })

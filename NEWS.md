@@ -22,6 +22,9 @@
 
 ## Internal
 
+* The list of arguments `log_likelihood()` accepts in `...` is now read off
+  `f_dev_joint()` and `log_likelihood()` once per session rather than on
+  every likelihood evaluation, of which a single fit makes hundreds (#669).
 * The `compare_seroincidence()` test no longer snapshots
   `print.htest()`'s output, whose chosen number of digits drifts
   with the platform and the R version.

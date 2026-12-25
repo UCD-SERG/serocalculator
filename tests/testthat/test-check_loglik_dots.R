@@ -20,6 +20,11 @@ test_that("an unnamed argument in `...` is rejected too (#669)", {
   expect_error(.check_loglik_dots(id_var = "id", 50), "without a name")
   expect_no_error(.check_loglik_dots(id_var = "id", n_t_steps = 50))
   expect_no_error(.check_loglik_dots())
+
+  # `cli` counts the length of the preceding expression, not its value, so
+  # the plural needs `cli::qty()` around a count that is already a scalar
+  expect_error(.check_loglik_dots(50), "1 argument was passed")
+  expect_error(.check_loglik_dots(50, 60), "2 arguments were passed")
 })
 
 test_that("`...` that `f_dev_joint()` accepts still get through (#669)", {

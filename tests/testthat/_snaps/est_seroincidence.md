@@ -37,57 +37,57 @@
       Step:
       [1] 0
       Parameter:
-      [1] -2.3025851
+      [1] -2.3026
       Function Value
-      [1] 533.37989
+      [1] 533.38
       Gradient:
-      [1] -35.939944
+      [1] -35.94
       
       iteration = 1
       Step:
-      [1] 0.33515619
+      [1] 0.33516
       Parameter:
-      [1] -1.9674289
+      [1] -1.9674
       Function Value
-      [1] 524.8067
+      [1] 524.81
       Gradient:
-      [1] -14.024947
+      [1] -14.025
       
       iteration = 2
       Step:
       [1] 0.21449
       Parameter:
-      [1] -1.7529389
+      [1] -1.7529
       Function Value
-      [1] 523.65497
+      [1] 523.65
       Gradient:
-      [1] 3.7657315
+      [1] 3.7657
       
       iteration = 3
       Step:
-      [1] -0.04540084
+      [1] -0.045401
       Parameter:
-      [1] -1.7983397
+      [1] -1.7983
       Function Value
-      [1] 523.57537
+      [1] 523.58
       Gradient:
-      [1] -0.23844672
+      [1] -0.23845
       
       iteration = 4
       Step:
-      [1] 0.0027035963
+      [1] <near zero>
       Parameter:
-      [1] -1.7956361
+      [1] -1.7956
       Function Value
-      [1] 523.57504
+      [1] 523.58
       Gradient:
-      [1] -0.0035022135
+      [1] <near zero>
       
       iteration = 5
       Parameter:
-      [1] -1.7955958
+      [1] -1.7956
       Function Value
-      [1] 523.57504
+      [1] 523.58
       Gradient:
       [1] <near zero>
       

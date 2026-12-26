@@ -57,6 +57,7 @@ reference:
       - autoplot.pop_data
       - autoplot.curve_params
       - graph.curve.params
+      - graph_downloads
       - graph_loglik
       - log_likelihood
       - antibody_decay_curve

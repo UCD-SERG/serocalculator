@@ -102,6 +102,7 @@ flagellar
 forall
 frac
 frontmatter
+gdl
 ge
 geoms
 ggplot
@@ -156,6 +157,7 @@ operatorname
 overcount
 overcounts
 overline
+packageRank
 param
 params
 paren

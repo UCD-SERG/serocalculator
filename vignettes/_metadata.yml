@@ -22,4 +22,5 @@ format:
     format-links: [docx]
   docx:
     number-sections: true
+    toc: true
     reference-location: document

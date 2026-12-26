@@ -10,7 +10,7 @@
 
 ## Documentation
 
-* Added docx output format for pkgdown articles in _quarto.yml configuration
+* Word versions of the articles now include a table of contents (#497).
 
 * The methodology article's dormant "Backward recurrence time" derivation
   (`vignettes/methodology/_methods-continued.qmd`) now says which model it

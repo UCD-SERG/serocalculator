@@ -5,18 +5,24 @@
 \alias{example_noise_params_sees}
 \title{Small example of noise parameters for typhoid}
 \format{
-\subsection{\code{example_noise_params_pk}}{
+\subsection{\code{example_noise_params_sees}}{
 
-A \code{curve_params} object (from \code{\link[=as_sr_params]{as_sr_params()}}) with 4 rows and 7 columns:
+A \code{noise_params} object (from \code{\link[=as_noise_params]{as_noise_params()}}) with 16 rows and
+7 columns:
 \describe{
 \item{antigen_iso}{which antigen and isotype are being measured
 (data is in long format)}
 \item{Country}{Location for which the noise parameters were estimated}
 \item{y.low}{Lower limit of detection}
-\item{eps}{Measurement noise, defined by a CV (coefficient of variation)
-as the ratio of the standard deviation to the mean for replicates.
-Note that the CV should ideally be measured across plates
-rather than within the same plate.}
+\item{eps}{Measurement noise: the bound on the relative measurement
+error. The relative error is modeled as uniform on the interval from
+\code{-eps} to \code{eps}, so \code{eps} is the largest relative deviation a
+measurement can have from its true value. Assay precision is often
+reported as a coefficient of variation (CV), the ratio of the standard
+deviation to the mean for replicates, ideally measured across plates
+rather than within the same plate; under this uniform model the CV
+equals \code{eps / sqrt(3)}, so a measured CV corresponds to
+\code{eps = sqrt(3) * CV}.}
 \item{nu}{Biological noise: error from
 cross-reactivity to other antibodies.
 It is defined as the 95th percentile of
@@ -28,7 +34,7 @@ in a population with no exposure.}
 }
 }
 \source{
-\url{https://osf.io/rtw5k}
+\url{https://osf.io/hqy4v}
 }
 \usage{
 example_noise_params_sees

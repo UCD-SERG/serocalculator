@@ -14,14 +14,19 @@
 #' print(curve)
 #'
 load_sr_params <- function(file_path, antigen_isos = NULL) {
-  if (file_path |>  substr(1, 4) == "http") {
+  is_url <- file_path |> substr(1, 4) == "http"
+
+  if (is_url) {
     file_path <- url(file_path)
+    data <- read_sr_params_url(file_path)
+  } else {
+    data <- readr::read_rds(file_path)
   }
 
-  curve_params <-
-    file_path |>
-    readRDS() |>
-    as_sr_params()
+  # Validation errors (e.g., wrong data format) are never network failures,
+  # so they are raised as-is, for URLs and local paths alike.
+  # Warnings from validation are preserved.
+  curve_params <- as_sr_params(data, antigen_isos = antigen_isos)
 
   return(curve_params)
 }
@@ -35,8 +40,7 @@ load_sr_params <- function(file_path, antigen_isos = NULL) {
 #' consistent API.
 #' @keywords internal
 #' @export
-load_curve_params <- function(
-    ...) {
+load_curve_params <- function(...) {
   lifecycle::deprecate_soft("1.3.1", "load_curve_params()", "load_sr_params()")
   load_sr_params(
     ...

@@ -15,6 +15,10 @@ est_seroincidence(
   verbose = FALSE,
   build_graph = FALSE,
   print_graph = build_graph & verbose,
+  cluster_var = NULL,
+  stratum_var = NULL,
+  sampling_weights = NULL,
+  method = c("composite", "joint"),
   ...
 )
 }
@@ -73,6 +77,55 @@ a range of incidence rates (lambda values)}
 \item{print_graph}{whether to display the log-likelihood curve graph
 in the course of running \code{est_seroincidence()}}
 
+\item{cluster_var}{optional name(s) of the variable(s) in \code{pop_data}
+containing cluster identifiers for clustered sampling designs
+(e.g., households, schools).
+Can be a single variable name (character string) or a vector of
+variable names for multi-level clustering (e.g., \code{c("school", "classroom")}). When provided, standard errors will be adjusted for
+within-cluster correlation using cluster-robust variance estimation.
+When fitting more than one \code{antigen_isos} at once, this argument
+also has a second use.
+\code{log_likelihood()} combines biomarkers by summing their marginal
+log-likelihoods, which is only valid if those contributions are
+independent.
+Two biomarker readings from the same person usually aren't, since
+they share an infection history.
+Pass the id column returned by \code{\link[=ids_varname]{ids_varname()}}
+(e.g. \code{cluster_var = ids_varname(pop_data)}) to get a
+cluster-robust standard error that accounts for this within-person
+correlation.
+This is a distinct concern from a genuine sampling-cluster design,
+and multiple \code{cluster_var} values are combined additively via
+multi-way clustering, not collapsed to a single interaction:
+\code{cluster_var = c("cluster", "id")} computes the three-term
+inclusion-exclusion sum \eqn{V_{cluster} + V_{id} - V_{cluster,id}},
+so passing both a sampling-cluster variable and the subject id
+captures the sampling-cluster and within-person corrections
+together.
+See issue \href{https://github.com/UCD-SERG/serocalculator/issues/543}{#543}.
+See issue \href{https://github.com/UCD-SERG/serocalculator/issues/645}{#645}.}
+
+\item{stratum_var}{optional name of the variable in \code{pop_data} containing
+stratum identifiers. Used in combination with \code{cluster_var} for
+stratified cluster sampling designs.}
+
+\item{sampling_weights}{optional \link{data.frame} containing sampling
+weights with columns for cluster/stratum identifiers and their sampling
+probabilities. Currently not implemented; reserved for future use.}
+
+\item{method}{how to combine several biomarkers into one likelihood;
+see \code{\link[=log_likelihood]{log_likelihood()}}. \code{"composite"} (the default) sums the
+per-biomarker marginal log-likelihoods; \code{"joint"} integrates over a
+shared latent infection time per person, which needs \code{pop_data} to
+identify people (see \code{\link[=ids_varname]{ids_varname()}}).
+The two methods call for different standard errors: the composite
+likelihood's naive standard error assumes independence across
+biomarkers (pass \code{cluster_var = ids_varname(pop_data)} to correct it),
+while the joint likelihood is a genuine likelihood, so its
+Hessian-based standard error is valid as is
+(up to any sampling-design clustering, which \code{cluster_var} still
+handles).}
+
 \item{...}{
   Arguments passed on to \code{\link[stats:nlm]{stats::nlm}}
   \describe{
@@ -117,6 +170,7 @@ sr_curve <-
 noise <-
   example_noise_params_pk
 
+# Basic usage without clustering
 est1 <- est_seroincidence(
   pop_data = xs_data,
   sr_params = sr_curve,
@@ -125,4 +179,39 @@ est1 <- est_seroincidence(
 )
 
 summary(est1)
+
+# Usage with clustered sampling design
+# Standard errors will be adjusted for within-cluster correlation
+est2 <- est_seroincidence(
+  pop_data = xs_data,
+  sr_params = sr_curve,
+  noise_params = noise,
+  antigen_isos = c("HlyE_IgG", "HlyE_IgA"),
+  cluster_var = "cluster"
+)
+
+summary(est2)
+
+# With both cluster and stratum variables
+est3 <- est_seroincidence(
+  pop_data = xs_data,
+  sr_params = sr_curve,
+  noise_params = noise,
+  antigen_isos = c("HlyE_IgG", "HlyE_IgA"),
+  cluster_var = "cluster",
+  stratum_var = "catchment"
+)
+
+summary(est3)
+
+# Shared-latent-time (joint) likelihood across the two biomarkers
+est4 <- est_seroincidence(
+  pop_data = xs_data,
+  sr_params = sr_curve,
+  noise_params = noise,
+  antigen_isos = c("HlyE_IgG", "HlyE_IgA"),
+  method = "joint"
+)
+
+summary(est4)
 }

@@ -1,7 +1,7 @@
 Type: Package
 Package: serocalculator
 Title: Estimating Infection Rates from Serological Data
-Version: 1.4.0.9004
+Version: 1.4.1.9052
 Authors@R: c(
     person("Kristina", "Lai", , "kwlai@ucdavis.edu", role = c("aut", "cre")),
     person("Chris", "Orwa", role = "aut"),
@@ -21,63 +21,75 @@ URL: https://ucd-serg.github.io/serocalculator/,
 BugReports: https://github.com/UCD-SERG/serocalculator/issues
 Depends: 
     R (>= 4.1.0)
-Imports: 
+Imports:
+    and,
     cli,
     doParallel,
     dplyr,
     foreach,
     ggplot2,
-    ggpubr,
     lifecycle,
     magrittr,
+    patchwork,
     Rcpp,
     rlang,
     rngtools,
     scales,
+    shiny,
     stats,
     tibble,
     tidyr,
     tidyselect,
+    units,
     utils,
     purrr,
-    and,
     glue,
     stringr,
     parallel,
-    labelled
+    labelled,
+    xfun (>= 0.44)
 Suggests:
+    altdoc,
     bookdown,
+    bslib,
     DT,
     fs,
     ggbeeswarm,
+    httr,
     knitr,
+    maps,
     mixtools,
+    osfr,
     pak,
-    readr,
+    plotly,
     quarto,
     rmarkdown,
     spelling,
     ssdtools (>= 1.0.6.9016),
-    testthat (>= 3.0.0),
+    testthat (>= 3.2.0),
     tidyverse,
     qrcode,
     vdiffr,
     withr,
     forcats,
     snapr (>= 0.0.0.9000),
-    rex
+    rex,
+    readr,
+    serodynamics
 LinkingTo: 
     Rcpp
 Config/testthat/edition: 3
 Config/Needs/roxygen2: roxygen2, moodymudskipper/devtag
 Config/Needs/lint: r-lib/lintr
-Config/Needs/website: quarto, lewinfox/foodwebr
+Config/Needs/website: quarto, lewinfox/foodwebr, d-morrison/altdoc, serodynamics, maps
 Config/Needs/check: readr
 Encoding: UTF-8
 Language: en-US
 LazyData: true
 NeedsCompilation: no
-Roxygen: list(markdown = TRUE, roclets = c("collate", "rd", "namespace", "devtag::dev_roclet"))
-RoxygenNote: 7.3.3
-Remotes: 
-    d-morrison/snapr
+Roxygen: list(markdown = TRUE, roclets = c("collate", "rd", "namespace"))
+Remotes:
+    d-morrison/snapr,
+    d-morrison/altdoc,
+    UCD-SERG/serodynamics
+Config/roxygen2/version: 8.1.1

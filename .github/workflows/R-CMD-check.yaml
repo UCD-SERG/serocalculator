@@ -50,10 +50,23 @@ jobs:
         if: ${{ runner.os == 'Windows' }}
         run: pacman -Syu --noconfirm mingw-w64-ucrt-x86_64-udunits
 
+      - uses: Morrison-Lab/gha/.github/actions/setup-jags@v3
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::rcmdcheck
           needs: check
+
+      # The macOS JAGS 5 installer is not enough if the CRAN rjags binary
+      # still targets JAGS 4, so build rjags from source there.
+      - name: Install a JAGS 5-compatible rjags on macOS
+        if: runner.os == 'macOS'
+        run: |
+          if (utils::packageVersion("rjags") < "5.0") {
+            install.packages("rjags", repos = "https://cran.r-project.org",
+                             type = "source")
+          }
+        shell: Rscript {0}
 
       - uses: r-lib/actions/check-r-package@v2
         with:

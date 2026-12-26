@@ -12,7 +12,9 @@ test_that("Build graphs not TRUE", {
   ) |>
     autoplot() |>
 
-    expect_error()
+    expect_error(
+      "`build_graph` was not `TRUE` in the call to `est_seroincidence_by\\(\\)`"
+    )
 })
 
 test_that("autoplot errors on empty seroincidence.by object", {

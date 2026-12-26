@@ -48,7 +48,7 @@ f_dev0 <- function(lambda,
   y_low <- as.double(cond$y.low)
   y_high <- as.double(cond$y.high)
   llpp <- .C(
-    "negloglik",
+    negloglik,
     res = as.double(res),
     lambda = lambda,
     y = y,

@@ -37,9 +37,9 @@
 #' autoplot(est2)
 #'}
 autoplot.seroincidence.by <- function(
-    object,
-    ncol = min(3, length(object)),
-    ...) {
+  object,
+  ncol = min(3, length(object)),
+  ...) {
   if (length(object) == 0) {
     cli::cli_abort(
       "The input doesn't contain any fits. Did subsetting go wrong?"
@@ -48,10 +48,14 @@ autoplot.seroincidence.by <- function(
 
   if (!attr(object, "graphs_included")) {
     cli::cli_abort(
-      "Graphs cannot be extracted; ",
-      "`build_graph` was not `TRUE` in the call to `est_seroincidence_by()`"
+      c(
+        "x" = "Graphs cannot be extracted.",
+        "i" = paste0(
+          "`build_graph` was not `TRUE` in the call to ",
+          "`est_seroincidence_by()`."
+        )
+      )
     )
-    figure <- NULL
   }
 
   labels <- names(object)

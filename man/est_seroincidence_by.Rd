@@ -19,6 +19,7 @@ est_seroincidence_by(
   print_graph = FALSE,
   cluster_var = NULL,
   stratum_var = NULL,
+  method = c("composite", "joint"),
   ...
 )
 }
@@ -86,11 +87,45 @@ containing cluster identifiers for clustered sampling designs
 (e.g., households, schools).
 Can be a single variable name (character string) or a vector of
 variable names for multi-level clustering (e.g., \code{c("school", "classroom")}). When provided, standard errors will be adjusted for
-within-cluster correlation using cluster-robust variance estimation.}
+within-cluster correlation using cluster-robust variance estimation.
+When fitting more than one \code{antigen_isos} at once, this argument
+also has a second use.
+\code{log_likelihood()} combines biomarkers by summing their marginal
+log-likelihoods, which is only valid if those contributions are
+independent.
+Two biomarker readings from the same person usually aren't, since
+they share an infection history.
+Pass the id column returned by \code{\link[=ids_varname]{ids_varname()}}
+(e.g. \code{cluster_var = ids_varname(pop_data)}) to get a
+cluster-robust standard error that accounts for this within-person
+correlation.
+This is a distinct concern from a genuine sampling-cluster design,
+and multiple \code{cluster_var} values are combined additively via
+multi-way clustering, not collapsed to a single interaction:
+\code{cluster_var = c("cluster", "id")} computes the three-term
+inclusion-exclusion sum \eqn{V_{cluster} + V_{id} - V_{cluster,id}},
+so passing both a sampling-cluster variable and the subject id
+captures the sampling-cluster and within-person corrections
+together.
+See issue \href{https://github.com/UCD-SERG/serocalculator/issues/543}{#543}.
+See issue \href{https://github.com/UCD-SERG/serocalculator/issues/645}{#645}.}
 
 \item{stratum_var}{optional name of the variable in \code{pop_data} containing
 stratum identifiers. Used in combination with \code{cluster_var} for
 stratified cluster sampling designs.}
+
+\item{method}{how to combine several biomarkers into one likelihood;
+see \code{\link[=log_likelihood]{log_likelihood()}}. \code{"composite"} (the default) sums the
+per-biomarker marginal log-likelihoods; \code{"joint"} integrates over a
+shared latent infection time per person, which needs \code{pop_data} to
+identify people (see \code{\link[=ids_varname]{ids_varname()}}).
+The two methods call for different standard errors: the composite
+likelihood's naive standard error assumes independence across
+biomarkers (pass \code{cluster_var = ids_varname(pop_data)} to correct it),
+while the joint likelihood is a genuine likelihood, so its
+Hessian-based standard error is valid as is
+(up to any sampling-design clustering, which \code{cluster_var} still
+handles).}
 
 \item{...}{
   Arguments passed on to \code{\link{est_seroincidence}}, \code{\link[stats:nlm]{stats::nlm}}

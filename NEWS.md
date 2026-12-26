@@ -10,6 +10,8 @@
 
 ## Documentation
 
+* Updated scrub typhus vignette with final AJTMH publication details and corrected biological noise calculation
+
 * The methodology article's dormant "Backward recurrence time" derivation
   (`vignettes/methodology/_methods-continued.qmd`) now says which model it
   describes.

@@ -5,9 +5,64 @@ vignette: >
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib
+format:
+  # vignettes/_metadata.yml already declares a `docx:` format and a
+  # `format-links: [docx]` default for every file under vignettes/, deep-merged
+  # into each document's own `format:` block -- but a `format-links` key
+  # declared here replaces (not merges with) that inherited list, so docx
+  # must be listed explicitly here too or its link silently drops off the
+  # rendered page (the docx file itself still renders regardless).
+  html:
+    format-links: [docx, revealjs]
+    # The "Simulation studies" article (articles/simulate_xsectionalData.qmd)
+    # was merged into this one; this alias keeps its published URL working.
+    # It must live inside `html:` rather than at the document level: a
+    # document-level `aliases` applies to every format, and the reveal.js
+    # output wins, so the redirect stub points at methodology-slides.html
+    # instead of the article. Verified both ways in a scratch Quarto project.
+    aliases:
+      - articles/simulate_xsectionalData.html
+    # Click any figure to open a zoomed lightbox view. Set explicitly on each
+    # format here (rather than relying only on the site-level `format: html:`
+    # default in altdoc/quarto_website.yml) so both this article's HTML page
+    # and its reveal.js slides get lightbox: the site default reaches the HTML
+    # page but not the separate slides output below.
+    lightbox: true
+  revealjs:
+    output-file: methodology-slides.html
+    lightbox: true
+    reference-location: document
+    # Code is shown on the slides, but folded away by default so a slide
+    # leads with its figure rather than with a wall of R. Click to expand.
+    echo: true
+    code-fold: true
+    html-math-method: mathjax
+    scrollable: true
+    auto-stretch: true
+    fig-height: 3
+    fig-width: 7
+    number-sections: true
+    number-depth: 2
+    fig-cap-location: top
+  # The Word version reads as a report rather than a tutorial, so code is
+  # hidden by default here; chunks whose code *is* the narrative set
+  # `echo: true` individually, which overrides this.
+  docx:
+    echo: false
 ---
 
 {{< include ../macros/macros.qmd >}}
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(message = FALSE)
+
+# The simulation studies in this article are expensive, and it renders to
+# three formats, so every chunk would otherwise execute three times per build.
+# `sim_pop_data_multi_cached()` and `est_seroincidence_by_cached()` write their
+# results here; the directory is committed, so a fresh build reuses them.
+sim_cache <- "precomputed/"
+```
 
 # Infectious disease epidemiology
 
@@ -25,7 +80,12 @@ bibliography: references.bib
 :::
 
 ::: {.column width="40%"}
-![*Salmonella* Typhi, flagellar stain. Photo: CDC/PHIL (public domain), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SalmonellaTyphiFlagellarStain.jpg).](../man/figures/SalmonellaTyphiFlagellarStain.jpg){fig-alt="Photomicrograph of *Salmonella* Typhi bacteria with a flagellar stain"}
+<!-- Keep a blank line between these two images: without it Pandoc reads them as
+one paragraph of inline images and silently drops both captions, taking the
+CC BY-SA attribution for the map with them. -->
+
+![*Salmonella* Typhi, flagellar stain. Photo: CDC/PHIL (public domain; PHIL ID 2115).](../man/figures/SalmonellaTyphiFlagellarStain.jpg){fig-alt="Photomicrograph of Salmonella Typhi bacteria with a flagellar stain"}
+
 ![Global distribution of typhoid fever. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fievre_typhoide.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).](../man/figures/Fievre_typhoide.png){fig-alt="World map showing high (red) and moderate (orange) typhoid-burden countries"}
 
 :::
@@ -47,7 +107,7 @@ bibliography: references.bib
 
 :::: {.column width="50%"}
 
-![*Shigella* in a stool sample. Photo: CDC/PHIL (public domain), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shigella_stool.jpg).](../man/figures/Shigella_stool.jpg){fig-alt="Microscopy of a stool sample containing *Shigella* bacteria"}
+![*Shigella* in a stool sample. Photo: CDC/PHIL (public domain), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shigella_stool.jpg).](../man/figures/Shigella_stool.jpg){fig-alt="Microscopy of a stool sample containing Shigella bacteria"}
 ::::
 
 :::
@@ -62,12 +122,11 @@ bibliography: references.bib
   * ~10,000 deaths/year (~1% case fatality with treatment; up to 30% untreated)
   * **Symptoms:** high fever, severe headache, myalgia; eschar (pathognomonic black scab at mite-bite site); macular rash; cough; gastrointestinal symptoms; hemorrhage in severe cases
 
-
 ::::
 
 :::: {.column width="50%"}
 
-![*Trombicula* mite larva with stylostome. Photo: Alan R Walker / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Trombicula-larva-stylostome.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).](../man/figures/Trombicula-larva-stylostome.jpg){fig-alt="Microscopy of a *Trombicula* mite larva with its stylostome feeding tube"}
+![*Trombicula* mite larva with stylostome. Photo: Alan R Walker / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Trombicula-larva-stylostome.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).](../man/figures/Trombicula-larva-stylostome.jpg){fig-alt="Microscopy of a Trombicula mite larva with its stylostome feeding tube"}
 ::::
 
 :::
@@ -262,7 +321,7 @@ produce estimates that are:
 - timely
 - cost-efficient
 
-See @HAY2024100806 for overview
+See @HAY2024100806 for an overview.
 
 # Estimating incidence from cross-sectional serosurveys
 
@@ -319,7 +378,6 @@ for the disease of interest
 ::: notes
 * If a participant has never been infected since birth, then $T$ is undefined.
 
-
 :::
 
 * $T$ is a **latent, unobserved variable**.
@@ -334,84 +392,126 @@ which we hope tells us something about $T$ and $\lambda$.
 
 ## Modeling assumptions
 
-We **assume** that:
+::: {#def-constant-incidence-model}
 
-::: incremental
+#### Constant-incidence model
 
-* The incidence rate is approximately **constant** 
-**over time** and **across the population** ("**constant and homogenous incidence**")
+In the **constant-incidence model**:
 
-::: notes
+* incidence is **constant over time** and **homogeneous across the
+  population**, so a single number describes the whole sample,
+  $$\lambda_{i,t} = \lambda, \quad \forall i,t$$
+  (subpopulations can be analyzed separately to make this more
+  plausible); and
 
-* that is:
-$$\lambda_{i,t} = \lambda, \forall i,t$$
-
-(We can analyze subpopulations separately to make homogeneity more plausible.)
-:::
-
-* Participants are always at risk of a new infection, 
-regardless of how recently they have been infected
-("**no lasting immunity**").
+* there is **no lasting immunity**: participants are always at risk of
+  a new infection, regardless of how recently they were last infected.
 
 :::
 
 ::: notes
-(For diseases like typhoid, 
+(For diseases like typhoid,
 the no-immunity assumption may not hold exactly,
-but hopefully approximately; 
-modeling the effects of re-exposure during an active infection is 
+but hopefully approximately;
+modeling the effects of re-exposure during an active infection is
 [on our to-do list](https://github.com/UCD-SERG/serodynamics/issues/11)).
 :::
 
 ## Time since infection and incidence {.smaller}
 
-Under those assumptions:
+::: {#prp-time-since-infection}
 
-. . .
+#### Distribution of time since last infection
 
-* $T$ has an **exponential distribution**:
-
-. . .
-
-$$\dens(T=t) =  \red{\lambda\expf{-\lambda t}}$$
-
-. . .
-
-  * More precisely, the distribution is exponential 
-  **truncated by age** at observation ($a$):
-
-. . .
+Under the constant-incidence model (@def-constant-incidence-model), a participant's time since last
+infection, $T$, is **exponentially distributed with rate $\lambda$**,
+truncated at their age $a$: no one can have been infected before they
+were born, so the density is supported on $[0,a]$ and the remaining
+probability, $\expf{-\lambda a}$, falls on "never infected":
 
 $$
 \dens(T=t|A=a) = 1_{t \in[0,a]} \red{\lambda \expf{-\lambda t}} +
 1_{t = \NA} \expf{-\lambda a}
 $$
 
-. . .
-
-* the rate parameter $\lambda$ is the incidence rate
+Its rate parameter is exactly the incidence rate of @def-incidence, and that identity is what makes $T$ worth recovering.
+:::
 
 ::: notes
-This is a time-to-event model, 
-looking **backwards in time** from the survey date 
+This is a time-to-event model,
+looking **backwards in time** from the survey date
 (when the blood sample was collected).
 
-The probability that 
-an individual was **last** infected $t$ days ago, $p(T=t)$, 
-is equal to the probability of being infected at time $t$ 
-(i.e., the incidence rate at time $t$, $\lambda$) 
-times the probability of not being infected after time $t$, 
+The probability that
+an individual was **last** infected $t$ days ago, $p(T=t)$,
+is equal to the probability of being infected at time $t$
+(i.e., the incidence rate at time $t$, $\lambda$)
+times the probability of not being infected after time $t$,
 which turns out to be $\expf{-\lambda t}$.
 
 The distribution of $T$ is truncated by the patient's birth date;
 the probability that they have never been infected is
-$\expf{-\lambda a}$, 
+$\expf{-\lambda a}$,
 where $a$ is the patient's age at the time of the survey.
+:::
+
+## Maximum likelihood estimation {.smaller}
+
+Several approaches could estimate $\lambda$ from the data.
+`serocalculator` uses **maximum likelihood**: it reports the value of
+$\lambda$ that makes the observed data most probable.
+Stating that precisely takes three definitions.
+
+::: {#def-likelihood}
+
+#### Likelihood
+
+The **likelihood** is the probability (or density) of the observed
+data, read as a function of the parameter rather than of the data:
+
+$$\Lik(\lambda) \eqdef \dens(\text{data} \mid \lambda)$$
+
+:::
+
+{{< slidebreak >}}
+
+::: {#def-log-likelihood}
+
+#### Log-likelihood
+
+The **log-likelihood** is the log of the likelihood (@def-likelihood):
+
+$$\llik(\lambda) \eqdef \logf{\Lik(\lambda)}$$
+:::
+
+::: notes
+The log-likelihood is maximized at the same $\lambda$ as the likelihood,
+and is easier to work with because the logarithm turns products into sums
+([the logarithm-of-a-product theorem](https://d-morrison.github.io/rme/chapters/math-prereqs.html#thm-log-prod)
+in *Regression Models for Epidemiology*).
+:::
+
+{{< slidebreak >}}
+
+::: {#def-score}
+
+#### Score function
+
+The **score function** is the derivative of the log-likelihood with
+respect to the parameter (in general, its gradient):
+
+$$\score(\lambda) \eqdef \deriv{\lambda}\llik(\lambda)$$
+
+A maximum likelihood estimate $\hat\lambda$ solves the **score
+equation** $\score(\hat\lambda) = 0$.
 :::
 
 ## Likelihood of latent infection times {.smaller}
 
-{{< include articles/_sec-latent-likelihood.qmd >}}
+If the infection times $T$ were observed directly, these would all
+take a simple closed form:
+
+{{< include methodology/_sec-latent-likelihood.qmd >}}
 
 ## Example log-likelihood curves
 
@@ -455,62 +555,112 @@ ggplot() +
 
 ```{r}
 #| include: false
-# Import longitudinal antibody parameters from OSF
+# `typhoid_curves_nostrat_100` is `load_sr_params()` applied to the OSF
+# object `rtw5k`, filtered to iter %in% 1:100, so filtering it further to
+# iter < 50 is identical to filtering the raw OSF object the same way ---
+# no need to fetch or vendor a separate copy of rtw5k for this.
 curves <-
-  "https://osf.io/download/rtw5k/" |>
-  load_sr_params() |>
+  typhoid_curves_nostrat_100 |>
   filter(iter < 50) |>
   filter(antigen_iso %in% antibodies)
 
-# Import cross-sectional data from OSF and rename required variables:
+# Cross-sectional data derived from OSF resource n6cp3, with corrected
+# pseudonymous participant linkage --- see precomputed/osf/README.md.
 xs_data <-
-  "https://osf.io/download/n6cp3/" |>
+  "precomputed/osf/n6cp3.rds" |>
   load_pop_data()
 
-noise <- url("https://osf.io/download/hqy4v/") |> readRDS()
+# Noise parameters, vendored from OSF (osf.io/hqy4v):
+noise <- readRDS("precomputed/osf/hqy4v.rds")
 ```
 
-## Standard errors
+## Standard errors {#sec-standard-errors}
 
-The standard error of the estimate is approximately equal to
-the inverse of the curvature (2nd derivative, aka Hessian)
-of the log-likelihood function, at the maximum:
+How precisely the data pin down $\hat\lambda$ depends on how sharply
+the log-likelihood peaks at its maximum, which takes two more
+definitions to make precise.
+
+::: {#def-hessian}
+
+#### Hessian
+
+The **Hessian** is the second derivative of the log-likelihood with
+respect to the parameter (in general, the matrix of its second partial
+derivatives):
+
+$$\hess(\lambda) \eqdef \dderiv{\lambda}\llik(\lambda)$$
+:::
+
+{{< slidebreak >}}
+
+::: {#def-observed-information}
+
+#### Observed information
+
+The **observed information** is the negative Hessian (@def-hessian):
+
+$$\oinf(\lambda) \eqdef -\hess(\lambda)$$
+
+A sharper peak at the maximum means a larger observed information.
+:::
+
+{{< slidebreak >}}
+
+::: {#thm-mle-asymptotic-variance}
+
+#### Asymptotic variance of the MLE
+
+Under standard regularity conditions, the variance of a maximum
+likelihood estimate is approximately the inverse of the observed
+information (@def-observed-information) at that estimate:
+
+$$\hVar{\hat\lambda} \approx \sb{\oinf(\hat\lambda)}^{-1}$$
+:::
+
+The standard error is the square root of that variance, so:
 
 more curvature $\rightarrow$
 a sharper likelihood peak $\rightarrow$
-smaller standard errors
+more observed information $\rightarrow$
+smaller standard errors.
 
 ## Hessian for the exponential model {.smaller}
 
-For the latent-time exponential model, the log-likelihood is
+::: {#exm-hessian-exponential}
+
+#### Latent-time exponential model
+
+For the latent-time model of @prp-mle-fully-observed, the log-likelihood is
 $$\llik^*(\lambda) = n\logf{\lambda} - \lambda\sum_{i=1}^n t_i$$
 
-so the score and the Hessian (here a scalar second derivative) are
+so its score (@def-score) and Hessian (@def-hessian) are
 
 $$
-\llik^{*\prime}(\lambda) = \frac{n}{\lambda} - \sum_{i=1}^n t_i,
-\qquad
-\llik^{*\prime\prime}(\lambda) = -\frac{n}{\lambda^2}
+\begin{aligned}
+\llik^{*\prime}(\lambda) &= \frac{n}{\lambda} - \sum_{i=1}^n t_i
+\\
+\llik^{*\prime\prime}(\lambda) &= -\frac{n}{\lambda^2}
+\end{aligned}
 $$
 
-::: notes
-The observed information is
-$\mathcal{I}(\lambda) = -\llik^{*\prime\prime}(\lambda) = n/\lambda^2$.
-:::
+and its observed information (@def-observed-information) is
+$-\llik^{*\prime\prime}(\lambda) = n/\lambda^2$.
 
-Evaluated at the MLE $\hat\lambda = 1/\bar t$, the variance and standard
-error are
+At the MLE $\hat\lambda = 1/\bar t$, @thm-mle-asymptotic-variance then gives
 
 $$
-\widehat{\operatorname{Var}}(\hat\lambda) \approx
-\left[-\llik^{*\prime\prime}(\hat\lambda)\right]^{-1} = \frac{\hat\lambda^2}{n},
-\qquad
-\operatorname{SE}(\hat\lambda) \approx \frac{\hat\lambda}{\sqrt{n}}
+\begin{aligned}
+\hVar{\hat\lambda}
+&\approx \left[-\llik^{*\prime\prime}(\hat\lambda)\right]^{-1}
+\\&= \frac{\hat\lambda^2}{n}
+\\
+\hSEf{\hat\lambda}
+&\approx \frac{\hat\lambda}{\sqrt{n}}
+\end{aligned}
 $$
 
-::: notes
-So more curvature (larger $n/\lambda^2$) means a sharper peak and a smaller
-standard error, consistent with the previous slide.
+so the standard error shrinks like $1/\sqrt{n}$: quadrupling the sample
+size halves it.
 :::
 
 ## Likelihood of observed data
@@ -606,102 +756,127 @@ Observed antibody measurements over time since fever onset, for typhoid
 
 :::
 
-## The per-person likelihood
+## The per-person likelihood {.smaller}
 
-Substituting $p(Y=y,T=t) = p(Y=y|T=t)\,p(T=t)$
-into the previous expression for $p(Y=y)$:
+::: {#prp-marginal-likelihood}
+
+#### Marginal likelihood of one participant's data
+
+Substituting $\dens(Y=y,T=t) = \dens(Y=y|T=t)\,\dens(T=t)$ into the
+expression for $\dens(Y=y)$ above gives one participant's contribution:
+
+$$\dens(Y=y) = \int_t \dens(Y=y|T=t)\,\dens(T=t)\, dt$$
+
+That integral is shorthand, because $T$ is not purely continuous: it has
+the **mixed** distribution of @prp-time-since-infection, continuous on
+$[0,a]$ plus an atom at $T=\NA$.
+Written out over both parts, the integral is
 
 $$
-\begin{aligned}
-p(Y=y)
-&= \int_t p(Y=y|T=t)\,p(T=t)\, dt
-\end{aligned}
+\dens(Y=y) =
+\int_0^a \dens(Y=y\mid T=t)\,\lambda\expf{-\lambda t}\,dt
+\;+\;
+\dens(Y=y\mid T=\NA)\cdot \expf{-\lambda a}
 $$
+
+The first term is the contribution from subjects infected at least
+once; the second is the contribution from subjects never infected.
+:::
+
+::: notes
+Two pieces here were not yet defined:
+
+* $p(T=\NA) = \expf{-\lambda a}$ is already known --- the same
+never-infected probability from @prp-time-since-infection.
+* $p(Y=y\mid T=\NA)$, the antibody response of a never-infected
+subject, needs its own definition. Without any noise, a never-infected
+subject's true antibody level is exactly zero, so this is a point mass
+at $y=0$ (a Dirac delta): $p(Y=y\mid T=\NA) = \delta(y)$. Once
+measurement noise and biological (cross-reactivity) noise are
+introduced below, this point mass is handled differently by each ---
+see "Noise and never-infected subjects".
+:::
 
 ## The full-sample likelihood {.smaller}
 
-::: notes
-Now, the likelihood of the observed data 
-$\vec{y} = (y_1, y_2, ..., y_n)$ is:
-:::
+::: {#prp-full-sample-likelihood}
+
+#### Full-sample likelihood, assuming independent participants
+
+Write $\Lik_i$ and $\llik_i$ for participant $i$'s own likelihood and
+log-likelihood, which is @prp-marginal-likelihood evaluated at
+$y = y_i$:
 
 $$
 \begin{aligned}
-\mathcal{L}(\lambda) 
-&= \prod_{i=1}^n p(Y=y_i)
-\\&= \prod_{i=1}^n \int_t p(Y=y_i|T=t)p_\lambda(T=t)dt\\
+\Lik_i(\lambda) &= \dens(Y = y_i)
+\\
+\llik_i(\lambda) &= \logf{\Lik_i(\lambda)}
 \end{aligned}
 $$
 
+If participants are **independent** of one another, the likelihood
+(@def-likelihood) of the whole sample
+$\vec{y} = (y_1, y_2, \ldots, y_n)$ is their product:
+
+$$\Lik(\lambda) = \prod_{i=1}^n \Lik_i(\lambda)$$
+:::
+
 ::: notes
-If we know $p(Y=y|T=t)$, then we can maximize $\mathcal{L}(\lambda)$ over $\lambda$ to find the "maximum likelihood estimate" (MLE) of $\lambda$, denoted $\hat\lambda$.
+Independence is what licenses the product; the latent-time likelihood
+$\Lik^*$ above multiplies participants' contributions for the same
+reason.
+It is an assumption about the **sampling design**, separate from the
+assumptions about disease dynamics in @def-constant-incidence-model.
+
+If we know $\dens(Y=y|T=t)$, then we can maximize $\Lik(\lambda)$ over
+$\lambda$ to find the "maximum likelihood estimate" (MLE) of $\lambda$,
+denoted $\hat\lambda$.
 :::
 
 ## Finding the MLE numerically
 
 ::: notes
-The likelihood of $Y$ involves the product of integrals, so the log-likelihood involves the sum of the logs of integrals:
+Taking logs turns that product into a sum:
 :::
 
 $$
 \begin{aligned}
-\log \mathcal{L} (\lambda) 
-&= \log \prod_{i=1}^n \int_t p(Y=y_i|T=t)p_\lambda(T=t)dt\\
-&= \sum_{i=1}^n \log\left\{\int_t p(Y=y_i|T=t)p_\lambda(T=t)dt\right\}\\
+\llik(\lambda)
+&= \logf{\prod_{i=1}^n \Lik_i(\lambda)}
+\\&= \sum_{i=1}^n \llik_i(\lambda)
 \end{aligned}
 $$
 
 ::: notes
 
-The derivative of this expression doesn't come out cleanly, 
-so we will use a *numerical method* 
-(specifically, a Newton-type algorithm, 
-implemented by `stats::nlm()`) 
-to find the MLE and corresponding standard error.
+Each $\llik_i$ is the log of an integral (@prp-marginal-likelihood),
+so the derivative of this sum doesn't come out cleanly,
+and we use a *numerical method*
+(specifically, a Newton-type algorithm,
+implemented by `stats::nlm()`)
+to find the MLE.
+That algorithm also returns a numerical Hessian (@def-hessian) at the maximum, and @thm-mle-asymptotic-variance turns that Hessian into a standard error.
 
 :::
 
-## Cluster-robust standard errors for clustered sampling designs
+## Cluster-robust standard errors for clustered sampling designs {#sec-cluster-robust}
 
-{{< include articles/_cluster-robust-se.qmd >}}
+{{< include methodology/_cluster-robust-se.qmd >}}
 
-{{< include articles/_antibody-response-model.qmd >}}
+# Modeling the seroresponse kinetics curve
 
-<!-- {{< include articles/_methods-continued.qmd >}} -->
+{{< include methodology/_antibody-response-model.qmd >}}
 
-## Multiple biomarkers
+<!-- {{< include methodology/_methods-continued.qmd >}} -->
 
-```{r}
-#| fig-cap: "Example log(likelihood) curves"
-#| label: fig-loglik
-lik_HlyE_IgA <- graph_loglik( # nolint: object_name_linter.
-  pop_data = xs_data,
-  curve_params = curves,
-  noise_params = noise,
-  antigen_isos = "HlyE_IgA",
-  log_x = TRUE
-)
+## Variation across the posterior {.smaller}
 
-lik_HlyE_IgG <- graph_loglik( # nolint: object_name_linter.
-  previous_plot = lik_HlyE_IgA,
-  pop_data = xs_data,
-  curve_params = curves,
-  noise_params = noise,
-  antigen_isos = "HlyE_IgG",
-  log_x = TRUE
-)
+{{< include methodology/_variation-across-the-posterior.qmd >}}
 
-lik_both <- graph_loglik(
-  previous_plot = lik_HlyE_IgG,
-  pop_data = xs_data,
-  curve_params = curves,
-  noise_params = noise,
-  antigen_isos = c("HlyE_IgG", "HlyE_IgA"),
-  log_x = TRUE
-)
+## Multiple biomarkers {#sec-multiple-biomarkers}
 
-print(lik_both)
-```
+{{< include methodology/_multiple-biomarkers.qmd >}}
 
 ## Variation in antibody kinetics: by country {.smaller}
 
@@ -756,6 +931,7 @@ model specification, data formatting, and post-processing by hand;
 
 ```{r}
 #| eval: false
+#| echo: true
 library(serodynamics)
 
 # Longitudinal confirmed-case data (example data ships with the package)
@@ -787,6 +963,7 @@ The overlapping chains indicate good convergence.
 
 ```{r}
 #| eval: false
+#| echo: true
 data("nepal_sees_jags_output")
 plot_jags_dens(nepal_sees_jags_output, iso = "HlyE_IgG", strat = "typhi")
 ```
@@ -841,125 +1018,113 @@ the average over the Monte Carlo parameter sets (the `iter` draws) carried in
 the curve-parameter object.
 :::
 
+## Random effects and variance over time {.smaller}
+
+The longitudinal model distinguishes two kinds of variation:
+
+* **Conditional observation noise:** given a person's kinetic parameters
+  $\theta_i$, residual noise has constant variance on the log-antibody scale.
+* **Marginal population variation:** because $\theta_i$ includes random
+  effects --- notably the waning rate $\alpha_i$ --- individual trajectories
+  can spread apart with increasing time since infection.
+
+Thus, even without an explicit time-varying residual variance $\sigma^2(t)$,
+the variance around the population mean trajectory can vary with $t$:
+
+$$
+\operatorname{Var}(\log Y(t)\mid T=t)
+= \sigma_{\log Y}^2
++ \operatorname{Var}_{\theta}\!\left[\log y(t;\theta)\right].
+$$
+
+::: notes
+This is the distinction between *conditional* and *marginal*
+heteroscedasticity. The `serodynamics` observation model uses one residual
+precision per antigen-isotype, shared across subjects and observation times.
+It therefore does not fit an additional residual-variance function of time.
+
+Nevertheless, its subject-level kinetic parameters are random effects with a
+joint distribution. For illustration, if post-peak decay were exponential
+($r=1$), with the other parameters held fixed,
+
+$$
+\log y_i(t) = \log y_1 - \alpha_i(t-t_1),
+$$
+
+so variation in $\alpha_i$ alone contributes
+$(t-t_1)^2\operatorname{Var}(\alpha_i)$ to the population variance on the log
+scale. The full nonlinear model also allows the other kinetic parameters and
+their correlations to affect how the variance changes over time.
+
+`serocalculator` accounts for this trajectory-induced variation by averaging
+the incidence likelihood over the Monte Carlo sample of kinetic-parameter
+sets. It does not reclassify that variation as observation noise or replace it
+with a fitted $\sigma^2(t)$. Its separate biological- and measurement-noise
+models have constant additive and relative widths, respectively; neither
+width is an explicit function of time since infection.
+:::
+
 # Using `serocalculator`
 
 ## An open-source R package
 
-The methods in this lecture are implemented in the open-source
-[`serocalculator`](https://github.com/UCD-SERG/serocalculator) R package.
+{{< include methodology/_an-open-source-r-package.qmd >}}
 
-```{r}
-#| eval: false
-library(serocalculator)
+## Simulating a cross-sectional survey {.smaller}
 
-# Load antibody-decay curve parameters and cross-sectional population data
-curves <- "https://osf.io/download/rtw5k/" |> load_sr_params()
-xs_data <- "https://osf.io/download/n6cp3/" |> load_pop_data()
-noise <- url("https://osf.io/download/hqy4v/") |> readRDS()
+{{< include methodology/_simulating-a-cross-sectional-survey.qmd >}}
 
-# Visualize the cross-sectional antibody distribution
-xs_data |> autoplot(strata = "Country", type = "density")
-```
+## Noise parameters
 
-## Estimating seroincidence {.smaller}
+{{< include methodology/_noise-parameters.qmd >}}
 
-```{r}
-#| eval: false
-# Estimate incidence, stratified by country and age group
-est <- est_seroincidence_by(
-  pop_data = xs_data,
-  sr_params = curves,
-  noise_params = noise,
-  strata = c("Country", "ageCat"),
-  antigen_isos = c("HlyE_IgG", "HlyE_IgA")
-)
+## The simulated antibody distribution
 
-summary(est)
-```
+{{< include methodology/_the-simulated-antibody-distribution.qmd >}}
+
+## Estimating incidence from the simulated survey {.smaller}
+
+{{< include methodology/_estimating-incidence-from-the-simulated-survey.qmd >}}
+
+## Estimating seroincidence in real data {.smaller}
+
+{{< include methodology/_estimating-seroincidence-in-real-data.qmd >}}
 
 ## Interactive Shiny app
 
-::: {.columns}
+{{< include methodology/_interactive-shiny-app.qmd >}}
 
-:::: {.column width="60%"}
-
-A point-and-click interface is available at
-<https://ucdserg.shinyapps.io/shiny_serocalculator/>.
-
-::::
-
-:::: {.column width="40%"}
-
-![The serocalculator Shiny app.](../man/figures/shiny-serocalculator.png){fig-alt="Screenshot of the serocalculator Shiny web application"}
-
-::::
-
-:::
-
-# Validation: recovering known incidence rates
+# Validation: recovering known incidence rates {#sec-validation}
 
 ## Simulating clusters with known incidence {.smaller}
 
-We can check the method by **simulating** cross-sectional serosurveys with
-**known** incidence rates and seeing whether the estimates recover them.
-`sim_pop_data_multi()` simulates several clusters, each at a specified true
-rate $\lambda$:
+{{< include methodology/_simulating-clusters-with-known-incidence.qmd >}}
 
-```{r}
-#| eval: false
-library(serocalculator)
+## Estimating incidence in each cluster {.smaller}
 
-antibodies <- c("HlyE_IgA", "HlyE_IgG")
+{{< include methodology/_estimating-incidence-in-each-cluster.qmd >}}
 
-# Noise settings follow serocalculator's `simulate_xsectionalData` vignette,
-# where the estimation noise is kept consistent with the simulated noise.
-# Assay-noise parameters for estimation:
-noise_params <- tibble::tibble(
-  antigen_iso = antibodies,
-  nu = 0.5, eps = 0, y.low = 1, y.high = 5e6
-)
+## Inspecting individual clusters {.smaller}
 
-# Biologic-noise limits for the simulation (vignette `dlims`):
-noise_limits <- rbind(
-  HlyE_IgA = c(min = 0, max = 0.5),
-  HlyE_IgG = c(min = 0, max = 0.5)
-)
+{{< include methodology/_inspecting-individual-clusters.qmd >}}
 
-# Simulate clusters at a range of true incidence rates
-sim_df <- sim_pop_data_multi(
-  curve_params = typhoid_curves_nostrat_100,
-  lambdas = c(0.05, 0.1, 0.2, 0.3), # true incidence rates
-  nclus = 3, # clusters per rate
-  sample_sizes = 100,
-  age_range = c(0, 10),
-  antigen_isos = antibodies,
-  add_noise = TRUE,
-  noise_limits = noise_limits,
-  format = "long"
-)
+## Checking `nlm()` convergence {.smaller}
 
-# Estimate incidence separately in each simulated cluster
-ests <- est_seroincidence_by(
-  pop_data = sim_df,
-  sr_params = typhoid_curves_nostrat_100,
-  noise_params = noise_params,
-  strata = c("lambda.sim", "cluster"),
-  antigen_isos = antibodies
-)
-summary(ests)
-```
+{{< include methodology/_checking-convergence-codes.qmd >}}
 
-## Estimates recover the simulated rates {.smaller}
+## Estimates recover the simulated rates {#sec-recover .smaller}
 
-![Estimated incidence rates (points, with 95% CIs) for the simulated clusters track the true simulated rates (dashed identity line).](../man/figures/sim-recovery.png){fig-alt="Estimated versus true incidence rate for simulated clusters; points with 95% confidence intervals scatter around the identity line, with wider intervals at higher rates"}
+{{< include methodology/_estimates-recover-the-simulated-rates.qmd >}}
 
-::: notes
-Each point is one simulated cluster: the estimated incidence rate (with its
-95% confidence interval) against the true rate used to generate the data.
-The estimates scatter around the identity line, and the intervals are wider
-at higher incidence. Abridged from the serocalculator
-`simulate_xsectionalData` vignette.
-:::
+## Joint vs composite likelihood on the simulated clusters {#sec-joint-vs-composite-sim .smaller}
+
+{{< include methodology/_joint-vs-composite-simulation.qmd >}}
+
+## A caveat: renewing parameters at each infection {.smaller}
+
+{{< include methodology/_a-caveat-renewing-parameters.qmd >}}
+
+# Ongoing and future work
 
 ## In-progress work
 
@@ -979,11 +1144,14 @@ at higher incidence. Abridged from the serocalculator
 
 * Calibrating to population demographics
 
-## Multiple biomarkers: beyond conditional independence {.smaller}
+## Multiple biomarkers: beyond conditional independence {#sec-multivariate .smaller}
 
-With several biomarkers (e.g. HlyE IgA and IgG), the current method treats
-them as **conditionally independent given the time since infection**, so the
-joint likelihood factors into a product of per-biomarker terms:
+With several biomarkers (e.g. HlyE IgA and IgG), the joint likelihood
+(`method = "joint"`, @sec-multiple-biomarkers) treats them as
+**conditionally independent given the time since infection**, so the
+joint density factors into a product of per-biomarker terms inside the
+integral over $t$ (the default composite likelihood assumes more: that the
+biomarkers are independent unconditionally):
 
 $$
 \dens(Y_1 = y_1, Y_2 = y_2 \mid T=t) =
@@ -1003,7 +1171,7 @@ biomarkers --- a multivariate seroresponse model with a Kronecker-structured
 covariance, fit in Stan
 ([UCD-SERG/shigella#13](https://github.com/UCD-SERG/shigella/pull/13)).
 
-## References {.smaller .unnumbered}
+# References {.smaller .unnumbered}
 
 ::: {#refs}
 :::

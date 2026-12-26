@@ -1,18 +1,34 @@
 #' @title Summarizing fitted seroincidence models
 #' @description
 #' This function is a `summary()` method for `seroincidence` objects.
+#' When the model was fit with clustered data (using the `cluster_var`
+#' parameter in [est_seroincidence()]), this function automatically computes
+#' cluster-robust standard errors to account for within-cluster correlation.
+#' For a multi-biomarker fit with no `cluster_var`, the reported `SE`
+#' assumes independence across biomarkers --- see `cluster_var`'s
+#' documentation in [est_seroincidence()] for how to correct for
+#' within-person correlation instead.
 #'
 #' @param object a [list()] outputted by [stats::nlm()] or [est_seroincidence()]
 #' @param coverage desired confidence interval coverage probability
 #' @param verbose whether to produce verbose messaging
+#' @param small_sample small-sample correction for cluster-robust variance.
+#'   Use `"CR1"` to apply the one-way CR1 factor to each subset term, or
+#'   `"none"` to leave the one-way terms unadjusted.
+#' @param floor_to_standard whether to floor cluster-robust variance at the
+#'   model-based variance.
+#' @param debug_cluster whether to print the cluster-robust variance
+#'   decomposition when clustering is used.
 #' @param ... unused
 #'
 #' @return a [tibble::tibble()] containing the following:
 #' * `est.start`: the starting guess for incidence rate
 #' * `ageCat`: the age category we are analyzing
 #' * `incidence.rate`: the estimated incidence rate, per person year
+#' * `SE`: standard error of the incidence rate estimate
 #' * `CI.lwr`: lower limit of confidence interval for incidence rate
 #' * `CI.upr`: upper limit of confidence interval for incidence rate
+#' * `se_type`: type of standard error used ("standard" or "cluster-robust")
 #' * `coverage`: coverage probability
 #' * `log.lik`:
 #'    log-likelihood of the data used in the call to `est_seroincidence()`,
@@ -63,12 +79,19 @@
 #'
 #' summary(est1)
 summary.seroincidence <- function(
-    object,
-    coverage = .95,
-    verbose = TRUE,
-    ...) {
+  object,
+  coverage = .95,
+  verbose = TRUE,
+  small_sample = c("CR1", "none"),
+  floor_to_standard = FALSE,
+  debug_cluster = FALSE,
+  ...
+) {
+  small_sample <- match.arg(small_sample)
   start <- object |> attr("lambda_start")
   antigen_isos <- object |> attr("antigen_isos")
+  cluster_var <- object |> attr("cluster_var")
+  stratum_var <- object |> attr("stratum_var")
 
   alpha <- 1 - coverage
   h_alpha <- alpha / 2
@@ -83,7 +106,35 @@ summary.seroincidence <- function(
   }
 
   log_lambda <- object$estimate
-  var_log_lambda <- 1 / object$hessian |> as.vector()
+
+  # Check if cluster-robust variance should be computed
+  use_cluster_robust <- !is.null(cluster_var)
+
+  if (use_cluster_robust) {
+    if (verbose) {
+      cli::cli_inform(c(
+        "i" = paste(
+          "Computing cluster-robust standard errors using",
+          "{.field {cluster_var}} variable."
+        )
+      ))
+    }
+    var_log_lambda <- .compute_cluster_robust_var(
+      fit = object,
+      cluster_var = cluster_var,
+      stratum_var = stratum_var,
+      small_sample = small_sample,
+      floor_to_standard = floor_to_standard,
+      debug_cluster = debug_cluster
+    )
+  } else {
+    # Standard variance from Hessian
+    var_log_lambda <- 1 / object$hessian |> as.vector()
+  }
+
+  cluster_decomp <- attr(var_log_lambda, "cluster_decomp")
+  # Ensure var_log_lambda is a scalar
+  var_log_lambda <- as.numeric(var_log_lambda)[1]
   se_log_lambda <- sqrt(var_log_lambda)
 
   to_return <- tibble::tibble(
@@ -93,6 +144,7 @@ summary.seroincidence <- function(
     # https://en.wikipedia.org/wiki/Delta_method#Univariate_delta_method
     CI.lwr = exp(log_lambda - qnorm(1 - h_alpha) * se_log_lambda),
     CI.upr = exp(log_lambda + qnorm(1 - h_alpha) * se_log_lambda),
+    se_type = if (use_cluster_robust) "cluster-robust" else "standard",
     coverage = coverage,
     log.lik = -object$minimum,
     iterations = object$iterations,
@@ -107,6 +159,10 @@ summary.seroincidence <- function(
   class(to_return) <-
     "summary.seroincidence" |>
     union(class(to_return))
+
+  if (!is.null(cluster_decomp)) {
+    attr(to_return, "cluster_decomp") <- cluster_decomp
+  }
 
   return(to_return)
 }

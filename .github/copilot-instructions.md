@@ -120,7 +120,7 @@ The package requires R version 4.1.0 or higher. Install R for your platform:
   # Add CRAN repository for latest R version
   sudo apt-get update
   sudo apt-get install -y software-properties-common dirmngr
-  wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/pubkey.gpg | \
+  wget -qO- https://cloud.r-project.org/bin/linux/ubuntu/marutter_pubkey.asc | \
     sudo tee /etc/apt/trusted.gpg.d/cran_ubuntu_key.asc
   sudo add-apt-repository \
     "deb https://cloud.r-project.org/bin/linux/ubuntu $(lsb_release -cs)-cran40/"
@@ -244,6 +244,86 @@ To regenerate:
 rmarkdown::render("README.Rmd")
 ```
 
+### Vignette Subfiles
+
+When creating subfiles to be included in vignettes (e.g., using Quarto's `{{< include >}}` directive):
+
+**CRITICAL**: Always keep the main section header in the parent file, not in the subfile.
+
+- ✅ **CORRECT**: In parent file: `## Section Title`, then `{{< include subfile.qmd >}}`
+- ❌ **INCORRECT**: Subfile contains `## Section Title` as its first line
+
+**Naming convention**: Subfiles that are included in other documents should be prefixed with `_` (underscore), e.g., `_cluster-robust-se.qmd`, `_antibody-response-model.qmd`
+
+**Example structure**:
+
+Parent file (`methodology.qmd`):
+```markdown
+## Cluster-robust standard errors
+
+{{< include methodology/_cluster-robust-se.qmd >}}
+```
+
+Subfile (`methodology/_cluster-robust-se.qmd`):
+```markdown
+In many survey designs, observations are clustered...
+
+### Subsection Title
+...
+```
+
+This ensures proper document structure and makes it clear where each section begins when viewing the parent document.
+
+### Quarto format-links: array keys replace, not merge, when redeclared
+
+`vignettes/_metadata.yml` declares a `docx:` format and `format-links: [docx]`
+under `html:` as directory-wide defaults for everything under `vignettes/`.
+Quarto deep-merges a document's own `format:` map into these directory
+defaults key-by-key, but when the document redeclares an **array-valued**
+key like `format-links`, that array **replaces** the inherited one instead of
+merging with it — even though the surrounding map merges normally, and even
+though `docx:` itself still renders fine as an inherited format regardless.
+
+Concretely: if a vignette's frontmatter needs its own `format-links` entry
+(e.g. `methodology.qmd` adding a `revealjs` slide-deck link), it must
+explicitly re-list every format it wants linked, including `docx`:
+
+```yaml
+format:
+  html:
+    format-links: [docx, revealjs]  # docx must be repeated here, or its
+                                     # link silently drops off the page
+  revealjs:
+    output-file: methodology-slides.html
+```
+
+Leaving `docx` out doesn't stop the docx file from rendering — only the
+button linking to it disappears, which is easy to miss in review since
+nothing errors. Verify this kind of Quarto merge-semantics question
+empirically (a small isolated `quarto render` reproduction) rather than by
+inspecting the YAML alone; the same-looking structure has burned this repo
+before ([#581](https://github.com/UCD-SERG/serocalculator/pull/581)).
+
+### Version Management
+
+**CRITICAL**: Always ensure the development version in your PR branch is one version number higher than the main branch.
+
+```r
+# Check current version
+desc::desc_get_version()
+
+# Increment development version (use this for PRs)
+usethis::use_version('dev')
+```
+
+**Version Check Workflow**: The `version-check.yaml` workflow will fail if your PR branch version is not higher than the main branch version. Before requesting PR review, always:
+
+1. Check the current version on the main branch (look at DESCRIPTION on main)
+2. Ensure your PR branch version is at least one development version higher
+3. If main is at 1.4.0.9003, your PR should be at minimum 1.4.0.9004
+
+**Why this matters**: This ensures proper version tracking and prevents conflicts when multiple PRs are merged.
+
 ### Package Checking
 
 Run R CMD check to validate the package:
@@ -304,7 +384,8 @@ Custom words are in `inst/WORDLIST` (if it exists).
 
 ## Continuous Integration (CI) Checks
 
-The following workflows run on every PR. **All must pass** for merge:
+The following workflows run automatically on every PR, and **all must pass** for merge, except where a listed label exempts one.
+AI code review is *not* in this list and does not run automatically -- see "AI code review runs on request only" below.
 
 1. **R-CMD-check.yaml**: Runs R CMD check on Ubuntu (release, devel, oldrel-1), macOS (release), and Windows (release). Fails on any NOTE. (~10-15 min)
 
@@ -320,17 +401,44 @@ The following workflows run on every PR. **All must pass** for merge:
 
 7. **news.yaml**: Ensures NEWS.md is updated for every PR. Can be bypassed with `no-changelog` label. (~1 min)
 
-8. **version-check.yaml**: Verifies DESCRIPTION version number increased vs. main branch. Run `usethis::use_version()` to increment. (~1 min)
+8. **version-check.yaml**: Verifies DESCRIPTION version number increased vs. main branch.
+   Run `usethis::use_version()` to increment, or apply the `no version increment` label for a change that does not warrant one (documentation, CI). (~1 min)
 
 9. **pkgdown.yaml**: Builds pkgdown website on PR (preview), tags, and main branch pushes. Requires Quarto setup. (~5-7 min)
 
 10. **copilot-setup-steps.yml**: Configures the GitHub Copilot coding agent's environment automatically. Runs when Copilot starts work, when the workflow file changes, or via manual dispatch. Not a required check for PR merges. See "Copilot Setup Workflow" section for details. (~5-10 min)
+
+### AI code review runs on request only
+
+The list above is what runs automatically.
+`claude-code-review.yml` does **not**: its `pull_request:` trigger is commented out, and `claude.yml`'s agent job carries `if: false`.
+Opening or pushing to a PR therefore starts no review, and no `review / claude-review` check run appears for it at all.
+
+This was deliberate (commit `864ad51`, 2026-07-31), not a workaround for the
+later token problem in #667.
+
+To get a review, comment `/review` on the PR.
+The command must begin the comment body, and the commenter must be an `OWNER`, `MEMBER`, or `COLLABORATOR`.
+Mentioning `@claude` does nothing while the agent is off.
+
+This matters most for an automated agent told to drive a PR to a clean review verdict.
+Waiting for one here never terminates, because nothing in the check-run list distinguishes a review that is absent from one that is pending.
+Post the `/review` comment instead of polling.
+
+To re-enable automatic review, uncomment the `pull_request:` trigger in `claude-code-review.yml` and the two blocks in `claude.yml`.
+While it is off, keep `review / require-review` off branch protection's required-checks list, or PRs will block on a status that never arrives.
+
+### Copilot PR review policy
+
+**Do not request PR review until all failing workflows are fixed and the corresponding checks have been run successfully locally.**
 
 ### PR Commands
 
 Team members can trigger actions by commenting on PRs:
 - `/document` - Runs `roxygen2::roxygenise()` and commits changes
 - `/style` - Runs `styler::style_pkg()` and commits changes
+- `/review` - Starts an AI code review of the PR (see "AI code review runs on
+  request only" above; this is the only trigger, as none runs automatically)
 
 ## Repository Structure
 
@@ -469,6 +577,54 @@ expect_false(has_missing_values(complete_data))
 4. **Run tests**: Validate all tests pass, updating snapshots only when changes are intentional
 5. **Review snapshots**: When snapshots change, review the diff to ensure changes are expected
 
+## Code Organization Policies
+
+**CRITICAL**: Follow these strict code organization policies for all new code and refactoring work:
+
+### File Organization
+
+1. **One function per file**: Each exported function and its associated S3 methods should be in its own file
+   - File name should match the function name (e.g., `summary.seroincidence.R` for `summary.seroincidence()`)
+   - S3 methods for the same generic can be in the same file (e.g., `compare_seroincidence.seroincidence()`, `compare_seroincidence.seroincidence.by()`, and `compare_seroincidence.default()` all in `compare_seroincidence.R`)
+
+2. **Internal helper functions**: Move to separate files
+   - Use descriptive file names (e.g., `compute_cluster_robust_var.R` for `.compute_cluster_robust_var()`)
+   - Keep related internal functions together when logical
+   - Internal functions should use `.function_name()` naming convention
+
+3. **Print methods**: Each print method in its own file
+   - File name: `print.{class_name}.R` (e.g., `print.seroincidence.R`)
+
+4. **Extract anonymous functions**: Convert complex anonymous functions to named helper functions in separate files
+   - If an anonymous function is longer than ~5 lines, extract it
+   - Name should describe its purpose (e.g., `.helper_function_name()`)
+
+### Example Organization
+
+1. **Long examples**: Move to `inst/examples/exm-{function_name}.R`
+   - Use `@example inst/examples/exm-{function_name}.R` in roxygen documentation
+   - Keep inline `@examples` short (1-3 lines) for simple demonstrations
+
+2. **Example file naming**: `exm-{function_name}.R`
+   - Example: `exm-est_seroincidence.R` for `est_seroincidence()` examples
+
+### Benefits
+
+- **Easier navigation**: Find functions quickly by file name
+- **Better git history**: Changes to one function don't pollute history of unrelated functions
+- **Clearer code review**: Reviewers can focus on individual functions
+- **Reduced merge conflicts**: Multiple people can work on different functions simultaneously
+- **Better organization**: Logical structure makes codebase more maintainable
+
+### Migration Strategy
+
+When refactoring existing code:
+1. Extract functions to separate files
+2. Update any internal calls if needed
+3. Run `devtools::document()` to regenerate documentation
+4. Run `devtools::check()` to ensure no breakage
+5. Run tests to verify functionality unchanged
+
 ## Code Style Guidelines
 
 - **Follow tidyverse style guide**: https://style.tidyverse.org
@@ -480,7 +636,10 @@ expect_false(has_missing_values(complete_data))
 - **Test snapshot changes**: Use appropriate snapshot testing approaches
 - **Seed tests**: Use `withr::local_seed()` for reproducible tests
 - **Avoid code duplication**: Don't copy-paste substantial code chunks. Instead, decompose reusable logic into well-named helper functions
+- **Validation functions**: Extract complex argument validation logic into internal helper functions (e.g., `.validate_verbose()`, `.validate_input()`). This improves readability, testability, and code reuse.
 - **Quarto vignettes**: Use Quarto-style chunk options with `#|` prefix (e.g., `#| label: my-chunk`, `#| eval: false`)
+- **New articles**: Use `.qmd` format for all new vignettes and articles going forward
+- **Quarto callouts**: Use Quarto callout blocks for notes, warnings, and tips (e.g., `::: {.callout-note}`)
 - **Tidyverse replacements**: Use tidyverse/modern replacements for base R functions where available
 - **Write tidy code**: Keep code clean, readable, and well-organized
 

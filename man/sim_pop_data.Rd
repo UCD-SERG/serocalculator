@@ -22,11 +22,11 @@ sim_pop_data(
 }
 \arguments{
 \item{lambda}{a \code{\link[=numeric]{numeric()}} scalar indicating the incidence rate
-(in events per person-years)}
+(in events per person-\emph{year}s)}
 
 \item{n_samples}{number of samples to simulate}
 
-\item{age_range}{age range of sampled individuals, in years}
+\item{age_range}{age range of sampled individuals, in \emph{years}}
 
 \item{age_fixed}{specify the curve parameters to use by age
 (does nothing at present?)}
@@ -51,20 +51,10 @@ but updates baseline y0
 \item{add_noise}{a \code{\link[=logical]{logical()}} indicating
 whether to add biological and measurement noise}
 
-\item{curve_params}{a \code{\link[=data.frame]{data.frame()}} containing MCMC samples of parameters
-from the Bayesian posterior distribution of a longitudinal decay curve model.
-The parameter columns must be named:
-\itemize{
-\item \code{antigen_iso}: a \code{\link[=character]{character()}} vector indicating antigen-isotype
-combinations
-\item \code{iter}: an \code{\link[=integer]{integer()}} vector indicating MCMC sampling iterations
-\item \code{y0}: baseline antibody level at $t=0$ ($y(t=0)$)
-\item \code{y1}: antibody peak level (ELISA units)
-\item \code{t1}: duration of infection
-\item \code{alpha}: antibody decay rate
-(1/days for the current longitudinal parameter sets)
-\item \code{r}: shape factor of antibody decay
-}}
+\item{curve_params}{a \code{\link[=data.frame]{data.frame()}} of MCMC samples of antibody decay curve
+parameters, with one row per MCMC sample.
+Required columns: \code{antigen_iso}, \code{y0}, \code{y1}, \code{t1}, \code{alpha}, \code{r}.
+See \code{\link[=load_sr_params]{load_sr_params()}} for details.}
 
 \item{noise_limits}{biologic noise distribution parameters}
 
@@ -74,10 +64,16 @@ combinations
 \item \code{"wide"} (one serum sample per row)
 }}
 
-\item{verbose}{logical: if TRUE, print verbose log information to console}
+\item{verbose}{verbosity level for console logging.
+Accepts a logical scalar or a non-negative whole number:
+\itemize{
+\item \code{FALSE}/\code{0}: no log messages
+\item \code{TRUE}/\code{1}: basic progress messages
+\item \verb{>= 2}: basic progress messages plus detailed input logging
+}}
 
 \item{...}{
-  Arguments passed on to \code{\link[=simcs.tinf]{simcs.tinf}}, \code{\link[=ldpar]{ldpar}}, \code{\link[=ab]{ab}}, \code{\link[=mk_baseline]{mk_baseline}}
+  Arguments passed on to \code{\link{simcs.tinf}}, \code{\link{ldpar}}, \code{\link{ab}}, \code{\link{mk_baseline}}
   \describe{
     \item{\code{age}}{age at infection}
     \item{\code{nmc}}{mcmc sample to use}
@@ -94,11 +90,11 @@ combinations
   }}
 }
 \value{
-a \link[tibble:tbl_df-class]{tibble::tbl_df} containing simulated cross-sectional serosurvey
+a \link[tibble:tbl_df]{tibble::tbl_df} containing simulated cross-sectional serosurvey
 data, with columns:
 \itemize{
-\item \code{age}: age (in days)
-\item one column for each element in the \code{antigen_iso} input argument
+\item \code{age}: age (in years)
+\item one column for each element in the \code{antigen_isos} input argument
 }
 }
 \description{

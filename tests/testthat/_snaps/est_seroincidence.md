@@ -3,11 +3,12 @@
     Code
       summary(typhoid_results, coverage = 0.95)
     Output
-      # A tibble: 1 x 10
-        est.start incidence.rate     SE CI.lwr CI.upr coverage log.lik iterations
-            <dbl>          <dbl>  <dbl>  <dbl>  <dbl>    <dbl>   <dbl>      <int>
-      1       0.1          0.166 0.0178  0.135  0.205     0.95   -524.          5
-      # i 2 more variables: antigen.isos <chr>, nlm.convergence.code <ord>
+      # A tibble: 1 x 11
+        est.start incidence.rate     SE CI.lwr CI.upr se_type  coverage log.lik
+            <dbl>          <dbl>  <dbl>  <dbl>  <dbl> <chr>       <dbl>   <dbl>
+      1       0.1          0.166 0.0178  0.135  0.205 standard     0.95   -524.
+      # i 3 more variables: iterations <int>, antigen.isos <chr>,
+      #   nlm.convergence.code <ord>
 
 ---
 
@@ -24,6 +25,10 @@
         noise_param = example_noise_params_pk, antigen_isos = c("HlyE_IgG",
           "HlyE_IgA"), verbose = TRUE)
     Message
+      i Combining 2 biomarkers by summing their marginal log-likelihoods assumes independence across biomarkers.
+      i The reported standard error will be too narrow if biomarker readings from the same person are correlated (e.g., because they share an infection history).
+      i Pass `cluster_var = "id"` for a cluster-robust standard error that accounts for this.
+      i If the data also has a clustered sampling design (e.g., households, schools), clustering on id alone does not add that correction when subjects are nested within it --- see issue #543.
       i nrow(sr_params) = 200
       Initial negative log-likelihood: 533.379886031329
       about to call `nlm()`
@@ -84,7 +89,7 @@
       Function Value
       [1] 523.57504
       Gradient:
-      [1] 3.6089133e-06
+      [1] <near zero>
       
       Relative gradient close to zero.
       Current iterate is probably solution.

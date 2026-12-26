@@ -5,9 +5,9 @@
 #'  and adds noise, if desired.
 
 #' @param lambda a [numeric()] scalar indicating the incidence rate
-#' (in events per person-years)
+#' (in events per person-*year*s)
 #' @param n_samples number of samples to simulate
-#' @param age_range age range of sampled individuals, in years
+#' @param age_range age range of sampled individuals, in *years*
 #' @param age_fixed specify the curve parameters to use by age
 #' (does nothing at present?)
 #' @param antigen_isos Character vector with one or more antibody names.
@@ -22,22 +22,28 @@
 #' but updates baseline y0
 #' @param add_noise a [logical()] indicating
 #' whether to add biological and measurement noise
-#' @inheritParams log_likelihood
-
+#' @param curve_params a [data.frame()] of MCMC samples of antibody decay curve
+#' parameters, with one row per MCMC sample.
+#' Required columns: `antigen_iso`, `y0`, `y1`, `t1`, `alpha`, `r`.
+#' See [load_sr_params()] for details.
 #' @param noise_limits biologic noise distribution parameters
 #' @param format a [character()] variable, containing either:
 #' * `"long"` (one measurement per row) or
 #' * `"wide"` (one serum sample per row)
+#' @param verbose verbosity level for console logging.
+#' Accepts a logical scalar or a non-negative whole number:
+#' * `FALSE`/`0`: no log messages
+#' * `TRUE`/`1`: basic progress messages
+#' * `>= 2`: basic progress messages plus detailed input logging
 #' @inheritDotParams simcs.tinf
 #' @inheritDotParams ldpar
 #' @inheritDotParams ab
 #' @inheritDotParams mk_baseline
-#' @inheritParams log_likelihood # verbose
 #' @return a [tibble::tbl_df] containing simulated cross-sectional serosurvey
 #' data, with columns:
 #'
-#' * `age`: age (in days)
-#' * one column for each element in the `antigen_iso` input argument
+#' * `age`: age (in years)
+#' * one column for each element in the `antigen_isos` input argument
 #'
 #' @export
 #' @examples
@@ -78,24 +84,26 @@
 #' )
 #'
 sim_pop_data <- function(
-    lambda = 0.1,
-    n_samples = 100,
-    age_range = c(0, 20),
-    age_fixed = NA,
-    antigen_isos = intersect(
-      get_biomarker_levels(curve_params),
-      rownames(noise_limits)
-    ),
-    n_mcmc_samples = 0,
-    renew_params = FALSE,
-    add_noise = FALSE,
-    curve_params,
-    noise_limits,
-    format = "wide",
-    verbose = FALSE,
-    ...) {
-  if (verbose > 1) {
-    message("inputs to `sim_pop_data()`:")
+  lambda = 0.1,
+  n_samples = 100,
+  age_range = c(0, 20),
+  age_fixed = NA,
+  antigen_isos = intersect(
+    get_biomarker_levels(curve_params),
+    rownames(noise_limits)
+  ),
+  n_mcmc_samples = 0,
+  renew_params = FALSE,
+  add_noise = FALSE,
+  curve_params,
+  noise_limits,
+  format = "wide",
+  verbose = FALSE,
+  ...) {
+  verbose_level <- .validate_verbose(verbose)
+
+  if (verbose_level >= 2) {
+    cli::cli_inform("inputs to `sim_pop_data()`:")
     print(environment() |> as.list())
   }
 
@@ -116,9 +124,9 @@ sim_pop_data <- function(
 
   stopifnot(length(lambda) == 1)
 
-  day2yr <- 365.25
-  lambda <- lambda / day2yr
-  age_range <- age_range * day2yr
+  days_per_year <- 365.25
+  lambda <- lambda / days_per_year
+  age_range <- age_range * days_per_year
   npar <- dimnames(predpar)$parameter |> length()
 
 
@@ -156,11 +164,11 @@ sim_pop_data <- function(
     as_tibble() |>
     mutate(
       id = as.character(row_number()),
-      age = round(.data$age / day2yr, 2)
+      age = round(.data$age / days_per_year, 2)
     )
 
   if (format == "long") {
-    if (verbose) message("outputting long format data")
+    if (verbose_level >= 1) cli::cli_inform("outputting long format data")
     to_return <-
       to_return |>
       pivot_longer(
@@ -178,7 +186,7 @@ sim_pop_data <- function(
       )
 
   } else {
-    if (verbose) message("outputting wide format data")
+    if (verbose_level >= 1) cli::cli_inform("outputting wide format data")
     to_return <-
       to_return |>
       structure(

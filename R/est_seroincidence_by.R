@@ -70,21 +70,26 @@
 #' summary(est2)
 #'
 est_seroincidence_by <- function(
-    pop_data,
-    sr_params,
-    noise_params,
-    strata,
-    curve_strata_varnames = strata,
-    noise_strata_varnames = strata,
-    antigen_isos = pop_data |>
-      pull("antigen_iso") |>
-      unique(),
-    lambda_start = 0.1,
-    build_graph = FALSE,
-    num_cores = 1L,
-    verbose = FALSE,
-    print_graph = FALSE,
-    ...) {
+  pop_data,
+  sr_params,
+  noise_params,
+  strata,
+  curve_strata_varnames = strata,
+  noise_strata_varnames = strata,
+  antigen_isos = pop_data |>
+    pull("antigen_iso") |>
+    unique(),
+  lambda_start = 0.1,
+  build_graph = FALSE,
+  num_cores = 1L,
+  verbose = FALSE,
+  print_graph = FALSE,
+  cluster_var = NULL,
+  stratum_var = NULL,
+  method = c("composite", "joint"),
+  ...
+) {
+  method <- rlang::arg_match(method)
 
   strata_is_empty <-
     missing(strata) ||
@@ -115,9 +120,20 @@ est_seroincidence_by <- function(
         antigen_isos = antigen_isos,
         build_graph = build_graph,
         verbose = verbose,
+        cluster_var = cluster_var,
+        stratum_var = stratum_var,
+        method = method,
         ...
       )
     return(to_return)
+  }
+
+  # The joint likelihood pairs each person's biomarkers, so the id column
+  # has to survive stratification (see `stratify_data()`).
+  id_var <- if (method == "joint" && length(antigen_isos) > 1) {
+    .joint_id_var_for_fit(pop_data, antigen_isos)
+  } else {
+    NULL
   }
 
   check_strata(pop_data, strata = strata)
@@ -136,7 +152,10 @@ est_seroincidence_by <- function(
     noise_params = noise_params |> filter(.data$antigen_iso %in% antigen_isos),
     strata_varnames = strata,
     curve_strata_varnames = curve_strata_varnames,
-    noise_strata_varnames = noise_strata_varnames
+    noise_strata_varnames = noise_strata_varnames,
+    cluster_var = cluster_var,
+    stratum_var = stratum_var,
+    id_var = id_var
   )
 
   strata_table <- stratum_data_list |> attr("strata")
@@ -161,6 +180,15 @@ est_seroincidence_by <- function(
     )
   }
 
+  # Capture `...` once so the parallel and serial branches below forward
+  # the same object. Each branch used to build its own argument list, and
+  # the parallel one simply omitted `...`, so every argument a caller
+  # passed through to `nlm()` was silently dropped when `num_cores > 1`
+  # while the serial branch honored it. Nothing prevented the parallel
+  # branch from forwarding them; the two lists were just maintained by
+  # hand, so reading both off one object is what stops the drift.
+  dots <- list(...)
+
   # Loop over data per stratum
   if (num_cores > 1L) {
     requireNamespace("parallel", quietly = FALSE)
@@ -172,7 +200,7 @@ est_seroincidence_by <- function(
               `num_cores` = {num_cores}.")
     }
 
-    lib_paths <- .libPaths()
+    lib_paths <- .libPaths() # nolint: undesirable_function_linter
     cl <-
       num_cores |>
       parallel::makeCluster() |>
@@ -181,15 +209,27 @@ est_seroincidence_by <- function(
       parallel::stopCluster(cl)
     })
 
-    # Export library paths to the cluster
-    parallel::clusterExport(cl, "lib_paths", envir = environment())
+    # Export library paths and cluster variables to the cluster
+    parallel::clusterExport(
+      cl,
+      c("lib_paths", "lambda_start", "build_graph"),
+      envir = environment()
+    )
+
+    # Export cluster_var and stratum_var specifically
+    if (!is.null(cluster_var)) {
+      parallel::clusterExport(cl, "cluster_var", envir = environment())
+    }
+    if (!is.null(stratum_var)) {
+      parallel::clusterExport(cl, "stratum_var", envir = environment())
+    }
 
     # Evaluate library loading on the cluster
     parallel::clusterEvalQ(cl, {
-      .libPaths(lib_paths)
+      .libPaths(lib_paths) # nolint: undesirable_function_linter
       # note - this gets out of sync when using load_all() in development
-      require(serocalculator)
-      require(dplyr)
+      require(serocalculator) # nolint: undesirable_function_linter
+      require(dplyr) # nolint: undesirable_function_linter
     })
 
     # Perform parallel computation and record execution time
@@ -207,8 +247,11 @@ est_seroincidence_by <- function(
                 build_graph = build_graph,
                 print_graph = FALSE,
                 verbose = FALSE,
-                ...
-              )
+                cluster_var = cluster_var,
+                stratum_var = stratum_var,
+                method = method
+              ),
+              dots
             )
           )
         }
@@ -244,8 +287,11 @@ est_seroincidence_by <- function(
               build_graph = build_graph,
               print_graph = print_graph,
               verbose = verbose,
-              ...
-            )
+              cluster_var = cluster_var,
+              stratum_var = stratum_var,
+              method = method
+            ),
+            dots
           )
         )
       }
@@ -280,7 +326,8 @@ est_seroincidence_by <- function(
 #' @keywords internal
 #' @export
 est.incidence.by <- function( # nolint: object_name_linter
-    ...) {
+  ...
+) {
   lifecycle::deprecate_soft("1.4.0", "est.incidence.by()",
                             "est_seroincidence_by()")
   est_seroincidence_by(

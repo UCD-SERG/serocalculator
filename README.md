@@ -8,9 +8,9 @@
 [![R-CMD-check](https://github.com/UCD-SERG/serocalculator/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/UCD-SERG/serocalculator/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/UCD-SERG/serocalculator/graph/badge.svg)](https://app.codecov.io/gh/UCD-SERG/serocalculator)
-[![CodeFactor](https://www.codefactor.io/repository/github/ucd-serg/serocalculator/badge)](https://www.codefactor.io/repository/github/ucd-serg/serocalculator)
+[![CodeFactor](https://img.shields.io/codefactor/grade/github/ucd-serg/serocalculator)](https://www.codefactor.io/repository/github/ucd-serg/serocalculator)
 [![CRAN
-status](https://www.r-pkg.org/badges/version/serocalculator)](https://CRAN.R-project.org/package=serocalculator)
+status](https://img.shields.io/cran/v/serocalculator)](https://CRAN.R-project.org/package=serocalculator)
 <!-- badges: end -->
 
 Antibody levels measured in a cross–sectional population sample can be
@@ -27,7 +27,7 @@ response characteristics using a set of modeled parameters
 characterizing the longitudinal response of the selected serum
 antibodies. More details on the underlying methods can be found in
 [Getting
-Started](https://ucd-serg.github.io/serocalculator/articles/serocalculator.html).
+Started](https://ucd-serg.github.io/serocalculator/dev/vignettes/articles/serocalculator.html).
 
 ## Installing R
 
@@ -112,6 +112,18 @@ continuing to install `serocalculator`.**
     - **Do** select the box for “Save version information to registry”.
       It should be selected by default.
 
+### Troubleshooting installation
+
+If loading the package or calling its functions fails with an error like
+`lazy-load database '.../serocalculator.rdb' is corrupt` (often with
+`internal error in R_decompress1`), the installed copy of the package
+was damaged. This typically happens when a package is installed or
+updated while it is already loaded in the current R session, or when an
+installation is interrupted. To fix it, restart R, run
+`remove.packages("serocalculator")`, restart R again, and reinstall the
+package. To avoid the problem, restart R before installing or updating
+`serocalculator`, and run the installation before any `library()` call.
+
 ## Learning to use `{serocalculator}`
 
 Successful installation can be confirmed by loading the package into
@@ -137,12 +149,14 @@ packageDescription("serocalculator")
 citation("serocalculator")
 ```
 
-The full documentation for the current CRAN release version of
-`{serocalculator}` can be accessed at
-<https://ucd-serg.github.io/serocalculator/>, and the the documentation
-for the [`main`](https://github.com/UCD-SERG/serocalculator/tree/main)
-in-development version can be accessed at
-<https://ucd-serg.github.io/serocalculator/main/>.
+The documentation website for `{serocalculator}` is published in several
+versions side by side. <https://ucd-serg.github.io/serocalculator/>
+redirects to the current default version; the documentation for the
+[`main`](https://github.com/UCD-SERG/serocalculator/tree/main)
+in-development version can be accessed directly at
+<https://ucd-serg.github.io/serocalculator/dev/>, and the documentation
+for the latest release at
+<https://ucd-serg.github.io/serocalculator/latest-tag/>.
 
 ## Getting Help
 
@@ -162,13 +176,12 @@ GitHub: <https://epirhandbook.com/en/new_pages/help.html>
 
 We welcome contributions to this project - anything from typo
 corrections to new features. Please see our [Contributor
-guide](https://ucd-serg.github.io/serocalculator/CONTRIBUTING.html#fixing-typos)
+guide](https://ucd-serg.github.io/serocalculator/dev/CONTRIBUTING.html#fixing-typos)
 for more information.
 
 ## QR code
 
-This QR code is a direct link to the latest-release version of the
-package website:
+This QR code is a direct link to the package website:
 
 <figure id="fig-website-QR">
 <img src="man/figures/qr.svg"

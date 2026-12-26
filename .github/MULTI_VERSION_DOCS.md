@@ -1,145 +1,127 @@
-# Multi-Version Documentation Setup
+# Multi-version documentation
 
-This repository uses multi-version pkgdown documentation with a version dropdown menu, based on the [insightsengineering/tern](https://github.com/insightsengineering/tern) setup.
+The documentation site publishes several versions side by side on the
+`gh-pages` branch:
 
-## Features
+| What was built | Where it lands |
+| --- | --- |
+| A pull request | `/pr-preview/pr<number>/` |
+| A push to `main` | `/dev/` |
+| A published release | `/latest-tag/`, plus an archived `/vX.Y.Z/` copy |
 
-### Version Dropdown Menu
-Users can switch between different versions of the documentation using a dropdown menu in the navbar:
-- **main**: Development version (latest commits on main branch)
-- **latest-tag**: Most recent release version
-- **v\*.\*.\***: Version-tagged releases (e.g., v1.0.0, v1.1.0)
+The site root (`/`) is a redirect landing page into `/latest-tag/`, and a
+"Versions" dropdown in the navbar links between the versions.
+It is pinned there by the `root-landing-target` input in
+[`workflows/docs.yaml`](workflows/docs.yaml):
+without it the root follows whichever version was deployed most recently, so
+a push to `main` would send every arriving reader to `/dev/`.
 
-### Default Landing Page
-The default page at https://ucd-serg.github.io/serocalculator/ shows the **latest-tag** (most recent release) documentation.
+## How it is built
 
-### PR Previews
-Pull requests automatically generate preview documentation at:
-- `https://ucd-serg.github.io/serocalculator/preview/pr<number>/`
-- Preview link is posted as a comment on the PR
-- Previews are automatically cleaned up when PRs are closed
+[`.github/workflows/docs.yaml`](workflows/docs.yaml) declares when to build and
+what to pass. Everything else -- rendering with
+[altdoc](https://altdoc.etiennebacher.com/), generating the version dropdown
+and the landing page, and deploying each version -- lives in
+[`d-morrison/gha`](https://github.com/d-morrison/gha)'s
+`altdoc-multiversion-docs` reusable workflow. Its
+[reference page](https://d-morrison.github.io/gha/reference/altdoc-multiversion-docs.html)
+documents every input.
 
-## How It Works
+The navbar's "Versions" block in
+[`altdoc/quarto_website.yml`](../altdoc/quarto_website.yml) is a placeholder;
+the workflow rewrites it at build time with the real version list.
 
-### Workflow: `.github/workflows/docs.yaml`
+## One-time repository setup
 
-The workflow has four jobs:
+Settings -> Pages -> Build and deployment -> Source = "Deploy from a branch",
+branch `gh-pages` / `(root)`.
 
-1. **docs**: Builds the pkgdown site
-   - Runs on: PRs, pushes to main, version tags
-   - Deploys to version-specific directories on gh-pages
+## Deploying by hand
 
-2. **multi-version-docs**: Creates version dropdown
-   - Runs on: pushes to main, workflow_dispatch
-   - Uses `insightsengineering/r-pkgdown-multiversion@v3`
-   - Generates navigation between versions
+Run the **Docs** workflow from the Actions tab. Choose `dev` to rebuild
+`/dev/`, or `stable` plus the latest release tag to rebuild `/latest-tag/`.
+The workflow rejects a `stable` run whose tag is not the latest published
+release, since that run also rewrites the root landing page.
+That rewrite now always targets `/latest-tag/`, whichever version the run
+deployed, because `root-landing-target` pins it.
 
-3. **upload-release-assets**: Upload pkgdown.zip
-   - Runs on: version tags only
-   - Uploads documentation to GitHub Releases
+## Which URL to cite
 
-4. **cleanup-pr-preview**: Clean up PR previews
-   - Runs on: PR close events
-   - Removes preview directories from gh-pages
+**Cite a `/vX.Y.Z/` URL in anything that goes to print.**
+Those directories are archived copies of one release and are never rebuilt,
+so a link written against them survives any later restructuring of the site:
 
-### Configuration
-
-#### `pkgdown/_pkgdown.yml`
-```yaml
-template:
-  bootstrap: 5  # Required for multi-version action
-
-url: https://ucd-serg.github.io/serocalculator/  # Required
-
-search:
-  exclude: ['preview/']  # Exclude PR previews from search
+```
+https://ucd-serg.github.io/serocalculator/v1.4.1/articles/enteric_fever_example.html
 ```
 
-#### `DESCRIPTION`
-```
-URL: https://github.com/UCD-SERG/serocalculator,
-    https://ucd-serg.github.io/serocalculator/
-```
+The other paths are all moving targets, and each fails differently:
 
-### Version Filtering
+| Path | Why not to cite it |
+| --- | --- |
+| `/articles/...`, `/reference/...` | Unversioned. Served only by the redirect below, and pointed at whatever `/latest-tag/` currently is. |
+| `/latest-tag/...` | Advances on every release, so its content changes under a fixed URL. |
+| `/dev/...` | Unreleased behaviour, and rebuilt on every push to `main`. |
 
-Versions shown in the dropdown are controlled by:
+## Redirects for pre-migration links
 
-**refs-order**: `"main latest-tag"`
-- Determines the order of versions in the dropdown
+The migration changed the path shape as well as the version prefix, because
+altdoc and pkgdown lay a site out differently:
 
-**branches-or-tags-to-list**: `'^main$|^latest-tag$|^v([0-9]+\\.)?([0-9]+\\.)?([0-9]+)$'`
-- Regex pattern matching versions to include
-- Matches: `main`, `latest-tag`, and semver tags like `v1.0.0`
+| pkgdown (`/latest-tag/`, `/vX.Y.Z/`) | altdoc (`/dev/`) |
+| --- | --- |
+| `reference/index.html` | `reference.html` |
+| `reference/<topic>.html` | `man/<topic>.html` |
+| `articles/<name>.html` | `vignettes/<source path>.html` |
 
-## Creating a New Version
+That last row is a path, not a name, and the difference bites.
+altdoc mirrors the source tree, so an article at
+`vignettes/articles/enteric_fever_example.Rmd` publishes to
+`/dev/vignettes/articles/enteric_fever_example.html`,
+while `vignettes/methodology.qmd` publishes to
+`/dev/vignettes/methodology.html` -- one directory up.
+pkgdown flattened both to `articles/<name>.html`.
 
-To create a new versioned documentation:
+So a pre-migration deep link cannot be re-prefixed onto `/dev/` at all:
+the 404 page rewrites only the first path segment,
+and no first-segment rewrite can turn `articles/methodology.html` into
+`vignettes/methodology.html`.
+It can be re-prefixed onto a pkgdown-shaped build, which is what the
+`legacy-paths` input in [`workflows/docs.yaml`](workflows/docs.yaml) does:
 
-1. **Tag a release**:
-   ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
+| Requested | Served |
+| --- | --- |
+| `/reference/index.html` | `/v1.4.1/reference/index.html` |
+| `/articles/<name>.html` | `/v1.4.1/articles/<name>.html` |
+| `/news/index.html` | `/v1.4.1/news/index.html` |
+| `/main/<anything>` | `/v1.4.1/<anything>` |
 
-2. **Workflow runs automatically**:
-   - Builds pkgdown site for v1.0.0
-   - Deploys to `gh-pages/v1.0.0/`
-   - Updates version dropdown to include v1.0.0
-   - Uploads pkgdown.zip to the GitHub release
+**The target is `/v1.4.1/` rather than `/latest-tag/` on purpose.**
+`/latest-tag/` is pkgdown-shaped only because it still holds the v1.4.1
+build.
+This workflow rebuilds `/latest-tag/` with altdoc on every published
+release, so the first release after these redirects shipped would have
+turned all of them into 404s, silently.
+A `/vX.Y.Z/` directory is archived and never rebuilt, so it keeps its shape
+for good -- and v1.4.1 is the version those links were written against
+anyway.
 
-3. **Version appears in dropdown**:
-   - Users can now select v1.0.0 from the versions menu
-   - If it's the latest tag, it becomes the default landing page
+Redirection needs JavaScript, and the HTTP status stays `404` --
+a browser follows it, `curl` reports the 404 page.
+That is worth remembering when checking these by hand.
 
-## Triggering Builds
+**The loop rule is about targets, not about what exists.**
+No key may be the *first segment* of any target, because the first segment
+is all the rewrite matches on.
+`v1.4.1` is absent from the key column for exactly that reason.
+A key naming a directory that also exists under `/v1.4.1/` is fine:
+`reference`, `articles` and `news` all do, and none of them loops, because
+each rewritten URL's first segment is `v1.4.1`, which is not a key.
 
-### Automatic Triggers
-- **PR opened/updated**: Builds preview documentation
-- **Push to main**: Rebuilds main version docs
-- **Version tag pushed**: Builds new version docs
-- **PR closed**: Cleans up preview
+## History
 
-### Manual Trigger
-Use the Actions tab to manually trigger the workflow via `workflow_dispatch`.
-
-## Troubleshooting
-
-### Workflow requires approval
-First-time workflows using external actions need manual approval:
-1. Go to repository Actions tab
-2. Find the workflow run
-3. Click "Approve and run"
-4. Subsequent runs will execute automatically
-
-### Version not appearing in dropdown
-Check that:
-1. Documentation was successfully built for that version
-2. Version name matches the regex pattern
-3. Version is listed in `refs-order` or matches `branches-or-tags-to-list`
-
-### Default landing page not updating
-Ensure:
-1. `default-landing-page: "latest-tag"` is set in workflow
-2. Latest tag has documentation built
-3. Multi-version-docs job completed successfully
-
-## Comparison to Original Setup
-
-### Before (pkgdown.yaml)
-- Single version (main branch only)
-- PR previews only
-- No version switching
-
-### After (docs.yaml)
-- Multiple versions (main + all releases)
-- Version dropdown menu
-- PR previews maintained
-- Default to latest release
-- Version-specific documentation URLs
-
-## Resources
-
-- [insightsengineering/r-pkgdown-multiversion](https://github.com/insightsengineering/r-pkgdown-multiversion)
-- [insightsengineering/tern](https://github.com/insightsengineering/tern) (reference implementation)
-- [pkgdown documentation](https://pkgdown.r-lib.org/)
+Before the altdoc migration this site was built by `pkgdown` and
+[`insightsengineering/r-pkgdown-multiversion`](https://github.com/insightsengineering/r-pkgdown-multiversion),
+which published each branch and tag under its own name -- so the development
+docs lived at `/main/` and PR previews at `/preview/pr<number>/`. Links written
+against those paths are redirected as described above.

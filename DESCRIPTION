@@ -1,7 +1,7 @@
 Type: Package
 Package: serocalculator
 Title: Estimating Infection Rates from Serological Data
-Version: 1.4.1.9052
+Version: 1.4.1.9053
 Authors@R: c(
     person("Kristina", "Lai", , "kwlai@ucdavis.edu", role = c("aut", "cre")),
     person("Chris", "Orwa", role = "aut"),
@@ -54,6 +54,8 @@ Suggests:
     bslib,
     DT,
     fs,
+    furrr,
+    future,
     ggbeeswarm,
     httr,
     knitr,
@@ -69,6 +71,7 @@ Suggests:
     testthat (>= 3.2.0),
     tidyverse,
     qrcode,
+    svglite,
     vdiffr,
     withr,
     forcats,

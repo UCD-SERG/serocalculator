@@ -59,7 +59,8 @@
 
 ## New features
 
-* Added `graph_downloads()` to plot new and cumulative package download counts from CRAN, with optional GitHub release download tracking. Delegates to `gdl::graph_downloads()` (added to `Suggests`/`Remotes`).
+* Added `graph_downloads()` to plot new and cumulative package download counts from CRAN, with optional GitHub release download tracking.
+  Delegates to `gdl::graph_downloads()` (added to `Suggests`/`Remotes`).
 
 * `log_likelihood()`, `est_seroincidence()` and `est_seroincidence_by()`
   gain a `method` argument selecting how several biomarkers are combined.
